@@ -1,0 +1,23 @@
+logical_path,resolved_snapshot_path,bytes,role,github_candidate
+facts/location.lst,/scratch/cimes/jt7058/noaardhpcs/work/facts/location.lst,2659137,Tide-gauge and one-degree grid location catalogue,yes
+facts/grid_area_global_1x1.nc,/scratch/cimes/jt7058/noaardhpcs/work/facts/grid_area_global_1x1.nc,533574,Grid-cell area auxiliary,yes
+data/CMIP6_FACTS_ssp245_global_dsl_change_2081to2100_ref_1986to2005.nc,/scratch/cimes/jt7058/noaardhpcs/work/data/CMIP6_FACTS_ssp245_global_dsl_change_2081to2100_ref_1986to2005.nc,11485524,CMIP6 comparison field for Supplement Figure S2,lfs_or_archive
+eccov4r3_AtlArc_1992to2015_amoc_z_monthly.nc,/scratch/cimes/jt7058/noaardhpcs/work/eccov4r3_AtlArc_1992to2015_amoc_z_monthly.nc,8714008,ECCO v4r3 AMOC reanalysis,lfs_or_archive
+eccov4r4_AtlArc_1992to2017_amoc_z_monthly.nc,/scratch/cimes/jt7058/noaardhpcs/work/eccov4r4_AtlArc_1992to2017_amoc_z_monthly.nc,9437777,ECCO v4r4 AMOC reanalysis,lfs_or_archive
+data/moc_transports.nc,/scratch/cimes/jt7058/noaardhpcs/work/data/moc_transports.nc,1116684,AMOC observational transport series,yes_if_redistributable
+data/meridional_transports.nc,/scratch/cimes/jt7058/noaardhpcs/work/data/meridional_transports.nc,5210324,RAPID meridional transport observations,lfs_or_archive
+data/tlm_sterodynamics_cmip6_ssp126.csv,/scratch/cimes/jt7058/noaardhpcs/work/data/tlm_sterodynamics_cmip6_ssp126.csv,10218,TLM model summary for SSP1-2.6,yes
+data/tlm_sterodynamics_cmip6_ssp245.csv,/scratch/cimes/jt7058/noaardhpcs/work/data/tlm_sterodynamics_cmip6_ssp245.csv,10216,TLM model summary for SSP2-4.5,yes
+data/tlm_sterodynamics_cmip6_ssp585.csv,/scratch/cimes/jt7058/noaardhpcs/work/data/tlm_sterodynamics_cmip6_ssp585.csv,11023,TLM model summary for SSP5-8.5,yes
+notebooks/facts/esdoc/CMIP6_Source_IDs.csv,/home/jt7058/notebooks/facts/esdoc/CMIP6_Source_IDs.csv,70514,CMIP6 source metadata for Supplement Table S1,yes
+notebooks/amoc_26N_time_series.csv,/home/jt7058/notebooks/amoc_26N_time_series.csv,81458,RAPID 26 N AMOC time series for constraint,yes_if_redistributable
+notebooks/gfdl/251020/AMOC_strength_ocean_reanalysis_1993to2010_1993to2010.csv,/home/jt7058/notebooks/gfdl/251020/AMOC_strength_ocean_reanalysis_1993to2010_1993to2010.csv,392,Reanalysis AMOC summary,yes
+notebooks/CMIP6_AMOC_and_GSAT_change_1993to2010_2071to2100.csv,/home/jt7058/notebooks/CMIP6_AMOC_and_GSAT_change_1993to2010_2071to2100.csv,14150,CMIP6 AMOC and warming changes for constraint,yes
+notebooks/gfdl/251020/AMOC_efficiency_metrics_CMIP6_n28_2005to2014.csv,/home/jt7058/notebooks/gfdl/251020/AMOC_efficiency_metrics_CMIP6_n28_2005to2014.csv,1472,CMIP6 AMOC-efficiency metrics,yes
+notebooks/gfdl/251020/AMOC_efficiency_metrics_ocean_reanalysis_1993to2014.csv,/home/jt7058/notebooks/gfdl/251020/AMOC_efficiency_metrics_ocean_reanalysis_1993to2014.csv,473,Reanalysis AMOC-efficiency metrics,yes
+notebooks/facts/figures/CMIP6_table_interim.csv,/home/jt7058/notebooks/facts/figures/CMIP6_table_interim.csv,17486,CMIP6 model filter and index table,yes
+notebooks/gfdl/251020/SeaLevel/facts/figures/CMIP6_table_interim_v3.csv,/home/jt7058/notebooks/gfdl/251020/SeaLevel/facts/figures/CMIP6_table_interim_v3.csv,17498,Distinct v3 CMIP6 table used by GMTSL analysis,yes
+notebooks/facts/figures/latex_table_processed.csv,/home/jt7058/notebooks/facts/figures/latex_table_processed.csv,6352,Processed model metadata table,yes
+notebooks/facts/figures/CMIP6_models_latex_table_n41.csv,/home/jt7058/notebooks/facts/figures/CMIP6_models_latex_table_n41.csv,3843,Final n41 model table sidecar,yes
+notebooks/esgf/Weijer2020_TableS3.csv,/home/jt7058/notebooks/esgf/Weijer2020_TableS3.csv,2161,Published AMOC comparison values,yes_if_license_allows
+notebooks/facts/figures/latex_table_output.csv,/home/jt7058/notebooks/facts/figures/latex_table_output.csv,7361,Input to final LaTeX table processing,yes

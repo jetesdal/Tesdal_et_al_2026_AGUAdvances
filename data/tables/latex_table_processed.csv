@@ -1,0 +1,48 @@
+Model,Model Centre,Reference,EffCS,AMOC,Atmospheric Model,Atmospheric Nominal horizontal resolution,Atmospheric Vertical resolution,Ocean Model,Ocean Nominal horizontal resolution,Ocean Vertical resolution,Ocean Vertical coordinate,Ocean Boussinesq,Ocean Surface formulation,Ocean Surface FW flux,Data availability SSP1-2.6,Data availability SSP2-4.5,Data availability SSP5-8.5,Ocean_Resolution
+ACCESS-CM2,CSIRO-ARCCSS,Bi et al. (2020),4.72,18.8,UM10.6,250 km,85 levels,MOM5,100 km,50 levels,z*,BO,NFS,RFW,x,x,x,low
+ACCESS-ESM1-5,CSIRO-ARCCSS,Ziehn et al. (2020),3.87,18.6,UM7.3,250 km,38 levels,MOM5,100 km,50 levels,z*,BO,NFS,RFW,x,x,x,low
+AWI-CM-1-1-MR,AWI,Semmler et al. (2020),3.11,17.5,ECHAM6.3.04p1,100 km,95 levels,FESOM 1.4,8-80 km,46 levels,z,BO,LFS,VSF,x,x,x,medium
+BCC-CSM2-MR,BCC,Wu et al. (2019),3.06,21.0,BCC-AGCM3-MR,100 km,46 levels,MOM4,50 km,40 levels,z,BO,NFS,RFW,x,x,x,low
+CAMS-CSM1-0,CAMS,Rong et al. (2018),2.28,9.6,ECHAM5.4,100 km,31 levels,MOM4,100 km,50 levels,z,BO,NFS,RFW,x,x,x,low
+CanESM5,CCCma,Swart et al. (2019),5.65,12.7,CanAM5.0,500 km,49 levels,NEMO3.4.1,100 km,45 levels,z,BO,LFS,VSF,x,x,x,low
+CanESM5-CanOE,CCCma,Christian et al. (2022),5.97,12.8,CanAM5.0,500 km,49 levels,NEMO3.4.1,100 km,45 levels,z,BO,LFS,VSF,x,x,x,low
+CanESM5-1,CCCma,Sigmond et al. (2023),4.09,12.7,CanAM5.1,500 km,49 levels,NEMO3.4.1,100 km,45 levels,z,BO,LFS,VSF,x,x,x,low
+CESM2,NCAR,Danabasoglu et al. (2020),5.16,19.4,CAM6,100 km,32 levels,POP2,100 km,60 levels,z,BO,LFS,VSF,x,x,x,low
+CESM2-FV2,NCAR,Zhu et al. (2022),5.25,19.9,CAM6,250 km,32 levels,POP2,100 km,60 levels,z,BO,LFS,VSF,,,x,low
+CESM2-WACCM,NCAR,Danabasoglu et al. (2020),4.75,19.4,WACCM6,100 km,70 levels,POP2,100 km,60 levels,z,BO,LFS,VSF,x,x,x,low
+CIESM,THU,Lin et al. (2020),5.66,12.3,CAM5,100 km,30 levels,POP2,100 km,60 levels,z,BO,LFS,VSF,x,x,x,low
+CMCC-CM2-SR5,CMCC,Cherchi et al. (2019),3.52,16.2,CAM5.3,100 km,30 levels,NEMO3.6,100 km,50 levels,z,BO,LFS,VSF,x,x,x,low
+CMCC-ESM2,CMCC,Lovato et al. (2022),3.57,16.1,CAM5.3,100 km,30 levels,NEMO3.6,100 km,50 levels,z,BO,LFS,VSF,x,x,x,low
+CNRM-CM6-1,CNRM-CERFACS,Voldoire et al. (2019),4.83,16.6,ARPEGE-Climat6.3,250 km,91 levels,NEMO3.6,100 km,75 levels,z / z* ?,BO,NFS,RFW,x,x,x,low
+CNRM-CM6-1-HR,CNRM-CERFACS,Voldoire et al. (2019),4.28,14.4,ARPEGE-Climat6.3,100 km,91 levels,NEMO3.6,25 km,75 levels,z / z* ?,BO,NFS,RFW,x,x,x,high
+CNRM-ESM2-1,CNRM-CERFACS,Séférian et al. (2019),4.76,16.0,ARPEGE-Climat6.3,250 km,91 levels,NEMO3.6,100 km,75 levels,z*,BO,NFS,RFW,x,x,x,low
+E3SM-1-1,E3SM-Project,Golaz et al. (2019),6.66,10.0,CAM5.3,100 km,72 levels,MPAS-Ocean,50 km,60 levels,z*,BO,NFS,RFW,,,x,medium
+EC-Earth3,EC-Earth-Consortium,Döscher et al. (2021),4.2,17.7,IFS CY36R4,100 km,91 levels,NEMO3.6,100 km,75 levels,z*,BO,NFS,RFW,x,x,x,low
+EC-Earth3-Veg,EC-Earth-Consortium,Döscher et al. (2021),4.31,17.9,IFS CY36R4,100 km,91 levels,NEMO3.6,100 km,75 levels,z*,BO,NFS,RFW,x,x,x,low
+FGOALS-f3-L,CAS,He al. (2020),3.0,19.8,FAMIL2.2,100 km,32 levels,LICOM3.0,100 km,30 levels,η,BO,NFS,VSF,x,x,x,low
+FGOALS-g3,CAS,Li et al. (2020),2.87,27.1,GAMIL3,250 km,26 levels,LICOM3.0,100 km,30 levels,η,BO,NFS,VSF,x,x,x,low
+FIO-ESM-2-0,FIO-QLNM,Bao et al. (2020),3.94,18.4,CAM4,100 km,26 levels,POP2,100 km,60 levels,z,BO,NFS,VSF,x,x,x,low
+GFDL-CM4,NOAA-GFDL,Held et al. (2019),3.87,17.9,GFDL-AM4.0,100 km,33 levels,MOM6,25 km,75 levels,hybrid z*-σ2,BO,NFS,RFW,,x,x,high
+GFDL-CM4Xp125,NOAA-GFDL,Griffies et al. (2025) ,3.57,16.5,GFDL-AM4.0,50 km,33 levels,MOM6,12.5 km,75 levels,hybrid z*-σ2,BO,NFS,RFW,,,x,very high
+GFDL-CM4Xp25,NOAA-GFDL,Griffies et al. (2025) ,3.62,16.8,GFDL-AM4.0,50 km,33 levels,MOM6,25 km,75 levels,hybrid z*-σ2,BO,NFS,RFW,,,x,high
+GFDL-ESM4,NOAA-GFDL,Dunne et al. (2020),2.72,18.3,GFDL-AM4.1,100 km,49 levels,MOM6,50 km,75 levels,hybrid z*-σ2,BO,NFS,RFW,x,x,x,medium
+GFDL-SPEAR,NOAA-GFDL,Delworth et al. (2020),3.47,17.6,GFDL-AM4.0,50 km,33 levels,MOM6,100 km,75 levels,hybrid z*-σ2,BO,NFS,RFW,,x,x,low
+GISS-E2-1-G,NASA-GISS,Kelley et al. (2020),2.72,24.6,GISS-E2.1,250 km,40 levels,GO1,100 km,40 levels,z*,NB,NFS ???,RFS ???,x,x,x,low
+GISS-E2-1-H,NASA-GISS,Kelley et al. (2020),3.11,17.8,GISS-E2.1,250 km,40 levels,HYCOM,100 km,32 levels,hybrid p-σ1,NB,NFS ???,RFS ???,x,x,x,low
+HadGEM3-GC31-LL,MOHC,Kuhlbrodt et al. (2018),5.55,16.8,UM10.6,250 km,85 levels,NEMO3.6,100 km,75 levels,z*,BO,NFS,RFW,x,x,x,low
+HadGEM3-GC31-MM,MOHC,Williams et al. (2018),5.42,17.2,UM10.6,100 km,85 levels,NEMO3.6,25 km,75 levels,z*,BO,NFS,RFW,x,,x,high
+INM-CM4-8,INM,Volodin et al. (2010),1.83,20.5,INM-AM4-8,100 km,21 levels,INMOM5,100 km,40 levels,σ,BO,FS,???,x,x,x,low
+INM-CM5-0,INM,Volodin and Gritsun (2018),1.92,18.1,INM-AM5-0,100 km,73 levels,INMOM5,50 km,40 levels,σ,BO,FS,???,x,x,x,medium
+IPSL-CM6A-LR,IPSL,Boucher et al. (2020),4.55,12.7,LMDZ6A‐LR,250 km,79 levels,NEMO3.6,100 km,75 levels,z*,BO,NFS,RFW,x,x,x,low
+MIROC-ES2H,MIROC,Kawamiya et al. (2020),3.18,18.0,CCSR-AGCM,250 km,81 levels,COCO4.9,100 km,63 levels,hybrid σ-z,BO,NFS,RFW,x,x,x,low
+MIROC-ES2L,MIROC,Hajima et al. (2020),2.68,12.2,CCSR-AGCM,500 km,40 levels,COCO4.9,100 km,63 levels,hybrid σ-z,BO,NFS,RFW,x,x,x,low
+MIROC6,MIROC,Tatebe et al. (2019),2.61,14.8,CCSR-AGCM,250 km,81 levels,COCO4.9,100 km,63 levels,hybrid σ-z,BO,NFS,RFW,x,x,x,low
+MPI-ESM1-2-HR,MPI-M,Müller et al. (2018),2.98,16.4,ECHAM6.3,100 km,95 levels,MPIOM1.6.3,50 km,40 levels,z,BO,LFS,RFW,x,x,x,medium
+MPI-ESM1-2-LR,MPI-M,Mauritsen et al. (2019),3.0,18.4,ECHAM6.3,250 km,47 levels,MPIOM1.6.3,250 km,40 levels,z,BO,LFS,RFW,x,x,x,low
+MRI-ESM2-0,MRI,Yukimoto et al. (2019),3.15,19.2,MRI-AGCM3.5,100 km,80 levels,MRI.COM4.4,100 km,61 levels,z*,BO,FS,???,x,x,x,low
+NESM3,NUIST,Cao et al. (2018),4.67,14.8,ECHAM6.3,250 km,47 levels,NEMO3.4,100 km,46 levels,z,BO,LFS,RFW,x,x,x,low
+NorESM2-LM,NCC,Seland et al. (2020),2.54,21.8,CAM6,250 km,32 levels,MICOM,100 km,70 levels,σ2,NB,???,VSF,x,x,x,low
+NorESM2-MM,NCC,Seland et al. (2020),2.5,22.2,CAM6,100 km,32 levels,MICOM,25 km,70 levels,σ2,NB,???,VSF,x,x,x,high
+TaiESM1,AS-RCEC,Lee et al. (2020),4.31,18.0,CAM5.3,100 km,30 levels,POP2,100 km,60 levels,z,BO,LFS,VSF,x,x,x,low
+UKESM1-0-LL,MOHC,Sellar et al. (2019),5.34,16.7,UM10.6,250 km,85 levels,NEMO3.6,100 km,75 levels,z*,BO,NFS,RFW,x,x,x,low
+UKESM1-1-LL,MOHC,Mulcahy et al. (2023),5.26,16.2,UM10.6,250 km,85 levels,NEMO3.6,100 km,75 levels,z*,BO,NFS,RFW,x,,,low

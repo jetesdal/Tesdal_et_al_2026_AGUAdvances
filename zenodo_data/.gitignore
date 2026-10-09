@@ -1,0 +1,6 @@
+source/facts/*
+!source/facts/.gitkeep
+source/supporting/*
+!source/supporting/.gitkeep
+derived/*
+!derived/.gitkeep

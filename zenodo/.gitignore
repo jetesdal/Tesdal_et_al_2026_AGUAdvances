@@ -1,0 +1,7 @@
+source_staging/
+staging/
+dist/
+*.tar.zst
+
+__pycache__/
+*.py[cod]

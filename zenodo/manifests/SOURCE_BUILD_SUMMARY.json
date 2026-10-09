@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-10-09T08:47:10.754137+00:00",
+  "dataset_version": "1.0.0",
+  "files": 1991,
+  "bytes": 34710606164,
+  "collections": {
+    "facts": {
+      "files": 1119,
+      "bytes": 34643147080
+    },
+    "supporting": {
+      "files": 872,
+      "bytes": 67459084
+    }
+  },
+  "zenodo_default_limit_bytes": 50000000000
+}

@@ -1,0 +1,8 @@
+confidence,workflow,GrIS,AIS,glaciers,LWS,StDSL,VLM,label,used_in_main
+medium,wf1e,emulandice,emulandice,emulandice,ssp,tlm,kopp14,ISMIP6,true
+medium,wf1f,FittedISMIP,ipccar5,ipccar5 (GlacierMIP2),ssp,tlm,kopp14,,false
+medium,wf2e,emulandice,larmip,emulandice,ssp,tlm,kopp14,LARMIP,true
+medium,wf2f,FittedISMIP,larmip,ipccar5 (GlacierMIP2),ssp,tlm,kopp14,,false
+low,wf3e,emulandice,deconto21,emulandice,ssp,tlm,kopp14,DeConto2021,true
+low,wf3f,FittedISMIP,deconto21,ipccar5 (GlacierMIP2),ssp,tlm,kopp14,,false
+low,wf4,bamber19,bamber19,ipccar5 (GlacierMIP2),ssp,tlm,kopp14,,false

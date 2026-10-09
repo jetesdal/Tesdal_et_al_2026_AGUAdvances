@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "tables": {
+    "published_main_table_1.csv": {
+      "rows": 20,
+      "matches_published": true,
+      "output": "reproduced/tables/published_main_table_1.csv"
+    },
+    "published_main_table_2.csv": {
+      "rows": 28,
+      "matches_published": true,
+      "output": "reproduced/tables/published_main_table_2.csv"
+    },
+    "published_supplement_table_s6.csv": {
+      "rows": 21,
+      "matches_published": true,
+      "output": "reproduced/tables/published_supplement_table_s6.csv"
+    }
+  }
+}

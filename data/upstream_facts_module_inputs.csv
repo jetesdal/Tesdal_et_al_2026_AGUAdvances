@@ -1,0 +1,26 @@
+filename,bytes,module_or_role,notes
+FittedISMIP_icesheet_fit_data.tgz,6354,FittedISMIP Greenland ice sheet,Used by f workflows
+bamber19_icesheets_preprocess_data.tgz,236257027,Bamber19 ice sheets,Used by workflow 4
+deconto21_AIS_preprocess_data.tgz,765075,DeConto21 Antarctic ice sheet,Used by workflow 3
+fair_temperature_fit_data.tgz,6765383,FaIR temperature,Temperature fit input
+fair_temperature_preprocess_data.tgz,24163643,FaIR temperature,Temperature preprocessing input
+grd_fingerprints_data.tgz,24032759,GRD fingerprints,Converts component global projections to local sea level
+ipccar5_climate_data.tgz,21248,IPCC AR5 climate,AR5 module input
+ipccar5_glaciers_project_data.tgz,22754,IPCC AR5 glaciers,Used by f and workflow 4 configurations
+ipccar5_icesheets_project_data.tgz,3774,IPCC AR5 ice sheets,Used by workflow 1f
+ipccar6_climate_data.tgz,632201185,IPCC AR6 climate,Climate emulator support
+ipccar6_gmipemuglaciers_preprocess_data.tgz,243330687,emulandice glaciers,GMIP emulator preprocessing
+ipccar6_ismipemuicesheet_preprocess_data.tgz,281305112,emulandice ice sheets,ISMIP emulator preprocessing
+ipccar6_larmipAIS_preprocess_data.tgz,6541939911,LARMIP Antarctic ice sheet,Primary LARMIP preprocessing package
+ipccar6_larmipAIS_preprocess_data_2lm.tgz,1046606893,LARMIP Antarctic ice sheet,Retained two-layer-model variant
+kopp14_sterodynamics_data.tgz,17389759967,Kopp14 sterodynamics,CMIP5 comparison branch
+kopp14_verticallandmotion_preprocess_data.tgz,653084,Kopp14 vertical land motion,Local sea-level component
+larmip_icesheet_fit_data.tgz,2404,LARMIP Antarctic ice sheet,Fit-stage input
+larmip_icesheet_project_data.tgz,129308,LARMIP Antarctic ice sheet,Projection-stage input
+ssp_landwaterstorage_postprocess_data.tgz,218079,SSP land-water storage,Postprocessing input
+ssp_landwaterstorage_preprocess_data.tgz,6343,SSP land-water storage,Preprocessing input
+tlm_sterodynamics_preprocess_data.tgz,2174,TLM sterodynamics,TLM preprocessing support; CMIP6 archive counted separately
+fingerprint_region_map.csv,614,GRD fingerprints,Region lookup
+scmpy2LM_RCMIP_CMIP6calpm_n17_gsat_rmse.nc,6552,Climate emulator,GSAT calibration metric
+scmpy2LM_RCMIP_CMIP6calpm_n18_expcoefs.nc,6576,Climate emulator,Expansion coefficients
+CSIRO_Recons_gmsl_yr_2011.csv,3164,Kopp14 sterodynamics,Observed GMSL reconstruction

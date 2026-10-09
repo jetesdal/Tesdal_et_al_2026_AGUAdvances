@@ -1,0 +1,149 @@
+# Manuscript analysis and reproduction map
+
+This inventory maps analysis notebooks under `/home/jt7058/notebooks`, with the
+main search rooted at `/home/jt7058/notebooks/gfdl/251020/SeaLevel`, to the
+figures and tables in `Sterodynamic_uncertainty_FACTS/2026AV002677_Merged_PDF.pdf`
+and the manuscript source. It was assembled on 2026-10-08.
+
+The selected notebooks are copied into:
+
+- `processing/`: intermediate FACTS, variance, TLM, and AMOC processing
+- `figures/`: notebooks that directly render manuscript or supplement figures
+- `tables/`: notebooks that calculate or assemble manuscript tables
+
+The notebooks retain their stored outputs and most of their provenance state.
+All final-result notebooks resolve inputs from the local derived-data tree and
+write to repository-local reproduction directories. The canonical Zenodo source
+record and derivation script replace cluster-specific final-analysis paths.
+
+## Overall analysis flow
+
+1. The existing `cmip6/` pipeline processes CMIP6 climate and sea-level fields.
+   Those notebooks were deliberately not duplicated here. Their construction
+   of the scenario summary tables merges the two Hermans et al. (2021)
+   EffCS/TCR files available from DOI `10.4121/12958079.v1`.
+2. FACTS projection experiments use those processed inputs. The selected original
+   FACTS analysis checkpoints required by the paper are published in the single
+   canonical Zenodo record; the complete upstream experiment workspace is not a
+   reproduction prerequisite.
+3. The notebooks in `processing/` aggregate coupling diagnostics, total-local-
+   mean (TLM) fields, variance ratios, timing diagnostics, and AMOC metrics.
+4. The notebooks in `figures/` and `tables/` consume those products and the
+   FACTS experiment outputs to produce the manuscript results.
+
+## Main manuscript
+
+| Result | Notebook(s) |
+|---|---|
+| Figure 1, example FACTS projections at tide gauges | `figures/coupling_tide_gauges_proj.ipynb` |
+| Figure 2, 2050 sterodynamic variance-ratio maps | `figures/variance_ratio_maps_raster.ipynb` |
+| Figure 3, 2100 sterodynamic variance-ratio maps | `figures/variance_ratio_maps_raster.ipynb` |
+| Figure 4, year when local uncertainty exceeds global uncertainty | `figures/variance_ratio_timing_maps.ipynb` |
+| Figure 5, variance-ratio time series | `figures/var_ratio_ts.ipynb` |
+| Figure 6, GSAT, GMTSL, and AMOC relationships | `figures/GMTSLvsGSAT.ipynb` |
+| Figure 7, TLM subsetting example | `figures/tlm_comparison.ipynb` |
+| Figure 8, constrained FACTS model subsetting | `figures/GMTSLvsGSATvsAMOC.ipynb` |
+| Table 1, 2050 sea-level ranges | `tables/SLR_comparion_TG_table.ipynb` |
+| Table 2, 2100 constrained sea-level ranges | `tables/SLR_comparion_TG_table_USEC.ipynb`, `tables/SLR_comparion_TG_table_EU.ipynb` |
+
+The notebook names and embedded figures were checked against the final rendered
+figure files. The strongest image matches exceed 0.98 correlation for Figures
+1–5, 7, and 8. Figure 6 is represented by the identified notebook, but its
+stored output predates some final layout revisions.
+
+## Supplement
+
+| Result | Notebook(s) or status |
+|---|---|
+| Figure S1, ocean-dynamic/thermosteric correlation | `figures/OceanDynTECorr.ipynb` |
+| Figure S2, sterodynamic projection maps | `figures/dsl_median_and_std_maps-Copy1.ipynb` |
+| Figure S3, barystatic projection maps | `figures/barystatic_sl_median_and_std_maps.ipynb` |
+| Figure S4, GSAT and GMTSL outliers | `figures/GMTSLvsGSAT.ipynb` |
+| Figure S5, sterodynamic variance decomposition | `figures/var_decomp_sterodynamics.ipynb` |
+| Figure S6, dynamic sea-level fraction | `figures/dsl_frac.ipynb` |
+| Figure S7, AMOC strength and observational constraint | `figures/AMOC_strength_scatter_plots_psi26N_vs_psi_vs_dpsi_perdegC.ipynb` |
+| Figures S8–S9, raster variance-ratio maps | `figures/variance_ratio_maps_raster.ipynb` |
+| Figure S10, variance-ratio threshold-crossing decade | `figures/variance_ratio_timing_maps.ipynb` |
+| Figures S11–S12, alternative model-subsetting diagnostics | `figures/FACTS_model_subsetting.ipynb` |
+| Table S1, CMIP6 model specifications | `tables/facts_tlm_cmip6_models_table.ipynb`, `tables/CMIP6_Source_IDs.ipynb`, `tables/ECS_vs_tas_fit.ipynb`, and `tables/latex_table_output_processing.ipynb`; final LaTeX assembly is manual |
+| Table S2, AMOC reanalysis estimates | Manually encoded in `supplement.tex`; no dedicated producer notebook was found |
+| Table S3, FACTS workflow catalogue | Manually encoded in `supplement.tex`; no analysis notebook is required |
+| Tables S4–S5, model inclusion/exclusion | `figures/GMTSLvsGSATvsAMOC.ipynb`, `figures/FACTS_model_subsetting.ipynb`, and the AMOC constraint notebooks |
+| Table S6, baseline 2100 sea-level ranges | `tables/SLR_comparion_TG_table_USEC.ipynb` and `tables/SLR_comparion_TG_table_EU.ipynb` |
+
+## AMOC constraint lineage
+
+The revised AMOC analysis is stored at the top level of
+`/home/jt7058/notebooks`, outside the original SeaLevel search root:
+
+1. `processing/AMOC_strength.ipynb` calculates the CMIP6 present-day AMOC
+   metrics.
+2. `processing/AMOC_strength_constraint.ipynb` explores the alternative
+   reanalysis weighting schemes and writes `AMOC_strength_constraints.csv`.
+3. `processing/AMOC_strength_constraint_Laplace.ipynb` is the clean final
+   calculation for the selected Laplace case. Its stored output gives
+   present-day AMOC strength `20.477 +/- 0.817 Sv`, constrained weakening
+   `-2.595 +/- 0.825 Sv per degree C`, and a 5–95% interval of
+   `[-4.003, -1.187] Sv per degree C`.
+4. `figures/AMOC_strength_scatter_plots_psi26N_vs_psi_vs_dpsi_perdegC.ipynb`
+   contains the revised two-panel Figure S7, including both probability
+   densities and the models outside the constrained range.
+
+The other top-level `AMOC_*.ipynb` notebooks were reviewed but not copied:
+`AMOC_strength_constraint_perdegC.ipynb` is an earlier expanded constraint
+version, `AMOC_strength_scatter_plot_psi_vs_dpsi_perdegC.ipynb` and
+`AMOC_strength_vs_dpsi_perdegC.ipynb` are preliminary single-panel plots, and
+`AMOC_strength_scatter_plots_psi26N_bs_psi_vs_dpsi.ipynb` is the earlier
+non-temperature-normalized two-panel version. Their required final calculations
+are represented by the clean Laplace and revised Figure S7 notebooks above.
+
+## Existing CMIP6 work deliberately skipped
+
+The destination's `cmip6/` directory already represents the CMIP6 processing
+pipeline for fields such as `tas`, `zos`, `zostoga`, `psl`, inverse-barometer
+corrections, intercomparison assembly, and export. None of its 51 notebook
+basenames were recopied into `processing/`, `figures/`, or `tables/`.
+
+The AMOC notebooks retained in `processing/` cover a separate overturning-
+strength branch that is not represented in that destination pipeline.
+
+## Reproducibility notes and external prerequisites
+
+- The AMOC result is reproducible from the newly located top-level notebooks,
+  but there is a method-text discrepancy to resolve. The clean final notebook
+  uses Laplace weights, `exp(-abs(delta)/s)`, while Equation 1 in
+  `supplement.tex` shows Gaussian weights, `exp(-delta^2/(2s^2))`. The reported
+  `20.5 +/- 0.8 Sv` and `[-4.00, -1.19] Sv per degree C` values match the
+  Laplace implementation.
+- The supplement gives two uncertainty equations with the same `psise` label.
+  The clean final notebook uses the first, Kish-effective-sample-size form.
+- The clean notebook calculates a 2005–2015 RAPID mean of `17.020 Sv`, whereas
+  the Figure S7 caption and plotting annotation report `17.2 Sv`.
+- The older `figures/AMOC_strength_scatter_plots.ipynb` reads
+  `AMOC_strength_metrics_CMIP6_n40_historical_1993to2010.csv` and
+  `AMOC_strength_ocean_reanalysis_1993to2010_1993to2010.csv` from
+  `data/amoc/`. `processing/AMOC_strength.ipynb` writes the former; the exact
+  producer of the latter was not found.
+- The clean AMOC workflow also consumes `amoc_26N_time_series.csv`,
+  `CMIP6_AMOC_and_GSAT_change_1993to2010_2071to2100.csv`, and
+  `facts/figures/CMIP6_table_interim.csv`; all three sidecar inputs are now
+  included under `data/amoc/` or `data/tables/`.
+- `figures/GMTSLvsGSAT.ipynb` reads the two AMOC-efficiency metric CSVs
+  from `data/amoc/`. They are included, although no producer for those exact
+  files was found in the source tree.
+- The final Table S1 file, `CMIP6_models_latex_table_n41.csv`, is included
+  under `data/tables/`; it is assembled from sidecar data and is not written by
+  a single source notebook.
+- The original Hermans et al. `ecs_cmip6.txt` and `tcr_cmip6.txt` inputs are
+  not redistributed. The upstream `zostoga_analysis.ipynb` and
+  `zostoga_vs_gsat.ipynb` notebooks read them before constructing the scenario
+  tables. A pinned publisher download and validation recipe is documented in
+  `zenodo/EXTERNAL_SOURCES.md`.
+- All executable cells in the publication notebooks use the local derived-data
+  root or repository-local output directories. Stored historical outputs may
+  still display original cluster paths, but they are not executed.
+
+The one canonical Zenodo checkpoint record makes every final plotting and table
+stage portable. It is intentionally an analysis-checkpoint boundary rather than
+a claim that the multi-terabyte raw CMIP6 and complete FACTS module workflow can
+be rerun from this repository alone.

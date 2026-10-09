@@ -1,0 +1,93 @@
+# Canonical source data and derivation
+
+## Publication boundary
+
+The single Zenodo record contains **1,991 unique checkpoint files totaling
+34,710,606,164 bytes (34.711 GB)** before archive compression.
+
+| Logical collection in the same record | Files | Bytes | Purpose |
+| --- | ---: | ---: | --- |
+| FACTS checkpoints | 1,119 | 34,643,147,080 | Full aggregates, plot-ready products, selected experiment outputs, and FaIR samples |
+| Supporting checkpoints | 872 | 67,459,084 | CMIP6-derived series, AMOC products, observations, metadata, and table references |
+| **Total** | **1,991** | **34,710,606,164** | Canonical analysis-checkpoint record |
+
+These values are generated in `manifests/SOURCE_BUILD_SUMMARY.json`; membership
+and SHA-256 values are in `manifests/SOURCE_MANIFEST.csv` and
+`manifests/SOURCE_SHA256SUMS`.
+
+## FACTS checkpoint collection
+
+The FACTS archive is the specific experiment/output dataset used by the paper.
+It contains:
+
+- the original full `coupling_tide_gauges.nc`,
+  `coupling_n41_tide_gauges.nc`, and
+  `coupling_n28_exclude_amoc_tide_gauges.nc` aggregates;
+- all selected `onemodule_*.nc`, `coupling_ssp*.nc`,
+  `coupling_gridded_*.nc`, and tide-gauge variance-ratio product families;
+- `_globalsl.nc`, `_localsl.nc`, `_OceanDyn.nc`, and `_CMIP.nc` output
+  checkpoints for the documented TLM and K14 experiments; and
+- FaIR GSAT samples for SSP1-1.9, SSP1-2.6, SSP2-4.5, SSP3-7.0, and SSP5-8.5.
+
+The three original tide-gauge aggregates alone total 29,066,036,759 bytes.
+Publishing them rather than only their selected slices exposes the complete
+input to the repository's distillation step.
+
+## Supporting checkpoint collection
+
+Supporting files are physically separate from the FACTS archive but published
+under the same Zenodo DOI:
+
+- compact CMIP6 annual GSAT and thermosteric-sea-level series and pipeline
+  metadata under `cmip6/data/`;
+- AMOC time series, metrics, constraint tables, and compact derived CMIP6 AMOC
+  trees under `data/amoc/` and `data/cmip/esgf/`;
+- model-selection pickles and table sidecars under `data/processed/model_subsetting/` and `data/tables/`;
+- the two per-model New York sterodynamic checkpoints used by Figure 6;
+- the FACTS location list and one-degree grid area under `data/auxiliary/`;
+- ECCO v4r3/v4r4 and RAPID retained observational checkpoints;
+- the CMIP6 dynamic sea-level comparison grid; and
+- structured references for manuscript-only supplement tables.
+
+Redistribution permission for the five retained external observation/comparison
+files must be confirmed before publication. If any license forbids
+redistribution, its record member must be replaced by an authoritative download
+recipe with a pinned checksum, and coverage must be revalidated.
+
+The Hermans et al. (2021) `ecs_cmip6.txt` and `tcr_cmip6.txt` files are handled
+differently: they are original-publication inputs with an authoritative 4TU
+record, so they are deliberately not redistributed. The verified retrieval
+recipe, DOI, archive checksum, member checksums, and derived-table relationship
+are documented in [`EXTERNAL_SOURCES.md`](EXTERNAL_SOURCES.md).
+
+## Deterministic local derivation
+
+`zenodo/scripts/build_analysis_data.py` maps `zenodo_data/source/` to
+`zenodo_data/derived/`. The only scientific reduction is named coordinate
+selection on the three large aggregates:
+
+| Source checkpoint | Retained scenario/workflow coordinates | Results |
+| --- | --- | --- |
+| `coupling_tide_gauges.nc` | all five SSPs; wf1e, wf2e, wf3e | F1, F5, F6 |
+| `coupling_n41_tide_gauges.nc` | SSP2-4.5; wf1e, wf2e, wf3e | T1, ST6 and baseline comparisons |
+| `coupling_n28_exclude_amoc_tide_gauges.nc` | SSP2-4.5; wf1e, wf2e, wf3e | T2 |
+
+All 2,000 paired samples, ten projection years, 1,031 locations, six
+components, and source values are retained. There is no averaging,
+quantization, resampling, or sample reshuffling. NetCDF deflate compression is
+lossless. Every other selected file is copied byte-for-byte.
+
+The derived local tree contains 2,382 files totaling 12,897,656,430 bytes (12.898 GB). It exists only to make repeated
+notebook execution practical and is fully recreated from the one Zenodo record.
+
+## Deliberate upstream exclusions
+
+The canonical record does not contain raw CMIP6 `tas`, `zos`, `zostoga`, `psl`,
+`thetao`, `so`, `msftyz`, `msftmz`, `vo`, or `vmo` archives, nor the entire
+687.548 GB retained FACTS workspace. Those are upstream of this paper's
+checkpoint boundary. The separate `cmip6/` pipeline documents the CMIP6 route;
+this record is sufficient for the final manuscript and supplement analyses.
+
+It also does not contain the two original Hermans et al. EffCS/TCR text files.
+Those can be retrieved from DOI `10.4121/12958079.v1` into the separate ignored
+`external_data/` tree when rebuilding the upstream CMIP6 scenario tables.

@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.0",
+  "dataset_version": "1.0.0",
+  "title": "Analysis checkpoint data for Tesdal et al. (2026), Sterodynamic uncertainty in FACTS",
+  "zenodo_default_limit_bytes": 50000000000,
+  "aggregate_subsets": [
+    {
+      "source": "facts/coupling_tide_gauges.nc",
+      "destination": "facts/coupling_tide_gauges.nc",
+      "scenario": [
+        "ssp119",
+        "ssp126",
+        "ssp245",
+        "ssp370",
+        "ssp585"
+      ],
+      "workflow": [
+        "wf1e",
+        "wf2e",
+        "wf3e"
+      ],
+      "purpose": "Figures 1, 5, 6 and baseline distribution calculations"
+    },
+    {
+      "source": "facts/coupling_n41_tide_gauges.nc",
+      "destination": "facts/coupling_n41_tide_gauges.nc",
+      "scenario": [
+        "ssp245"
+      ],
+      "workflow": [
+        "wf1e",
+        "wf2e",
+        "wf3e"
+      ],
+      "purpose": "Main Table 1"
+    },
+    {
+      "source": "facts/coupling_n28_exclude_amoc_tide_gauges.nc",
+      "destination": "facts/coupling_n28_exclude_amoc_tide_gauges.nc",
+      "scenario": [
+        "ssp245"
+      ],
+      "workflow": [
+        "wf1e",
+        "wf2e",
+        "wf3e"
+      ],
+      "purpose": "Main Table 2 and Supplement Table S6"
+    }
+  ],
+  "facts_top_level_globs": [
+    "onemodule_*.nc",
+    "coupling_ssp*.nc",
+    "coupling_gridded_*.nc",
+    "coupling_*tide_gauges_sl_var_ratio*.nc"
+  ],
+  "tlm_experiment_templates": [
+    "onemodule.tlm.{scenario}.n41",
+    "onemodule.tlm.{scenario}.n41.nocorr",
+    "onemodule.tlm.{scenario}.n41.cmip.nocorr",
+    "onemodule.tlm.{scenario}.n41.exclude.gmtsl",
+    "onemodule.tlm.{scenario}.n41.exclude.amoc",
+    "onemodule.tlm.{scenario}.nocorr",
+    "onemodule.tlm.{scenario}.n28.exclude.amoc"
+  ],
+  "tlm_scenarios": [
+    "ssp126",
+    "ssp245",
+    "ssp585"
+  ],
+  "k14_experiments": [
+    "onemodule.k14.rcp26.nocorr",
+    "onemodule.k14.rcp45.nocorr",
+    "onemodule.k14.rcp85.nocorr"
+  ],
+  "experiment_output_globs": [
+    "*_globalsl.nc",
+    "*_localsl.nc",
+    "*_OceanDyn.nc",
+    "*_CMIP.nc"
+  ],
+  "fair_scenarios": [
+    "ssp119",
+    "ssp126",
+    "ssp245",
+    "ssp370",
+    "ssp585"
+  ],
+  "repository_supporting_directories": [
+    "data/amoc",
+    "data/auxiliary",
+    "data/tables",
+    "cmip6/data"
+  ],
+  "external_supporting_directories": [
+    {
+      "source": "work/data/cmip/esgf/AMOC_z_max",
+      "destination": "data/cmip/esgf/AMOC_z_max",
+      "dataset": "Derived CMIP6 basin-maximum AMOC checkpoints"
+    },
+    {
+      "source": "work/data/cmip/esgf/AMOC_z_at26N_max",
+      "destination": "data/cmip/esgf/AMOC_z_at26N_max",
+      "dataset": "Derived CMIP6 26N AMOC checkpoints"
+    }
+  ],
+  "external_supporting_files": [
+    {
+      "source": "work/eccov4r3_AtlArc_1992to2015_amoc_z_monthly.nc",
+      "destination": "observations/eccov4r3_AtlArc_1992to2015_amoc_z_monthly.nc",
+      "dataset": "ECCO v4r3"
+    },
+    {
+      "source": "work/eccov4r4_AtlArc_1992to2017_amoc_z_monthly.nc",
+      "destination": "observations/eccov4r4_AtlArc_1992to2017_amoc_z_monthly.nc",
+      "dataset": "ECCO v4r4"
+    },
+    {
+      "source": "work/data/meridional_transports.nc",
+      "destination": "observations/meridional_transports.nc",
+      "dataset": "RAPID AMOC transport"
+    },
+    {
+      "source": "work/data/moc_transports.nc",
+      "destination": "observations/moc_transports.nc",
+      "dataset": "RAPID MOC transport"
+    },
+    {
+      "source": "work/data/CMIP6_FACTS_ssp245_global_dsl_change_2081to2100_ref_1986to2005.nc",
+      "destination": "comparisons/CMIP6_FACTS_ssp245_global_dsl_change_2081to2100_ref_1986to2005.nc",
+      "dataset": "CMIP6 dynamic sea-level comparison"
+    },
+    {
+      "source": "work/facts/onemodule_tlm_sterodynamics_CMIP_NEW_YORK_ssp245.csv",
+      "destination": "facts/onemodule_tlm_sterodynamics_CMIP_NEW_YORK_ssp245.csv",
+      "dataset": "FACTS per-model New York sterodynamic checkpoint (SSP2-4.5)"
+    },
+    {
+      "source": "work/facts/onemodule_tlm_sterodynamics_CMIP_NEW_YORK_ssp585.csv",
+      "destination": "facts/onemodule_tlm_sterodynamics_CMIP_NEW_YORK_ssp585.csv",
+      "dataset": "FACTS per-model New York sterodynamic checkpoint (SSP5-8.5)"
+    }
+  ],
+  "canonical_source_layout": {
+    "facts": "zenodo_data/source/facts",
+    "supporting": "zenodo_data/source/supporting",
+    "derived": "zenodo_data/derived"
+  },
+  "repository_supporting_files": [
+    "data/processed/model_subsetting/ssp126_n41.pkl",
+    "data/processed/model_subsetting/ssp245_n41.pkl",
+    "data/processed/model_subsetting/ssp585_n41.pkl"
+  ]
+}

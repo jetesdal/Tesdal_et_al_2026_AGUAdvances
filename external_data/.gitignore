@@ -1,0 +1,6 @@
+*
+!.gitignore
+!README.md
+!hermans2021/
+hermans2021/*
+!hermans2021/.gitkeep
