@@ -1,7 +1,6 @@
-# Tesdal et al. (2026) — AGU Advances
+# Tesdal_et_al_2026_AGUAdvances
 
-Repository for the analysis and reproduction materials associated with Tesdal
-et al. (2026), *Sterodynamic uncertainty in FACTS*, AGU Advances.
+Processing, analysis, and plotting code Tesdal et al. (2026)
 
 ## Reproduction design
 
