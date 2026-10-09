@@ -1,108 +1,94 @@
 # Data requirements
 
-The final manuscript and supplement workflow has one dataset published by this
-project: the canonical Zenodo analysis-checkpoint record described in
-[`zenodo/README.md`](zenodo/README.md). Independently published upstream data
-remain at their authoritative repositories and are not republished by this
-project. A fresh clone does not need access to Stellar, GFDL, `/work/jet`,
-`/scratch/cimes`, or the original notebook tree.
+The final manuscript and supplement workflow uses one project dataset published
+as two files:
 
-## Required published record
+- `tesdal26_facts_output.tgz`
+- `tesdal26_supporting_data.tgz`
 
-The record contains 1,991 files totaling 34,710,606,164 bytes (34.711 GB) and
-is organized as two archives under the same DOI.
+The reproduction procedure depends only on these filenames and their verified
+contents, not on a particular hosting service. Independently published upstream
+data remain with their original publications and are not republished here.
 
-| Collection | Files | Bytes | Contents |
+## Canonical dataset release
+
+| Archive | Files | Uncompressed bytes | Contents |
 | --- | ---: | ---: | --- |
-| FACTS checkpoints | 1,119 | 34,643,147,080 | Three complete tide-gauge aggregates, selected TLM/K14 experiment outputs, gridded/tide-gauge diagnostics, and FaIR samples |
-| Supporting checkpoints | 872 | 67,459,084 | Compact CMIP6 annual series, AMOC products, observations, metadata, model-selection and table sidecars, and published table references |
-| **Total** | **1,991** | **34,710,606,164** | **Single canonical Zenodo record** |
+| `tesdal26_facts_output.tgz` | 1,119 | 34,643,147,080 | Complete tide-gauge aggregates, selected TLM/K14 outputs, gridded and tide-gauge diagnostics, and FaIR samples |
+| `tesdal26_supporting_data.tgz` | 872 | 67,459,036 | Compact CMIP6 series, AMOC products, observations, metadata, model-selection and table sidecars, and reference tables |
+| **Total** | **1,991** | **34,710,606,116** | **One canonical dataset release** |
 
-Exact membership, sizes, roles, publisher provenance, and SHA-256 checksums are
-in [`zenodo/manifests/SOURCE_MANIFEST.csv`](zenodo/manifests/SOURCE_MANIFEST.csv)
-and [`zenodo/manifests/SOURCE_SHA256SUMS`](zenodo/manifests/SOURCE_SHA256SUMS).
+Exact membership, sizes, roles, and SHA-256 checksums are in
+[dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv)
+and [dataset/manifests/SOURCE_SHA256SUMS](dataset/manifests/SOURCE_SHA256SUMS).
 
 ## External original-publication source
 
-The two Hermans et al. (2021) EffCS/TCR text files are deliberately excluded
-from the project Zenodo record and Git bundle. Their authoritative source is
-the 4TU.ResearchData dataset
-[`10.4121/12958079.v1`](https://doi.org/10.4121/12958079.v1), specifically
+The two Hermans et al. (2021) EffCS/TCR text files are deliberately excluded.
+Their authoritative dataset is identified by DOI
+[10.4121/12958079.v1](https://doi.org/10.4121/12958079.v1), specifically
 `Data/ecs_tcr/ecs_cmip6.txt` and `Data/ecs_tcr/tcr_cmip6.txt` inside
 `Data_final.zip`.
 
-Use `python zenodo/scripts/fetch_hermans2021.py` to download and verify the
-official archive and extract the two files into ignored `external_data/`. The
-download is 82,827,424 bytes; the two extracted members total 3,640 bytes. Full
-provenance, checksums, and the publication-boundary rationale are in
-[`zenodo/EXTERNAL_SOURCES.md`](zenodo/EXTERNAL_SOURCES.md).
+Use `python dataset/scripts/fetch_hermans2021.py` to download and verify the
+official archive and extract the two files into ignored `external_data/`.
+The download is 82,827,424 bytes; the two extracted files total 3,640 bytes.
+Checksums and provenance are documented in
+[dataset/EXTERNAL_SOURCES.md](dataset/EXTERNAL_SOURCES.md).
 
-The repository scenario tables retain derived `F`, `lambda`, `ECS`, `TCR`, and
-`T140` columns from this source. All nonmissing values were checked against the
-official files with zero mismatches. The external download is required for an
-upstream rebuild of those CMIP6 scenario tables, not for the final-notebook
-route that begins at the documented analysis-checkpoint boundary. If the
-optional upstream provenance rebuild is performed, the project Zenodo payload
-plus the official Hermans archive total 34,793,433,588 downloaded bytes
-(34.793 GB).
+These files are required only for an optional upstream rebuild of the CMIP6
+scenario tables. They are not required for the final-notebook route beginning
+with the two `tesdal26_*.tgz` archives.
 
-## FACTS experiment dataset
+## FACTS experiment data
 
-The FACTS collection is the experiment-specific dataset for this paper. It
-contains:
+`tesdal26_facts_output.tgz` contains:
 
 - `coupling_tide_gauges.nc`, `coupling_n41_tide_gauges.nc`, and
   `coupling_n28_exclude_amoc_tide_gauges.nc`;
-- selected outputs for baseline, n41, no-correlation, CMIP-only, GMTSL-subset,
-  AMOC-subset, and K14 experiments;
-- plot-ready gridded and tide-gauge summary products; and
-- FaIR GSAT samples for the five SSP scenarios.
+- selected baseline, n41, no-correlation, CMIP-only, GMTSL-subset,
+  AMOC-subset, and K14 outputs;
+- plot-ready gridded and tide-gauge summary products;
+- FaIR GSAT samples for five SSP scenarios.
 
-The record publishes the original complete aggregates.
-`build_analysis_data.py` selects only named scenario/workflow coordinates for
-the local tree, without averaging, resampling, quantization, or reshuffling.
+The complete aggregates are published. `build_analysis_data.py` selects only
+the named scenario and workflow coordinates needed locally, without averaging,
+resampling, quantization, or reshuffling.
 
-## Supporting datasets
+## Supporting data
 
-The supporting archive contains:
+`tesdal26_supporting_data.tgz` contains:
 
-- compact annual CMIP6 GSAT and GMTSL products plus the existing `cmip6/`
-  processing manifests;
+- compact annual CMIP6 GSAT and GMTSL products and processing manifests;
 - derived basin-maximum and 26°N AMOC checkpoints and metric CSVs;
 - ECCO v4r3/v4r4 and RAPID transport checkpoints;
 - the CMIP6/FACTS dynamic-sea-level comparison grid;
-- the FACTS location/grid metadata;
-- the two per-model New York sterodynamic CSVs required by Figure 6;
-- three model-subsetting pickle checkpoints;
-- CMIP6 model metadata, table-building sidecars, and the two small 2100
-  baseline table CSVs; and
+- FACTS location and grid metadata;
+- per-model New York sterodynamic checkpoints required by Figure 6;
+- model-subsetting checkpoints and table-building sidecars;
 - structured reference tables for manuscript-only supplement tables.
 
 ## Local products
 
-Running `python zenodo/scripts/build_analysis_data.py` creates an ignored local
-analysis tree with 2,382 files totaling 12,897,656,430 bytes (12.898 GB). This
-is a deterministic build product, not a second Zenodo dataset. It contains all
-inputs matched by the 28 contracts in
-[`zenodo/RESULT_COVERAGE.csv`](zenodo/RESULT_COVERAGE.csv).
+`python dataset/scripts/build_analysis_data.py` creates
+`input_data/derived/`: 2,382 files totaling 12,897,656,430 bytes. This is a
+deterministic local build product, not a second published dataset.
 
-Running `python zenodo/scripts/run_reproduction.py` then writes figures,
-tables, processing outputs, and executed notebooks below `reproduced/`. The
-verified release run passed 20 of 20 configured executions from 19 distinct
-producer notebooks and independently
-matched all rows of Main Tables 1–2 and Supplement Table S6.
+`python dataset/scripts/run_reproduction.py` writes figures, tables,
+processing outputs, and executed notebooks below `reproduced/`. The verified
+release run passed all 20 configured executions from 19 producer notebooks and
+matched every row of Main Tables 1–2 and Supplement Table S6.
 
 ## Relationship to the CMIP6 pipeline
 
-The raw multi-terabyte CMIP6 acquisition and preprocessing route remains
-documented under [`cmip6/`](cmip6/README.md) and is deliberately not duplicated
-here. Those raw archives are upstream provenance, not required downloads for
-the paper reproduction route. The canonical record begins at retained analysis
-checkpoints produced by that upstream workflow.
+The raw multi-terabyte CMIP6 acquisition and preprocessing route is documented
+under [cmip6/](cmip6/README.md) and is not duplicated elsewhere. Those raw
+inputs are upstream provenance, not required downloads for the paper
+reproduction route.
 
-## Small Git-resident mirror
+## Compact repository checkpoints
 
-`data/` retains 66 compact checkpoints (25,671,003 bytes) with a separate
-checksum inventory. They are useful for provenance and code review, but the
-formal reproduction contract always starts from the complete canonical Zenodo
-record so that every figure and table follows one self-consistent path.
+`data/` retains 66 compact checkpoints totaling 25,671,003 bytes. They support
+inspection, provenance, and lightweight development, but the complete
+reproduction contract starts from the two canonical archives so every figure
+and table follows one self-consistent route.

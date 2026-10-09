@@ -7,15 +7,16 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 
 
 HERE = Path(__file__).resolve().parent
-ZENODO_DIR = HERE.parent
-REPO = ZENODO_DIR.parent
-DEFAULT_DATA = REPO / "zenodo_data" / "derived"
+DATASET_DIR = HERE.parent
+REPO = DATASET_DIR.parent
+DEFAULT_DATA = REPO / "input_data" / "derived"
 GENERATED_METADATA = {"MANIFEST.csv", "SHA256SUMS", "BUILD_SUMMARY.json",
                       "VALIDATION_REPORT.json", "RESULT_COVERAGE_REPORT.csv"}
 
@@ -121,7 +122,7 @@ def validate(data_root: Path, check_hashes: bool, check_netcdf: bool) -> dict:
 
     coverage_rows = []
     producer_notebooks: set[str] = set()
-    with (ZENODO_DIR / "RESULT_COVERAGE.csv").open(newline="") as stream:
+    with (DATASET_DIR / "RESULT_COVERAGE.csv").open(newline="") as stream:
         for row in csv.DictReader(stream):
             missing_patterns = [pattern for pattern in row["required_globs"].split(";")
                                 if not matches(data_root, pattern)]
@@ -133,17 +134,17 @@ def validate(data_root: Path, check_hashes: bool, check_netcdf: bool) -> dict:
                                       if name.endswith(".ipynb"))
 
     notebook_audit = []
-    forbidden_prefixes = ("/work/", "/scratch/", "/home/jt7058", "/net2/")
+    machine_path_pattern = re.compile(r"\/(?:home|work|scratch|net2|archive|uda|vftmp|data_cmip6)\/")
     for relative in sorted(producer_notebooks):
         path = REPO / relative
         notebook = json.loads(path.read_text())
         code = "\n".join("".join(cell.get("source", [])) for cell in notebook["cells"]
                          if cell.get("cell_type") == "code")
-        forbidden = [prefix for prefix in forbidden_prefixes if prefix in code]
-        has_root = "TESDAL_ZENODO_DATA" in code and '"derived"' in code
+        forbidden = sorted(set(machine_path_pattern.findall(code)))
+        has_root = "TESDAL26_DATA" in code and '"derived"' in code
         status = "portable" if has_root and not forbidden else "failed"
         notebook_audit.append({"notebook": relative, "status": status,
-                               "forbidden_prefixes": forbidden})
+                               "forbidden_paths": forbidden})
         if status != "portable":
             errors.append(f"notebook path audit failed: {relative}: {forbidden}")
 

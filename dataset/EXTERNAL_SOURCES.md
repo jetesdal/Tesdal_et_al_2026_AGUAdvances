@@ -25,17 +25,15 @@ Authoritative source:
   <https://ndownloader.figshare.com/files/26175320>, MD5
   `a38d9bba969f7014e0e3388e8612ccd6`, distributed under CC0.
 
-The files retained on the original HPC workspace at
-`/scratch/cimes/jt7058/noaardhpcs/net2/hermans2021/ecs_tcr/` were compared
-byte-for-byte with the two members downloaded from the official Version 1
-archive on 2026-10-09. Both pairs are identical.
+The two retained files were compared byte-for-byte with the members downloaded
+from the official Version 1 archive. Both pairs are identical.
 
 ## Retrieval
 
 Run from the repository root:
 
 ```bash
-python zenodo/scripts/fetch_hermans2021.py
+python dataset/scripts/fetch_hermans2021.py
 ```
 
 The script downloads the official archive, verifies its MD5, extracts only the
@@ -46,17 +44,17 @@ the Hermans-derived columns in each repository scenario table.
 For an already downloaded archive:
 
 ```bash
-python zenodo/scripts/fetch_hermans2021.py --archive /path/to/Data_final.zip
+python dataset/scripts/fetch_hermans2021.py --archive /path/to/Data_final.zip
 ```
 
 ## Publication boundary
 
 The two original text files are deliberately excluded from:
 
-- the Tesdal et al. canonical Zenodo record;
-- `zenodo/manifests/SOURCE_MANIFEST.csv` and `SOURCE_SHA256SUMS`;
-- the Git-resident `data/` bundle; and
-- the local `zenodo_data/source/` and `zenodo_data/derived/` trees.
+- the Tesdal et al. canonical dataset release;
+- `dataset/manifests/SOURCE_MANIFEST.csv` and `SOURCE_SHA256SUMS`;
+- the repository-resident `data/` bundle; and
+- the local `input_data/source/` and `input_data/derived/` trees.
 
 The CMIP6 preprocessing notebooks merged these original values with processed
 GSAT, thermosteric sea-level, and AMOC metrics. Consequently,
@@ -68,6 +66,6 @@ members of the project dataset; the authoritative raw source remains the 4TU
 record above.
 
 The external download is needed when rebuilding those scenario tables from the
-upstream CMIP6 processing notebooks. It is not an additional Zenodo download
+upstream CMIP6 processing notebooks. It is not an additional project-data download
 for users reproducing the paper from the documented analysis-checkpoint
 boundary.

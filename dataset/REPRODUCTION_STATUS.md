@@ -2,14 +2,14 @@
 
 Validation date: 2026-10-09
 
-## Canonical source record
+## Canonical dataset release
 
 - Status: **PASS**
-- One Zenodo record, organized as two payload archives under the same DOI
+- One published dataset release, organized as two payload archives
 - Source files: 1,991
-- Source bytes: 34,710,606,164 (34.711 GB)
+- Source bytes: 34,710,606,116 (34.711 GB)
 - FACTS checkpoints: 1,119 files; 34,643,147,080 bytes
-- Supporting checkpoints: 872 files; 67,459,084 bytes
+- Supporting checkpoints: 872 files; 67,459,036 bytes
 - SHA-256 failures: 0
 - Size failures: 0
 

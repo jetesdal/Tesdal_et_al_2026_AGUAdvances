@@ -20,5 +20,5 @@ amoc_checkpoints,historical_atlarc_monthly,data/cmip/interim/*historical*AtlArc_
 amoc_checkpoints,amoc_z_max,data/cmip/esgf/AMOC_z_max/**,372,14329871,resolved,361 NetCDF and 11 CSV files
 amoc_checkpoints,amoc_z_at26n_max,data/cmip/esgf/AMOC_z_at26N_max/**,52,2646637,resolved,51 NetCDF and one CSV file
 lightweight_inputs,observations_grids_catalogues_sidecars,See DATA_REQUIREMENTS.md,22,39411645,resolved,Unique direct lightweight files counted once
-external_original,hermans_ecs_tcr,external_data/hermans2021/ecs_tcr/{ecs_cmip6.txt|tcr_cmip6.txt},2,3640,external_download,Authoritative Hermans et al. 2021 source DOI 10.4121/12958079.v1; deliberately not redistributed; fetch with zenodo/scripts/fetch_hermans2021.py
+external_original,hermans_ecs_tcr,external_data/hermans2021/ecs_tcr/{ecs_cmip6.txt|tcr_cmip6.txt},2,3640,external_download,Authoritative Hermans et al. 2021 source DOI 10.4121/12958079.v1; deliberately not redistributed; fetch with dataset/scripts/fetch_hermans2021.py
 unresolved,raw_amoc_cmip6,Remote ESGF/Pangeo msftyz msftmz vo and vmo source data,,,remote_unmeasured,Downstream checkpoint products counted instead

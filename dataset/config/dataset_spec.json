@@ -2,7 +2,6 @@
   "schema_version": "2.0",
   "dataset_version": "1.0.0",
   "title": "Analysis checkpoint data for Tesdal et al. (2026), Sterodynamic uncertainty in FACTS",
-  "zenodo_default_limit_bytes": 50000000000,
   "aggregate_subsets": [
     {
       "source": "facts/coupling_tide_gauges.nc",
@@ -142,9 +141,9 @@
     }
   ],
   "canonical_source_layout": {
-    "facts": "zenodo_data/source/facts",
-    "supporting": "zenodo_data/source/supporting",
-    "derived": "zenodo_data/derived"
+    "facts": "input_data/source/facts",
+    "supporting": "input_data/source/supporting",
+    "derived": "input_data/derived"
   },
   "repository_supporting_files": [
     "data/processed/model_subsetting/ssp126_n41.pkl",

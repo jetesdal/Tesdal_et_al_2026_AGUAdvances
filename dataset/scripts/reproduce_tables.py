@@ -14,8 +14,8 @@ import xarray as xr
 
 
 HERE = Path(__file__).resolve().parent
-ZENODO_DIR = HERE.parent
-REPO = ZENODO_DIR.parent
+DATASET_DIR = HERE.parent
+REPO = DATASET_DIR.parent
 
 NAE_2050 = [
     ("T1: St. John’s", 393), ("T11: Newport", 351), ("T21: Chesapeake Bay", 1635),
@@ -116,8 +116,8 @@ def normalized(frame: pd.DataFrame) -> pd.DataFrame:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", type=Path, required=True, help="Merged extraction root containing facts/")
-    parser.add_argument("--output", type=Path, default=ZENODO_DIR.parent / "reproduced" / "tables")
-    parser.add_argument("--reference-root", type=Path, default=ZENODO_DIR / "reference_tables")
+    parser.add_argument("--output", type=Path, default=DATASET_DIR.parent / "reproduced" / "tables")
+    parser.add_argument("--reference-root", type=Path, default=DATASET_DIR / "reference_tables")
     args = parser.parse_args()
     facts = args.data_root.resolve() / "facts"
     args.output.mkdir(parents=True, exist_ok=True)

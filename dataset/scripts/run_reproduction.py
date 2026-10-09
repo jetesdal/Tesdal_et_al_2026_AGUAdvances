@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Execute the final-result notebooks from the locally derived Zenodo data.
+"""Execute the final-result notebooks from the locally derived published archive data.
 
 Each notebook is executed into its own output directory, preserving inline
 figures even when a historical notebook uses the generic filename figure.png.
@@ -14,16 +14,18 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import traceback
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-ZENODO_DIR = HERE.parent
-REPO = ZENODO_DIR.parent
-DEFAULT_DATA = REPO / "zenodo_data" / "derived"
+DATASET_DIR = HERE.parent
+REPO = DATASET_DIR.parent
+DEFAULT_DATA = REPO / "input_data" / "derived"
 DEFAULT_OUTPUT = REPO / "reproduced"
 
 
@@ -35,9 +37,38 @@ def portable_path(path: Path) -> str:
         return str(path.resolve())
 
 
+@contextmanager
+def reproduction_kernel(requested: str | None):
+    """Use the runner's Python interpreter without requiring kernel registration."""
+    if requested:
+        yield requested
+        return
+
+    with tempfile.TemporaryDirectory(prefix="tesdal26-kernel-") as directory:
+        kernel_root = Path(directory)
+        spec_dir = kernel_root / "kernels" / "tesdal26-current"
+        spec_dir.mkdir(parents=True)
+        (spec_dir / "kernel.json").write_text(json.dumps({
+            "argv": [sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"],
+            "display_name": "Tesdal et al. current environment",
+            "language": "python",
+        }, indent=2) + "\n")
+        previous = os.environ.get("JUPYTER_PATH")
+        os.environ["JUPYTER_PATH"] = os.pathsep.join(
+            [str(kernel_root)] + ([previous] if previous else [])
+        )
+        try:
+            yield "tesdal26-current"
+        finally:
+            if previous is None:
+                os.environ.pop("JUPYTER_PATH", None)
+            else:
+                os.environ["JUPYTER_PATH"] = previous
+
+
 def notebook_plan() -> list[Path]:
     plan: list[Path] = []
-    with (ZENODO_DIR / "RESULT_COVERAGE.csv").open(newline="") as stream:
+    with (DATASET_DIR / "RESULT_COVERAGE.csv").open(newline="") as stream:
         for row in csv.DictReader(stream):
             for name in row["producer_notebook"].split(" + "):
                 if name.endswith(".ipynb"):
@@ -63,7 +94,7 @@ def execute_notebook(relative: Path, data_root: Path, output_root: Path,
     output_path = executed_dir / (run_name + ".executed.ipynb")
 
     variables = {
-        "TESDAL_ZENODO_DATA": str(data_root),
+        "TESDAL26_DATA": str(data_root),
         "TESDAL_FIGURE_OUTPUT_DIR": str(output_root / "figures" / relative.stem),
         "TESDAL_TABLE_OUTPUT_DIR": str(output_root / "tables" / relative.stem),
         "TESDAL_PROCESSING_OUTPUT_DIR": str(output_root / "processing" / relative.stem)
@@ -153,22 +184,23 @@ def main() -> None:
 
     results = []
     run_started_epoch = time.time()
-    for number, (relative, variant, extra_environment) in enumerate(plan, 1):
-        suffix = "" if variant == "default" else f" [{variant}]"
-        print(f"[{number}/{len(plan)}] {relative}{suffix}", flush=True)
-        result = execute_notebook(relative, data_root, output_root, args.kernel, args.timeout,
-                                  variant, extra_environment)
-        results.append(result)
-        print(f"  {result['status']} ({result['elapsed_seconds']} s)", flush=True)
-        if result["status"] == "FAIL" and not args.continue_on_error:
-            break
+    with reproduction_kernel(args.kernel) as selected_kernel:
+        for number, (relative, variant, extra_environment) in enumerate(plan, 1):
+            suffix = "" if variant == "default" else f" [{variant}]"
+            print(f"[{number}/{len(plan)}] {relative}{suffix}", flush=True)
+            result = execute_notebook(relative, data_root, output_root, selected_kernel,
+                                      args.timeout, variant, extra_environment)
+            results.append(result)
+            print(f"  {result['status']} ({result['elapsed_seconds']} s)", flush=True)
+            if result["status"] == "FAIL" and not args.continue_on_error:
+                break
 
     tables = subprocess.run(
         [sys.executable, str(HERE / "reproduce_tables.py"), "--data-root", str(data_root),
          "--output", str(output_root / "tables" / "verified")],
         cwd=REPO, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
     )
-    with (ZENODO_DIR / "FIGURE_OUTPUTS.csv").open(newline="") as stream:
+    with (DATASET_DIR / "FIGURE_OUTPUTS.csv").open(newline="") as stream:
         expected_figures = [row["published_asset"] for row in csv.DictReader(stream)]
     recent_figure_files = [path for path in (output_root / "figures").rglob("*")
                            if path.is_file() and path.stat().st_mtime >= run_started_epoch - 2]

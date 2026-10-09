@@ -2,14 +2,14 @@
 
 ## Publication boundary
 
-The single Zenodo record contains **1,991 unique checkpoint files totaling
-34,710,606,164 bytes (34.711 GB)** before archive compression.
+The published dataset release contains **1,991 unique checkpoint files totaling
+34,710,606,116 bytes (34.711 GB)** before archive compression.
 
-| Logical collection in the same record | Files | Bytes | Purpose |
+| Release archive | Files | Bytes | Purpose |
 | --- | ---: | ---: | --- |
 | FACTS checkpoints | 1,119 | 34,643,147,080 | Full aggregates, plot-ready products, selected experiment outputs, and FaIR samples |
-| Supporting checkpoints | 872 | 67,459,084 | CMIP6-derived series, AMOC products, observations, metadata, and table references |
-| **Total** | **1,991** | **34,710,606,164** | Canonical analysis-checkpoint record |
+| Supporting checkpoints | 872 | 67,459,036 | CMIP6-derived series, AMOC products, observations, metadata, and table references |
+| **Total** | **1,991** | **34,710,606,116** | Canonical analysis-checkpoint dataset |
 
 These values are generated in `manifests/SOURCE_BUILD_SUMMARY.json`; membership
 and SHA-256 values are in `manifests/SOURCE_MANIFEST.csv` and
@@ -36,7 +36,7 @@ input to the repository's distillation step.
 ## Supporting checkpoint collection
 
 Supporting files are physically separate from the FACTS archive but published
-under the same Zenodo DOI:
+as part of the same dataset release:
 
 - compact CMIP6 annual GSAT and thermosteric-sea-level series and pipeline
   metadata under `cmip6/data/`;
@@ -62,8 +62,8 @@ are documented in [`EXTERNAL_SOURCES.md`](EXTERNAL_SOURCES.md).
 
 ## Deterministic local derivation
 
-`zenodo/scripts/build_analysis_data.py` maps `zenodo_data/source/` to
-`zenodo_data/derived/`. The only scientific reduction is named coordinate
+`dataset/scripts/build_analysis_data.py` maps `input_data/source/` to
+`input_data/derived/`. The only scientific reduction is named coordinate
 selection on the three large aggregates:
 
 | Source checkpoint | Retained scenario/workflow coordinates | Results |
@@ -78,15 +78,15 @@ quantization, resampling, or sample reshuffling. NetCDF deflate compression is
 lossless. Every other selected file is copied byte-for-byte.
 
 The derived local tree contains 2,382 files totaling 12,897,656,430 bytes (12.898 GB). It exists only to make repeated
-notebook execution practical and is fully recreated from the one Zenodo record.
+notebook execution practical and is fully recreated from the published dataset release.
 
 ## Deliberate upstream exclusions
 
-The canonical record does not contain raw CMIP6 `tas`, `zos`, `zostoga`, `psl`,
+The canonical dataset release does not contain raw CMIP6 `tas`, `zos`, `zostoga`, `psl`,
 `thetao`, `so`, `msftyz`, `msftmz`, `vo`, or `vmo` archives, nor the entire
 687.548 GB retained FACTS workspace. Those are upstream of this paper's
 checkpoint boundary. The separate `cmip6/` pipeline documents the CMIP6 route;
-this record is sufficient for the final manuscript and supplement analyses.
+this dataset release is sufficient for the final manuscript and supplement analyses.
 
 It also does not contain the two original Hermans et al. EffCS/TCR text files.
 Those can be retrieved from DOI `10.4121/12958079.v1` into the separate ignored

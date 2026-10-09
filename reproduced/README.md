@@ -1,6 +1,6 @@
 # Generated reproduction outputs
 
-`zenodo/scripts/run_reproduction.py` writes notebook products here. Each
+`dataset/scripts/run_reproduction.py` writes notebook products here. Each
 notebook receives a separate subdirectory, and executed notebooks retain inline
 outputs. The deterministic table comparison is written under `tables/verified/`
 and the aggregate status is `REPRODUCTION_REPORT.json`.

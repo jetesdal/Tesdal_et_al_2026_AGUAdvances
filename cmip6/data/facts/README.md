@@ -12,7 +12,8 @@ definitive archive used by the Tesdal et al. FACTS TLM/XTLM experiments is:
 tlm_sterodynamics_cmip6_v20221104_data.tgz
 ```
 
-It is not stored in GitHub. It will be distributed through Zenodo. Its exact
+It is not stored in the source repository. It is distributed separately as a
+dataset member. Its exact
 size, SHA-256, archive layout, version history, and the distinction from the
 newer `v2024` pipeline bundle are documented in
 [`../../TLM_INPUT_DATA.md`](../../TLM_INPUT_DATA.md).

@@ -18,12 +18,10 @@ bundle and not the later `v2024` bundle—is the authoritative study input.
 | Role | Direct CMIP6 input bundle for the Tesdal et al. FACTS TLM/XTLM runs |
 | Size | 16,024,651,093 bytes (16.025 GB; 14.924 GiB) |
 | SHA-256 | `f75e80eb26b5e6188e16639728905de6b7f1dab2f71a304da1447692bb471f43` |
-| Original path | `/work/jet/data/cmip/slevel/tlm_sterodynamics_cmip6_v20221104_data.tgz` |
-| Relocated snapshot | `/scratch/cimes/jt7058/noaardhpcs/work/data/cmip/slevel/tlm_sterodynamics_cmip6_v20221104_data.tgz` |
-| Public archive | Zenodo deposit planned; DOI and URL will be added here |
+| Dataset member | Published separately with the project data release |
 
 The checksum identifies the exact archive used by the study and should be
-verified after downloading it from Zenodo.
+verified after downloading it from the published data release.
 
 ## How the archive is produced
 
@@ -68,7 +66,7 @@ reproduction, configure the pipeline to stage
 
 ## Version history in the source workspace
 
-Six packaged versions were retained in `/work/jet/data/cmip/slevel/`. Only the
+Six packaged versions were retained in the source workspace. Only the
 last one is the definitive Tesdal-study input.
 
 | Archive | Bytes | Status |

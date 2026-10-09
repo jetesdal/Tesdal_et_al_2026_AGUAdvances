@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Materialize the analysis-ready tree from the canonical Zenodo checkpoints.
+"""Materialize the analysis-ready tree from the canonical source checkpoints.
 
-The Zenodo record contains original, full-resolution checkpoint files. This
+The published archives contain original, full-resolution checkpoint files. This
 script performs the documented scenario/workflow selections and creates the
 smaller local tree consumed by the manuscript notebooks. The output is a build
 artifact and is never uploaded as a second dataset.
@@ -22,11 +22,11 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-ZENODO_DIR = HERE.parent
-REPO = ZENODO_DIR.parent
-DEFAULT_SPEC = ZENODO_DIR / "config" / "dataset_spec.json"
-DEFAULT_SOURCE = REPO / "zenodo_data" / "source"
-DEFAULT_OUTPUT = REPO / "zenodo_data" / "derived"
+DATASET_DIR = HERE.parent
+REPO = DATASET_DIR.parent
+DEFAULT_SPEC = DATASET_DIR / "config" / "dataset_spec.json"
+DEFAULT_SOURCE = REPO / "input_data" / "source"
+DEFAULT_OUTPUT = REPO / "input_data" / "derived"
 
 
 @dataclass(frozen=True)
@@ -134,7 +134,7 @@ def collect_items(spec: dict, source_root: Path, output: Path) -> tuple[list[Ite
                            output / reference, "published table reference"))
 
     # Compatibility view used by the historical notebooks. These are aliases of
-    # files already present under cmip6/data, not additional Zenodo source data.
+    # files already present under cmip6/data, not additional source data.
     for kind in ("gsat", "gmtsl"):
         source_dir = support_source / "cmip6" / "data" / "annual" / kind
         for source in sorted(source_dir.glob("*.nc")):
@@ -249,8 +249,8 @@ def build(spec_path: Path, source_root: Path, output: Path, manifest_path: Path,
         "title": spec["title"],
         "dataset_version": spec["dataset_version"],
         "created_utc": datetime.now(timezone.utc).isoformat(),
-        "source": "canonical Zenodo analysis-checkpoint record",
-        "status": "local derived build product; do not deposit as a second dataset"
+        "source": "canonical analysis-checkpoint archives",
+        "status": "local derived build product; do not publish as a second dataset"
     }
     (output / "COLLECTION_INFO.json").write_text(json.dumps(info, indent=2) + "\n")
 
@@ -264,7 +264,7 @@ def build(spec_path: Path, source_root: Path, output: Path, manifest_path: Path,
             "sha256": sha256(path),
             "operation": item.operation if item else "generated",
             "role": item.role if item else "collection metadata",
-            "source_relative_path": item.source_relative.as_posix() if item else "zenodo/config/dataset_spec.json",
+            "source_relative_path": item.source_relative.as_posix() if item else "dataset/config/dataset_spec.json",
             "source_bytes": item.source.stat().st_size if item else ""
         })
 
@@ -293,7 +293,7 @@ def main() -> None:
     parser.add_argument("--spec", type=Path, default=DEFAULT_SPEC)
     parser.add_argument("--source-root", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--source-manifest", type=Path, default=ZENODO_DIR / "manifests" / "SOURCE_MANIFEST.csv")
+    parser.add_argument("--source-manifest", type=Path, default=DATASET_DIR / "manifests" / "SOURCE_MANIFEST.csv")
     parser.add_argument("--verify-source-hashes", action="store_true",
                         help="Rehash all 34.7 GB before building (recommended once after download).")
     parser.add_argument("--dry-run", action="store_true", help="Check membership and paths without writing outputs.")

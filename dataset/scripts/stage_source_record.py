@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Stage and inventory the canonical Zenodo analysis-checkpoint record.
+"""Stage and inventory the canonical analysis-checkpoint archives.
 
-This is a maintainer/publisher utility. Reproduction users download its output
-from Zenodo and run build_analysis_data.py; they never need the original HPC
-paths supplied to this command.
+This is a maintainer utility. Reproduction users download its output and run
+build_analysis_data.py; they never need the original workspace paths supplied
+to this command.
 """
 
 from __future__ import annotations
@@ -20,11 +20,11 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-ZENODO_DIR = HERE.parent
-REPO = ZENODO_DIR.parent
-DEFAULT_SPEC = ZENODO_DIR / "config" / "dataset_spec.json"
-DEFAULT_STAGING = ZENODO_DIR / "source_staging"
-DEFAULT_MANIFEST_DIR = ZENODO_DIR / "manifests"
+DATASET_DIR = HERE.parent
+REPO = DATASET_DIR.parent
+DEFAULT_SPEC = DATASET_DIR / "config" / "dataset_spec.json"
+DEFAULT_STAGING = DATASET_DIR / "source_staging"
+DEFAULT_MANIFEST_DIR = DATASET_DIR / "manifests"
 
 
 @dataclass(frozen=True)
@@ -105,7 +105,7 @@ def collect_source_items(spec: dict, facts_root: Path, work_root: Path) -> list[
         destination = Path("supporting") / entry["destination"]
         items.append(SourceItem("supporting", source, destination, entry["dataset"]))
 
-    reference_dir = ZENODO_DIR / "reference_tables"
+    reference_dir = DATASET_DIR / "reference_tables"
     items.extend(iter_tree("supporting", reference_dir, Path("supporting/reference_tables"),
                            "published table reference"))
 
@@ -157,8 +157,7 @@ def stage(spec_path: Path, facts_root: Path, work_root: Path, staging: Path,
             "relative_path": item.relative_path.as_posix(),
             "bytes": item.source.stat().st_size,
             "sha256": checksum,
-            "role": item.role,
-            "publisher_source_path": str(item.source)
+            "role": item.role
         })
         if number % 100 == 0 or number == len(items):
             print(f"[{number}/{len(items)}] inventoried", flush=True)
@@ -184,8 +183,7 @@ def stage(spec_path: Path, facts_root: Path, work_root: Path, staging: Path,
                 "bytes": sum(int(row["bytes"]) for row in rows if row["collection"] == collection)
             }
             for collection in ("facts", "supporting")
-        },
-        "zenodo_default_limit_bytes": spec["zenodo_default_limit_bytes"]
+        }
     }
     (manifest_dir / "SOURCE_BUILD_SUMMARY.json").write_text(json.dumps(summary, indent=2) + "\n")
     if not manifest_only:

@@ -1,9 +1,8 @@
 # External CMIP6 data inventory
 
 This inventory documents generated CMIP6/FACTS data found in the relocated
-workflow snapshot but **not available in the GitHub repository**. It was
-measured on 2026-10-08 from `/scratch/cimes/jt7058/noaardhpcs/work`, which
-mirrors the original `/work/jet` workspace.
+workflow snapshot but **not available in the source repository**. It was
+measured on 2026-10-08 from the retained CMIP6 workflow snapshot.
 
 Sizes below are apparent file bytes—the amount that would be uploaded—not
 filesystem block usage. GB is decimal (10^9 bytes); GiB and TiB are binary.
@@ -16,7 +15,7 @@ filesystem block usage. GB is decimal (10^9 bytes); GiB and TiB are binary.
 | Pipeline-adjacent/legacy products and versioned packages | 235 | 287,187,569,876 | 287.188 | 0.261 |
 | Final FACTS-ready outputs (not intermediates) | 882 | 22,728,016,098 | 22.728 | 0.021 |
 | Archive directories/likely duplicate copies | 383 | 32,000,035,546 | 32.000 | 0.029 |
-| **All generated material physically absent from GitHub** | **4,795** | **3,257,630,005,306** | **3,257.630** | **2.963** |
+| **All generated material physically absent from repository** | **4,795** | **3,257,630,005,306** | **3,257.630** | **2.963** |
 
 
 The total needed for the documented processing chain is **2,915,714,383,786 bytes
@@ -26,17 +25,17 @@ versions, final FACTS outputs, and physical archive copies. Archive copies are r
 but should not be treated as unique scientific content.
 
 The committed GSAT/GMTSL annual NetCDFs, summary CSVs, observational CSV, and
-grid auxiliaries are not included here because they are already in GitHub.
+grid auxiliaries are not included here because they are already in repository.
 
 ## Original Hermans et al. climate-sensitivity input
 
 The exploratory `zostoga_analysis.ipynb` and `zostoga_vs_gsat.ipynb` notebooks
 merge `ecs_cmip6.txt` and `tcr_cmip6.txt` from the supporting dataset for
 Hermans et al. (2021). These are not generated CMIP6 products and must not be
-placed in the Tesdal et al. Zenodo record. Fetch them from the authoritative
+placed in the Tesdal et al. dataset release. Fetch them from the authoritative
 4TU.ResearchData Version 1 record, DOI `10.4121/12958079.v1`, using
-`python ../zenodo/scripts/fetch_hermans2021.py`. Exact archive/member checksums
-and the derived-table validation are in `../zenodo/EXTERNAL_SOURCES.md`.
+`python ../dataset/scripts/fetch_hermans2021.py`. Exact archive/member checksums
+and the derived-table validation are in `../dataset/EXTERNAL_SOURCES.md`.
 
 ## Definitive Tesdal-study FACTS input archive
 
@@ -49,8 +48,8 @@ additional independent scientific dataset.
 | --- | --- |
 | Size | 16,024,651,093 bytes (16.025 GB; 14.924 GiB) |
 | SHA-256 | `f75e80eb26b5e6188e16639728905de6b7f1dab2f71a304da1447692bb471f43` |
-| Source | `/work/jet/data/cmip/slevel/tlm_sterodynamics_cmip6_v20221104_data.tgz` |
-| Distribution | Zenodo deposit planned; DOI and URL to be added |
+| Source | `data/cmip/slevel/tlm_sterodynamics_cmip6_v20221104_data.tgz` |
+| Distribution | published archive deposit planned; DOI and URL to be added |
 
 This exact version is the study artifact. Five older packages in the same
 directory are superseded, and the later `v2024` archive named by current
@@ -62,7 +61,7 @@ pipeline compatibility notes.
 
 ### Step 1: standardized and derived monthly archives
 
-These are tarred Zarr stores in `/work/jet/data/cmip/zarr/`.
+These are tarred Zarr stores in `data/cmip/zarr/`.
 
 | Dataset class | Files | GB | GiB |
 | --- | ---: | ---: | ---: |
@@ -85,7 +84,7 @@ Subtotal: **2,688,965,570,560 bytes (2,688.966 GB; 2.446 TiB)**.
 ### Step 1: monthly NetCDF and static-grid intermediates
 
 These are the pipeline-relevant files selected from
-`/work/jet/data/cmip/interim/`; unrelated AMOC files in that shared directory
+`data/cmip/interim/`; unrelated AMOC files in that shared directory
 are excluded.
 
 | Dataset class | Files | GB | GiB |
@@ -150,57 +149,22 @@ project data. In the snapshot these include `data/cmip/netcdf/` (~5.7 TB),
 `data/cmip/esgf/` (~228 GB), `data/cmip/pangeo/` (~188 GB), and
 `data/cmip/uda/` (~43 GB). These are source downloads/caches, not generated
 interim datasets, and some belong to unrelated analyses. The broader
-`/work/jet/facts/` tree is likewise outside this CMIP6 preprocessing scope.
+`facts/` tree is likewise outside this CMIP6 preprocessing scope.
 
-## Can this be stored in Zenodo?
+## Publication scope
 
-The definitive Tesdal-study input archive can be stored in Zenodo and will be
-provided there. It is one 16.025 GB file, below the normal single-record size
-and file-count limits. The DOI and download URL will be added to
-[TLM_INPUT_DATA.md](TLM_INPUT_DATA.md) after publication.
-
-The complete multi-terabyte intermediate collection cannot be stored as a
-normal single Zenodo deposit. Zenodo currently allows 50 GB and 100 files per
-record. A one-time quota increase can raise a single record to at most 200 GB,
-and Zenodo explicitly says that splitting one large dataset across many records
-merely to evade the 50 GB limit is not fair use:
-
-- [Zenodo: manage files](https://help.zenodo.org/docs/deposit/manage-files/)
-- [Zenodo: manage storage quota](https://help.zenodo.org/docs/deposit/manage-quota/)
-- [Zenodo size-limit and fair-use FAQ](https://support.zenodo.org/help/en-gb/1-upload-deposit/80-what-are-the-size-limitations-of-zenodo)
-
-The 2.916 TB critical set is about 14.6 times the exceptional 200 GB
-single-record ceiling. The complete 3.258 TB physical footprint is about 16.3
-times that ceiling. It also contains thousands of files, so packaging would be
-required even for smaller subsets.
-
-A practical publication plan is:
-
-1. Keep code, notebooks, manifests, and lightweight checkpoints in GitHub.
-2. Deposit `tlm_sterodynamics_cmip6_v20221104_data.tgz` in the Tesdal Zenodo
-   record together with the GitHub release metadata, inventory, and checksum.
-3. Publish the Zenodo DOI in this repository and verify downloaded copies
-   against the recorded SHA-256.
-4. Store the multi-terabyte monthly and annual-spatial intermediates in an
-   institutional/object store designed for large scientific datasets, with
-   durable HTTPS or Globus access.
-5. Link that large-data location from both the repository and Zenodo record.
-6. If additional oversized subsets are to be placed in Zenodo, obtain an
-   explicit exceptional agreement rather than splitting one dataset across
-   many records.
-
-Some semantically independent subsets fit individually: the annual 1-degree
-`psl` set is 30.680 GB and the annual 1-degree `zos` set is 32.919 GB. The
-62.541 GB corrected `zos_ibe` and 100.377 GB native `zos` sets require increased
-quota. More than 100 files in each spatial set means they would also need to be
-packaged into archives.
+The 16.025 GB definitive TLM input archive is suitable for the project data
+release. The multi-terabyte intermediate collection is not part of that release;
+it should remain in storage intended for large scientific workflows. The exact
+archive checksum and logical contents are documented so the study input can be
+identified independently of its hosting location.
 
 ## Machine-readable inventories
 
 - [`external_data_inventory.csv`](external_data_inventory.csv) summarizes every
   dataset class and evaluates the 50 GB, 200 GB, and 100-file thresholds.
 - [`external_file_manifest.csv`](external_file_manifest.csv) lists all
-  4,795 physical files, logical `/work/jet` path, class, and exact size.
+  4,795 physical files, logical relative path, class, and exact size.
 
 The manifest intentionally omits checksums for the full 3.258 TB collection
 because hashing it would require reading the entire dataset. The definitive

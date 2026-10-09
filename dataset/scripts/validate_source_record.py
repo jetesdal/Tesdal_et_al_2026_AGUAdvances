@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate an extracted canonical Zenodo source-checkpoint record."""
+"""Validate the extracted canonical source-checkpoint archives."""
 
 from __future__ import annotations
 
@@ -12,14 +12,12 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-ZENODO_DIR = HERE.parent
-REPO = ZENODO_DIR.parent
-DEFAULT_SOURCE = REPO / "zenodo_data" / "source"
-DEFAULT_MANIFEST = ZENODO_DIR / "manifests" / "SOURCE_MANIFEST.csv"
+DATASET_DIR = HERE.parent
+REPO = DATASET_DIR.parent
+DEFAULT_SOURCE = REPO / "input_data" / "source"
+DEFAULT_MANIFEST = DATASET_DIR / "manifests" / "SOURCE_MANIFEST.csv"
 IGNORED = {".gitkeep", "README.md", "SOURCE_VALIDATION_REPORT.json", "SOURCE_MANIFEST.csv",
            "SOURCE_SHA256SUMS", "SOURCE_BUILD_SUMMARY.json"}
-LIMIT = 50_000_000_000
-
 
 def sha256(path: Path, block_size: int = 16 * 1024 * 1024) -> str:
     digest = hashlib.sha256()
@@ -58,8 +56,6 @@ def validate(source_root: Path, manifest_path: Path, check_hashes: bool) -> dict
             checksum_failures += 1
 
     total_bytes = sum(int(row["bytes"]) for row in rows)
-    if total_bytes >= LIMIT:
-        errors.append(f"source record is {total_bytes} bytes and exceeds the default Zenodo quota")
     report = {
         "validated_utc": datetime.now(timezone.utc).isoformat(),
         "status": "PASS" if not errors else "FAIL",
@@ -69,7 +65,6 @@ def validate(source_root: Path, manifest_path: Path, check_hashes: bool) -> dict
         "checksum_validation": check_hashes,
         "checksum_failures": checksum_failures,
         "size_failures": size_failures,
-        "zenodo_default_limit_bytes": LIMIT,
         "errors": errors
     }
     source_root.mkdir(parents=True, exist_ok=True)

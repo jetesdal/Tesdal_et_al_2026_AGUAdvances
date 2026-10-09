@@ -17,3 +17,4 @@ regionmask>=0.13
 rasterio>=1.4
 jupyterlab>=4.0
 nbconvert>=7.0
+ipykernel>=6.0

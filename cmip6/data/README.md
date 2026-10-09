@@ -2,7 +2,7 @@
 
 This directory contains the lightweight data needed to inspect the processing
 results and run the scalar branches of the final FACTS export without access to
-the original Stellar/GFDL filesystem.
+the complete upstream workspace.
 
 ## Inventory
 
@@ -18,9 +18,8 @@ the original Stellar/GFDL filesystem.
 
 ## Provenance
 
-The files were copied on 2026-10-08 from the relocated snapshot rooted at
-`/scratch/cimes/jt7058/noaardhpcs/work`, which mirrors the original workflow
-under `/work/jet`. The copy operation did not modify the scientific data.
+The files were copied from the retained workflow snapshot without modifying
+the scientific data.
 
 Source mappings:
 
@@ -51,18 +50,17 @@ time and build paths beneath `DATA_DIR`. In particular:
 
 The completed `facts/` tree is then packaged for FACTS TLM/XTLM. The exact
 Tesdal-study input is `tlm_sterodynamics_cmip6_v20221104_data.tgz`, which will
-be distributed through Zenodo rather than GitHub. See
+be published separately rather than stored in the source repository. See
 [`../TLM_INPUT_DATA.md`](../TLM_INPUT_DATA.md) for its checksum and provenance.
 
 ## Data not committed
 
 Monthly CMIP6 stores and gridded annual `zos`, `psl`, and `zos_ibe` fields are
 not included. The reproduction-critical uncommitted intermediates total
-2,915,714,383,786 bytes (2.916 TB; 2.652 TiB). Put the spatial files outside
-Git and set `CMIP6_SPATIAL_DATA_DIR`. The default placeholder is
-`external/spatial/`, whose contents are ignored by Git. `CMIP6_ZOS_IBE_DIR` can
+2,915,714,383,786 bytes (2.916 TB; 2.652 TiB). Put the spatial files outside the source repository and set `CMIP6_SPATIAL_DATA_DIR`. The default placeholder is
+`external/spatial/`, whose contents are ignored by version control. `CMIP6_ZOS_IBE_DIR` can
 override the Step 4 location for corrected `zos` specifically.
 
 See [`../EXTERNAL_DATA_INVENTORY.md`](../EXTERNAL_DATA_INVENTORY.md) for the
-complete inventory, totals, Zenodo assessment, category CSV, and 4,795-file
+complete inventory, totals, publication-size assessment, category CSV, and 4,795-file
 manifest.

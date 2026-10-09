@@ -1,4 +1,4 @@
-class,logical_path_or_pattern,file_or_store_count,internal_file_count,bytes,github_recommendation,producer
+class,logical_path_or_pattern,file_or_store_count,internal_file_count,bytes,repository_recommendation,producer
 coupling_zarr,facts/coupling_{scenario}_gridded_{workflow}_2020to2100/,35,15743,664091129876,external_storage,processing/coupling_gridded_to_zarr.ipynb
 coupling_tide_gauge_aggregates,facts/coupling*_tide_gauges.nc,6,6,45419889950,external_storage,processing/coupling_tide_gauges.ipynb
 coupling_per_scenario_grids,facts/coupling_ssp*_gridded_*.nc,498,498,265719852,select_only,processing/coupling_gridded_ds.ipynb and processing/var_ratio-gridded_ds.ipynb

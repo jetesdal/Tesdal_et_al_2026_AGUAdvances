@@ -1,9 +1,7 @@
 # Manuscript analysis and reproduction map
 
-This inventory maps analysis notebooks under `/home/jt7058/notebooks`, with the
-main search rooted at `/home/jt7058/notebooks/gfdl/251020/SeaLevel`, to the
-figures and tables in `Sterodynamic_uncertainty_FACTS/2026AV002677_Merged_PDF.pdf`
-and the manuscript source. It was assembled on 2026-10-08.
+This inventory maps the analysis notebooks retained in this repository to the
+figures and tables in the merged manuscript PDF and manuscript source.
 
 The selected notebooks are copied into:
 
@@ -13,8 +11,7 @@ The selected notebooks are copied into:
 
 The notebooks retain their stored outputs and most of their provenance state.
 All final-result notebooks resolve inputs from the local derived-data tree and
-write to repository-local reproduction directories. The canonical Zenodo source
-record and derivation script replace cluster-specific final-analysis paths.
+write to repository-local reproduction directories. The canonical source archives and derivation script replace cluster-specific final-analysis paths.
 
 ## Overall analysis flow
 
@@ -24,7 +21,7 @@ record and derivation script replace cluster-specific final-analysis paths.
    EffCS/TCR files available from DOI `10.4121/12958079.v1`.
 2. FACTS projection experiments use those processed inputs. The selected original
    FACTS analysis checkpoints required by the paper are published in the single
-   canonical Zenodo record; the complete upstream experiment workspace is not a
+   canonical dataset release; the complete upstream experiment workspace is not a
    reproduction prerequisite.
 3. The notebooks in `processing/` aggregate coupling diagnostics, total-local-
    mean (TLM) fields, variance ratios, timing diagnostics, and AMOC metrics.
@@ -73,8 +70,7 @@ stored output predates some final layout revisions.
 
 ## AMOC constraint lineage
 
-The revised AMOC analysis is stored at the top level of
-`/home/jt7058/notebooks`, outside the original SeaLevel search root:
+The revised AMOC analysis is represented by the retained notebooks below:
 
 1. `processing/AMOC_strength.ipynb` calculates the CMIP6 present-day AMOC
    metrics.
@@ -138,12 +134,11 @@ strength branch that is not represented in that destination pipeline.
   not redistributed. The upstream `zostoga_analysis.ipynb` and
   `zostoga_vs_gsat.ipynb` notebooks read them before constructing the scenario
   tables. A pinned publisher download and validation recipe is documented in
-  `zenodo/EXTERNAL_SOURCES.md`.
+  `dataset/EXTERNAL_SOURCES.md`.
 - All executable cells in the publication notebooks use the local derived-data
-  root or repository-local output directories. Stored historical outputs may
-  still display original cluster paths, but they are not executed.
+  root or repository-local output directories.
 
-The one canonical Zenodo checkpoint record makes every final plotting and table
+The canonical analysis-checkpoint archives makes every final plotting and table
 stage portable. It is intentionally an analysis-checkpoint boundary rather than
 a claim that the multi-terabyte raw CMIP6 and complete FACTS module workflow can
 be rerun from this repository alone.

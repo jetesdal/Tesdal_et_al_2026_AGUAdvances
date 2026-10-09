@@ -3,11 +3,11 @@
 This directory preserves the notebooks used to transform CMIP6 output into the
 CMIP6 input datasets consumed by the FACTS experiments for Tesdal et al. (2026).
 The workflow below was reverse-engineered from notebook code, saved outputs,
-file names, and the original HPC paths.
+file names, and stored notebook outputs.
 
 The definitive CMIP6 input archive used by the Tesdal et al. FACTS TLM/XTLM
 experiments is **`tlm_sterodynamics_cmip6_v20221104_data.tgz`**. It will be
-distributed through Zenodo and is identified by an exact size and SHA-256 in
+distributed with the published data release and is identified by an exact size and SHA-256 in
 [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md). Later pipelines may request a `v2024`
 archive, but that later filename is not the study input.
 
@@ -95,7 +95,12 @@ so it can be opened from either the repository root or its notebook directory.
 No user-specific absolute path is needed for the included files.
 
 The standardized monthly stores and the spatial annual fields are too large to
-commit. Step 1 notebooks retain their original HPC source paths as provenance.
+commit. Step 1 notebooks use `TESDAL26_CMIP6_WORK` for generated working files
+and `TESDAL26_CMIP6_SOURCE` for locally acquired upstream inputs. By default,
+these resolve to `input_data/cmip6_work/` and `input_data/cmip6_source/`.
+The source root uses neutral subdirectories such as `archive/`, `mirror/`,
+`raw/gfdl/`, and `observations/`; users can populate only the branches needed
+for the model-specific route they run.
 For Steps 2C, 2D, and 3B, set `CMIP6_SPATIAL_DATA_DIR` to a directory containing
 the annual `zos`, `psl`, and corrected `zos_ibe` products. If it is not set,
 the notebooks look in `data/external/spatial/`. For Step 4 `zos` export, the
@@ -173,12 +178,12 @@ Additional routes and helpers are preserved in:
 The downstream notebooks discover products using these naming conventions:
 
 ~~~
-/work/jet/data/cmip/interim/
+$TESDAL26_CMIP6_WORK/data/cmip/interim/
   {model}_{experiment}_{member}_global_{years}_tref_monthly.nc
   {model}_{experiment}_{member}_global_{years}_zostoga_monthly.nc
   {model}_{scenario}_{member}_global_{years}_zostoga_ref_monthly.nc
 
-/work/jet/data/cmip/zarr/
+$TESDAL26_CMIP6_WORK/data/cmip/zarr/
   {model}_{experiment}_{member}_global_{years}_tas_monthly/
   {model}_{experiment}_{member}_global_{years}_zos_monthly/
   {model}_{experiment}_{member}_global_{years}_psl_monthly/
@@ -440,7 +445,7 @@ experiments in the Tesdal study. It contains `cmip6/tas/`,
 bytes and has SHA-256
 `f75e80eb26b5e6188e16639728905de6b7f1dab2f71a304da1447692bb471f43`.
 
-The archive is not committed to GitHub. It will be provided through a Zenodo
+The archive is not committed to repository. It will be provided through a published archive
 record; add the DOI and download URL to [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md)
 when the record is published.
 
@@ -481,7 +486,7 @@ Before launching FACTS, confirm that:
 
 The repository includes about 11 MB of annual scalar products, summary tables,
 and grid auxiliaries. The reproduction-critical generated intermediates that
-remain outside GitHub total **2,915,714,383,786 bytes (2.916 TB; 2.652 TiB)**.
+remain outside repository total **2,915,714,383,786 bytes (2.916 TB; 2.652 TiB)**.
 This includes 2.689 TB of monthly Zarr archives and these annual spatial fields:
 
 - annual 1-degree `psl`: approximately 30.7 GB;
@@ -496,13 +501,13 @@ generated-but-uncommitted footprint to **3.258 TB
 
 The definitive compressed TLM input archive is a publication artifact rather
 than an additional 16 GB of unique scientific content: it packages the final
-Step 4 files. At 16.025 GB and one file it can be deposited in Zenodo, unlike
+Step 4 files. At 16.025 GB and one file it can be deposited in published archive, unlike
 the multi-terabyte intermediate collection.
 
-Keep those products outside Git and point `CMIP6_SPATIAL_DATA_DIR` (and, when
+Keep those products outside the version-controlled tree and point `CMIP6_SPATIAL_DATA_DIR` (and, when
 needed, `CMIP6_ZOS_IBE_DIR`) at their location.
 
-The complete category inventory, exact byte totals, Zenodo feasibility
+The complete category inventory, exact byte totals, published archive feasibility
 assessment, and file-level manifest are in
 [EXTERNAL_DATA_INVENTORY.md](EXTERNAL_DATA_INVENTORY.md).
 
