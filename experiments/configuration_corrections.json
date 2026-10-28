@@ -36,25 +36,6 @@
       "NorESM2-LM",
       "NorESM2-MM"
     ],
-    "previous_excluded_models": [
-      "BCC-CSM2-MR",
-      "CESM2",
-      "CESM2-FV2",
-      "CESM2-WACCM",
-      "CIESM",
-      "E3SM-1-1",
-      "FGOALS-g3",
-      "GFDL-CM4",
-      "GFDL-CM4Xp125",
-      "GFDL-CM4Xp25",
-      "GFDL-SPEAR",
-      "GISS-E2-1-G",
-      "HadGEM3-GC31-MM",
-      "MRI-ESM2-0",
-      "NorESM2-LM",
-      "NorESM2-MM",
-      "UKESM1-1-LL"
-    ],
     "excluded_models": [
       "AWI-CM-1-1-MR",
       "BCC-CSM2-MR",
@@ -85,8 +66,6 @@
     ],
     "changed": true,
     "source_path": "/scratch/cimes/jt7058/noaardhpcs/work/facts/experiments/coupling.ssp245.n28.exclude.amoc/config.yml",
-    "parent_config_path": "/scratch/cimes/jt7058/noaardhpcs/work/facts/experiments/onemodule.tlm.ssp245.n28/config.yml",
-    "parent_config_sha256": "371a706da13ad88084767064d222d5714ce27e3dcd813b4d8544a4e471006e86",
     "reference_table_path": "/home/jt7058/projects/facts/Tesdal_et_al_2026_AGUAdvances/dataset/reference_tables/supplement_table_s5_amoc_subset.csv",
     "reference_table_sha256": "83a6ec3c1f0559f59efebc3d0b49a3de44bea3a1c43ae82a21f05b40e6a69940"
   },

@@ -23,14 +23,16 @@ independently published source inputs
 external_data/                      local and ignored
 ```
 
-Start with [dataset/README.md](dataset/README.md). The exact 2,078-file,
-34,711,489,204-byte source boundary is recorded in
+Start with [dataset/README.md](dataset/README.md). The exact 1,717-file,
+34,045,526,260-byte source boundary is recorded in
 [dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv).
 [dataset/RESULT_COVERAGE.csv](dataset/RESULT_COVERAGE.csv) maps all 28 main and
 supplementary results to their notebooks and required data.
 
 ## Repository contents
 
+- [experiments/](experiments/README.md): paper experiment configurations, with
+  a main-paper or supporting-information role for every retained experiment;
 - [processing/](processing/README.md): retained intermediate-processing and
   AMOC provenance notebooks;
 - [figures/](figures/README.md): notebooks producing manuscript and supplement

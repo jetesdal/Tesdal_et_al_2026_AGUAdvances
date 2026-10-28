@@ -11,7 +11,7 @@ provenance review, and lightweight development. The 66 scientific files total
 | `tables/` | 13 | 161,802 | CMIP6 metadata and table-building sidecars |
 | `processed/variance_ratio/` | 19 | 10,919,065 | Main-panel variance ratios |
 | `processed/timing/` | 9 | 4,802,166 | Main-panel threshold-crossing maps |
-| `processed/model_subsetting/` | 15 | 6,491,828 | TLM subset maps and selection checkpoints |
+| `processed/model_subsetting/` | 15 | 6,491,828 | TLM subset maps, including the 23-model AMOC selection, and metadata checkpoints |
 
 [repository_bundle_manifest.csv](repository_bundle_manifest.csv) records the
 size, SHA-256 digest, role, and producer or origin of each file. Verify the

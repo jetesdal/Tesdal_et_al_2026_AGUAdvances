@@ -1,53 +1,10 @@
 {
   "audit_date": "2026-10-28",
-  "source": "/scratch/cimes/jt7058/noaardhpcs/work/facts/experiments",
-  "immediate_directories": 217,
-  "directories_with_recursive_config": 217,
-  "direct_definitions": 123,
-  "grid_containers": 92,
-  "archive_containers": 2,
-  "recursive_config_files": 539,
-  "recursive_workflow_files": 528,
-  "recursive_location_files": 540,
-  "recursive_files": 13650,
-  "config_content_hashes": 167,
-  "unique_direct_input_triples": 120,
-  "identical_direct_inputs": [
-    {
-      "experiments": [
-        "coupling.ssp126.n28.exclude.amoc",
-        "coupling.ssp126.n41.exclude.amoc"
-      ],
-      "config_sha256": "dd9b1731e368afea6ee27f6ac3fe9869720d5015daa3b90653eeaf98a4fcb962",
-      "location_sha256": "cb7496b776b4884a7b8a5d8b319e8487dab088d9e14f7ccfb647bc98773fff87",
-      "workflow_sha256": "caf31d70247fce9ade2a6a5dc8fefb461779e3475dc03ad652fb4f1a88d34623"
-    },
-    {
-      "experiments": [
-        "coupling.ssp245.n28.exclude.amoc",
-        "coupling.ssp245.n41.exclude.amoc"
-      ],
-      "config_sha256": "18d22f888fe6af389ed92007e45250589a98ffd257b2024e067379a98ba05435",
-      "location_sha256": "cb7496b776b4884a7b8a5d8b319e8487dab088d9e14f7ccfb647bc98773fff87",
-      "workflow_sha256": "682f562a53b5bdc771403e1972d0f6f854d28889c4771111bf939bc4804b9296"
-    },
-    {
-      "experiments": [
-        "coupling.ssp585.n28.exclude.amoc",
-        "coupling.ssp585.n41.exclude.amoc"
-      ],
-      "config_sha256": "86af52fa9b151619e55e74daeb1d505002649e26a92064724e90209eaeddfef9",
-      "location_sha256": "cb7496b776b4884a7b8a5d8b319e8487dab088d9e14f7ccfb647bc98773fff87",
-      "workflow_sha256": "4f78545a74e6127b05a7e406b24e65eb503c0a490ae0c200c9119784fb558784"
-    }
-  ],
+  "scope": "Tesdal paper experiments",
   "study_directories": 49,
   "study_direct_definitions": 28,
   "study_grid_containers": 21,
   "study_config_files": 101,
-  "checkpoint_only_directories": 0,
-  "legacy_analysis_directories": 6,
-  "unassigned_directories": 162,
-  "copied_files": 339,
-  "copied_bytes": 64371587
+  "copied_files": 303,
+  "copied_bytes": 56385692
 }

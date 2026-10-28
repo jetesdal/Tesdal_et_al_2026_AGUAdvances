@@ -1,223 +1,122 @@
-# Tesdal study experiment inventory
+# Experiments used in the Tesdal paper
 
-The paper configuration set contains **49 top-level experiment folders: 28 direct
-definitions and 21 containers of gridded partitions**. Their main-text and
-supporting-information roles are recorded individually in
-[experiment_inventory.csv](experiment_inventory.csv). The configurations use the
-paper's AMOC selection: 28 models with AMOC diagnostics, excluding the five
-models in Table S5, leaving 23. Six older analysis folders using a different
-32-model AMOC selection are retained separately for historical comparison.
+This directory contains the configurations for 49 experiment folders used by
+the main paper or its supporting information: 28 direct experiment definitions
+and 21 containers of spatial partitions. Together they contain 101 configuration
+sets, each consisting of `config.yml`, `location.lst`, and `workflows.yml`.
 
-These are different counts from the scientific comparisons: the main coupled
-analysis emphasizes **three scenarios and three ice-sheet workflows**, or nine
-scenario/workflow combinations. Supporting Figures S8–S10 expand to **five
-scenarios and seven workflows**, or 35 combinations. Additional single-module
-experiments provide method comparisons and model-subsetting diagnostics.
-One configuration can generate several workflows, and one scientific experiment
-can be split over several location partitions.
+Every experiment is listed below with the result it supports. The
+[experiment inventory](experiment_inventory.csv) adds its scientific purpose,
+model selection, and the notebook or processing evidence for that role.
+The inventory covers only the experiments retained in this repository.
 
-## Complete workspace counts
+## Experiment roles
 
-Inventory date: 28 October 2026. Source:
-`/scratch/cimes/jt7058/noaardhpcs/work/facts/experiments`.
+F means a main-paper figure, T a main-paper table, and S a supporting figure.
+Gridded folders supply the spatial inputs used by the map-producing notebooks;
+their numbered subfolders divide locations across runs of the same experiment.
 
-| Folder type | Top-level folders | Recursive config.yml files | Recursive workflows.yml files |
-|---|---:|---:|---:|
-| Direct experiment definitions | 123 | 123 | 123 |
-| Gridded containers with numbered location partitions | 92 | 298 | 298 |
-| Temporary and version archives, tmp and v1.1.2dev | 2 | 118 | 107 |
-| Total | 217 | 539 | 528 |
+| Experiment | Main paper | Supporting information |
+|---|---|---|
+| [coupling.ssp119](configurations/coupling.ssp119/) | — | S8, S9 |
+| [coupling.ssp119.gridded](configurations/coupling.ssp119.gridded/) | — | S8, S9, S10 |
+| [coupling.ssp126](configurations/coupling.ssp126/) | F3, F4, F5 | S8, S9 |
+| [coupling.ssp126.gridded](configurations/coupling.ssp126.gridded/) | F3, F4 | S3, S8, S9, S10 |
+| [coupling.ssp245](configurations/coupling.ssp245/) | F1, F2, F3, F4, F5 | S8, S9 |
+| [coupling.ssp245.gridded](configurations/coupling.ssp245.gridded/) | F2, F3, F4 | S3, S8, S9, S10 |
+| [coupling.ssp245.n28.exclude.amoc](configurations/coupling.ssp245.n28.exclude.amoc/) | T2 | — |
+| [coupling.ssp245.n41](configurations/coupling.ssp245.n41/) | T1, T2 | Table S6 |
+| [coupling.ssp370](configurations/coupling.ssp370/) | — | S8, S9 |
+| [coupling.ssp370.gridded](configurations/coupling.ssp370.gridded/) | — | S8, S9, S10 |
+| [coupling.ssp585](configurations/coupling.ssp585/) | F3, F4, F5, F6 | S8, S9, S4 |
+| [coupling.ssp585.gridded](configurations/coupling.ssp585.gridded/) | F3, F4 | S3, S8, S9, S10 |
+| [onemodule.k14.rcp26.nocorr](configurations/onemodule.k14.rcp26.nocorr/) | — | S5 |
+| [onemodule.k14.rcp45.nocorr](configurations/onemodule.k14.rcp45.nocorr/) | — | S5 |
+| [onemodule.k14.rcp85.nocorr](configurations/onemodule.k14.rcp85.nocorr/) | — | S5 |
+| [onemodule.tlm.ssp126.n28.exclude.amoc](configurations/onemodule.tlm.ssp126.n28.exclude.amoc/) | — | S11, S12 |
+| [onemodule.tlm.ssp126.n28.exclude.amoc.gridded](configurations/onemodule.tlm.ssp126.n28.exclude.amoc.gridded/) | — | S12 |
+| [onemodule.tlm.ssp126.n41](configurations/onemodule.tlm.ssp126.n41/) | — | S1, S11, S12 |
+| [onemodule.tlm.ssp126.n41.cmip.nocorr](configurations/onemodule.tlm.ssp126.n41.cmip.nocorr/) | — | S5 |
+| [onemodule.tlm.ssp126.n41.exclude.gmtsl](configurations/onemodule.tlm.ssp126.n41.exclude.gmtsl/) | — | S11, S12 |
+| [onemodule.tlm.ssp126.n41.exclude.gmtsl.gridded](configurations/onemodule.tlm.ssp126.n41.exclude.gmtsl.gridded/) | — | S12 |
+| [onemodule.tlm.ssp126.n41.gridded](configurations/onemodule.tlm.ssp126.n41.gridded/) | — | S1, S12 |
+| [onemodule.tlm.ssp126.n41.nocorr](configurations/onemodule.tlm.ssp126.n41.nocorr/) | — | S1, S5 |
+| [onemodule.tlm.ssp126.n41.nocorr.gridded](configurations/onemodule.tlm.ssp126.n41.nocorr.gridded/) | — | S1 |
+| [onemodule.tlm.ssp126.nocorr](configurations/onemodule.tlm.ssp126.nocorr/) | — | S6 |
+| [onemodule.tlm.ssp126.nocorr.gridded](configurations/onemodule.tlm.ssp126.nocorr.gridded/) | — | S6 |
+| [onemodule.tlm.ssp245.n28.exclude.amoc](configurations/onemodule.tlm.ssp245.n28.exclude.amoc/) | — | S11, S12 |
+| [onemodule.tlm.ssp245.n28.exclude.amoc.gridded](configurations/onemodule.tlm.ssp245.n28.exclude.amoc.gridded/) | — | S12 |
+| [onemodule.tlm.ssp245.n41](configurations/onemodule.tlm.ssp245.n41/) | — | S1, S11, S12 |
+| [onemodule.tlm.ssp245.n41.cmip.nocorr](configurations/onemodule.tlm.ssp245.n41.cmip.nocorr/) | — | S2, S5 |
+| [onemodule.tlm.ssp245.n41.cmip.nocorr.gridded](configurations/onemodule.tlm.ssp245.n41.cmip.nocorr.gridded/) | — | S2 |
+| [onemodule.tlm.ssp245.n41.exclude.gmtsl](configurations/onemodule.tlm.ssp245.n41.exclude.gmtsl/) | — | S11, S12 |
+| [onemodule.tlm.ssp245.n41.exclude.gmtsl.gridded](configurations/onemodule.tlm.ssp245.n41.exclude.gmtsl.gridded/) | — | S12 |
+| [onemodule.tlm.ssp245.n41.gridded](configurations/onemodule.tlm.ssp245.n41.gridded/) | — | S1, S12 |
+| [onemodule.tlm.ssp245.n41.nocorr](configurations/onemodule.tlm.ssp245.n41.nocorr/) | — | S1, S5 |
+| [onemodule.tlm.ssp245.n41.nocorr.gridded](configurations/onemodule.tlm.ssp245.n41.nocorr.gridded/) | — | S1 |
+| [onemodule.tlm.ssp245.nocorr](configurations/onemodule.tlm.ssp245.nocorr/) | — | S6 |
+| [onemodule.tlm.ssp245.nocorr.gridded](configurations/onemodule.tlm.ssp245.nocorr.gridded/) | — | S6 |
+| [onemodule.tlm.ssp585.n28.exclude.amoc](configurations/onemodule.tlm.ssp585.n28.exclude.amoc/) | F7, F8 | S11, S12 |
+| [onemodule.tlm.ssp585.n28.exclude.amoc.gridded](configurations/onemodule.tlm.ssp585.n28.exclude.amoc.gridded/) | F8 | S12 |
+| [onemodule.tlm.ssp585.n41](configurations/onemodule.tlm.ssp585.n41/) | F6, F7, F8 | S1, S11, S12 |
+| [onemodule.tlm.ssp585.n41.cmip.nocorr](configurations/onemodule.tlm.ssp585.n41.cmip.nocorr/) | — | S5 |
+| [onemodule.tlm.ssp585.n41.exclude.gmtsl](configurations/onemodule.tlm.ssp585.n41.exclude.gmtsl/) | F7, F8 | S11, S12 |
+| [onemodule.tlm.ssp585.n41.exclude.gmtsl.gridded](configurations/onemodule.tlm.ssp585.n41.exclude.gmtsl.gridded/) | F8 | S12 |
+| [onemodule.tlm.ssp585.n41.gridded](configurations/onemodule.tlm.ssp585.n41.gridded/) | F8 | S1, S12 |
+| [onemodule.tlm.ssp585.n41.nocorr](configurations/onemodule.tlm.ssp585.n41.nocorr/) | — | S1, S5 |
+| [onemodule.tlm.ssp585.n41.nocorr.gridded](configurations/onemodule.tlm.ssp585.n41.nocorr.gridded/) | — | S1 |
+| [onemodule.tlm.ssp585.nocorr](configurations/onemodule.tlm.ssp585.nocorr/) | — | S6 |
+| [onemodule.tlm.ssp585.nocorr.gridded](configurations/onemodule.tlm.ssp585.nocorr.gridded/) | — | S6 |
 
-All 217 folders contain configurations somewhere below them; only 123 have a
-`config.yml` directly inside. The direct definitions comprise 97 TLM, 17 coupled,
-six Kopp14, and three AR5 thermal-expansion configurations. The complete tree
-contains 13,650 regular files. The 539 configuration paths have 167 distinct
-contents, while the 123 direct definitions have 120 distinct complete sets of
-configuration, location, and workflow files.
+The `evidence_level` and `provenance_notes` fields distinguish direct notebook
+inputs from the upstream configurations that produce aggregate or gridded
+inputs. A result assignment describes the scientific configuration required
+by that analysis; it does not establish the identity of every historical run.
 
-The 92 gridded containers are deliberate. The source `fix_gridded.csh` groups
-numbered runs under their parent and removes the parent configuration and
-location list. The configurations that matter are inside `001`, `002`, and so
-on. TLM and Kopp14 grids have three partitions; coupled grids have five. Coupled
-grid configurations omit the extreme-sea-level stage present in their tide-gauge
-counterparts.
+## Model selections
 
-## Inventory files and copied configurations
+The baseline ensemble has 41 models. Of these, 28 provide the AMOC diagnostics
+required for the constraint. Table S5 excludes five of those 28 models, leaving
+23. The 13 baseline models without AMOC diagnostics are recorded separately
+from the five rejected by the constraint.
 
-| File or directory | Contents |
+The coupled SSP245 configuration used for Table 2 applies this selection.
+Figure 8 and supporting Figures S11–S12 use the corresponding single-module
+and gridded configurations. Table S5's five exclusions are read from the
+[reference table](../dataset/reference_tables/supplement_table_s5_amoc_subset.csv).
+
+## Files and validation
+
+| File | Purpose |
 |---|---|
-| [experiment_inventory.csv](experiment_inventory.csv) | All 217 folders, each with its function, study status, main/SI result IDs, historical roles, evidence, raw and corrected model exclusions, modules, and configuration counts |
-| [configuration_manifest.csv](configuration_manifest.csv) | All 539 archived config.yml paths, original checksums, and companion-file presence |
-| [experiment_file_manifest.csv](experiment_file_manifest.csv) | All 13,650 source files, including generated outputs, with paths, sizes, file types, and selection status |
-| [configurations/](configurations/) | The 49 paper folders, containing 101 configurations, 101 location lists, and 101 workflow files |
-| [paper_configuration_manifest.csv](paper_configuration_manifest.csv) | The 303 files in the paper configuration set, with source and retained checksums and intentional corrections |
-| [legacy_analysis/](legacy_analysis/) | Six older n41 AMOC folders, containing 12 configuration sets and 36 files |
-| [copied_file_manifest.csv](copied_file_manifest.csv) | Source paths, destination paths, sizes, source and retained SHA-256 checksums, and correction descriptions for all 339 retained files |
-| [configuration_corrections.json](configuration_corrections.json) | The policy, source references, model selections, and hashes behind the two corrected files |
-| [inventory_summary.json](inventory_summary.json) | Machine-readable totals and duplicate groups |
-| [build_inventory.py](build_inventory.py) | Repeatable inventory, copy, and paper-configuration correction operation; never launches FACTS |
-| [amoc_selection.py](amoc_selection.py) | Derives the canonical AMOC selection from the n28 parent configuration and Table S5 |
+| [experiment_inventory.csv](experiment_inventory.csv) | One row per paper experiment, with its main/SI roles and evidence |
+| [paper_configuration_manifest.csv](paper_configuration_manifest.csv) | All 303 retained configuration, location, and workflow files and their checksums |
+| [configuration_manifest.csv](configuration_manifest.csv) | The 101 retained config.yml files |
+| [configuration_corrections.json](configuration_corrections.json) | The documented correction to the Table 2 configuration and workflow names |
+| [inventory_summary.json](inventory_summary.json) | Counts for the retained paper set |
+| [inventory_validation_report.json](inventory_validation_report.json) | Portable checks of experiment roles, folder membership, complete file sets, hashes, and AMOC selections |
+| [verification_report.json](verification_report.json) | Scientific model-membership and reproduction checks |
 
-The retained paper and legacy files total 64,371,587 bytes, including the gridded
-location lists. Two files in the curated SSP245 coupled AMOC experiment are
-intentionally corrected: its configuration now selects the 23-model ensemble,
-and its generated workflow filenames identify the n28 experiment. The other
-337 files retain their source bytes. Source experiments and their outputs were
-left in place. `workflows.yml` is generated by `runFACTS.py`; `config.yml` and
-the correct `location.lst` are the experiment inputs.
-
-The source manifests describe the archived workspace. In the experiment
-inventory, `source_excluded_models` records the archived settings and
-`excluded_models` records the effective paper configuration. In the copied-file
-manifests, `source_sha256` records the archived file, `sha256` records the
-retained file, and `correction` explains any intentional difference. This keeps
-the original configuration mismatch visible while providing corrected inputs.
-
-Selection statuses mean:
-
-- `study`: a final-result input or an upstream family mapped to a required
-  product. The `evidence_level` and `provenance_notes` distinguish explicit
-  notebook inputs from reconstruction of aggregate/map provenance.
-- `legacy_analysis`: the older n41 AMOC local and gridded branches, whose 32-model
-  selection differs from the paper's final 23-model selection. Their historical
-  figure roles remain recorded, but they are excluded from the paper set.
-- `unassigned`: no final-result role identified. These 162 folders remain in
-  the original workspace. This status does not establish that they can be deleted.
-
-There are no remaining checkpoint-only folders. The SSP126 and SSP245 n28 AMOC
-experiments now supply the corrected supporting-information subsetting analysis.
-
-## Roles in the main paper and supporting information
-
-In this table, S denotes SSP126, SSP245, or SSP585; A denotes any of SSP119,
-SSP126, SSP245, SSP370, or SSP585. F means main Figure, T means main Table,
-and S1–S12 mean supporting Figures. Exact folder names and scenario-specific
-roles are listed in the CSV.
-
-| Experiment family | Count | Main-paper role | Supporting-information role |
-|---|---:|---|---|
-| coupling.A | 5 | F1, SSP245; F2–F4 tide-gauge overlays; F5, three main SSPs; F6, SSP585 | S4, SSP585; tide-gauge overlays in S8–S9, all five SSPs |
-| coupling.A.gridded | 5 | F2, SSP245 at 2050; F3–F4, three main SSPs | S3, three main SSPs; S8–S10, all five SSPs and seven workflows |
-| coupling.ssp245.n41 | 1 | T1 baseline; T2 baseline comparison | Table S6 |
-| coupling.ssp245.n28.exclude.amoc | 1 | T2 constrained ranges | No separate supporting-only role |
-| onemodule.tlm.S.n41 | 3 | F6–F8, SSP585 | S1; baseline for S11–S12 |
-| onemodule.tlm.S.n41.nocorr | 3 | No main figure | S1 correlation sensitivity; S5 variance decomposition |
-| onemodule.tlm.S.n41.cmip.nocorr | 3 | No main figure | S5 direct-CMIP6 comparison; S2 for SSP245 |
-| onemodule.tlm.S.n41.exclude.gmtsl | 3 | F7–F8, SSP585 | S11–S12, all three SSPs |
-| onemodule.tlm.S.n28.exclude.amoc | 3 | F7–F8, SSP585 | S11–S12, all three SSPs |
-| onemodule.tlm.S.nocorr | 3 | No main figure | S6 dynamic sea-level fraction |
-| onemodule.k14.rcp26/45/85.nocorr | 3 | No main figure | S5 CMIP5 comparison |
-| Grids for TLM S.n41, S.n41.nocorr, S.n41.exclude.gmtsl, S.n28.exclude.amoc, and S.nocorr | 15 | F8 for SSP585 baseline and subsets | S1, S6, and S12, according to the corresponding family |
-| onemodule.tlm.ssp245.n41.cmip.nocorr.gridded | 1 | No main figure | S2 projection maps |
-| Total paper set | 49 | Includes 28 direct definitions | Includes 21 gridded containers |
-
-The six legacy folders are the local and gridded
-`onemodule.tlm.S.n41.exclude.amoc` branches. Together with the paper set, the
-retained set contains 55 top-level folders, 113 configurations, 113 location
-lists, and 113 workflow files. The legacy folders preserve earlier analysis
-provenance; their count is separate from the 49 paper folders.
-
-The main ice-sheet workflows are wf1e, wf2e, and wf3e, using ISMIP6, LARMIP,
-and DeConto2021 Antarctic representations respectively. The supplement also
-uses wf1f, wf2f, wf3f, and wf4. SSP119/SSP370 and these additional workflows
-have published supporting-information roles and should remain available.
-
-Supporting Figure S7 and supporting Tables S1–S5 also require CMIP metadata,
-AMOC diagnostics, observational inputs, or manually assembled tables. They are
-not additional FACTS experiment folders. The complete result-to-input map is
-[RESULT_COVERAGE.csv](../dataset/RESULT_COVERAGE.csv); the analysis map is
-[ANALYSIS_REPRODUCTION.md](../ANALYSIS_REPRODUCTION.md).
-
-## AMOC selection and paper consistency
-
-The baseline ensemble contains 41 models with the required sea-level fields
-across the main three SSPs. Of those, 28 provide the AMOC diagnostics required
-to assess the constraint. The 13 models without those diagnostics are excluded
-when forming that parent ensemble. Table S5 then excludes five models from the
-28-model parent: FGOALS-g3, GISS-E2-1-G, MRI-ESM2-0, NorESM2-LM, and NorESM2-MM.
-The constrained ensemble therefore contains 23 models. The n28 label refers to
-the parent count, not the number retained after applying the constraint.
-
-Main Table 2 uses the `coupling_n28_exclude_amoc_tide_gauges.nc` aggregate for
-its constrained projections and the n41 aggregate for its baseline comparison.
-Main Table 1 and supporting Table S6 use the baseline. The copied
-`coupling.ssp245.n28.exclude.amoc/config.yml` now derives its model selection
-from the archived n28 parent and the five-model
-[Table S5 reference](../dataset/reference_tables/supplement_table_s5_amoc_subset.csv).
-This agrees with the 23 models recorded in the existing n28 diagnostic output.
-Its workflow filenames have also been synchronized with its experiment name.
-
-The archived coupled n28 and n41 AMOC configurations remain identical in all
-three scenarios, even though their saved diagnostic outputs contain different
-model ensembles. The correction applies to the selected SSP245 paper copy;
-the full source inventory continues to describe those archived bytes.
-
-The older single-module n41 AMOC branch removes nine models from its 41-model
-parent and retains 32. It has a different selection rule as well as a different
-parent ensemble. The corrected Figure 8 and supporting Figures S11–S12 analysis
-uses the n28 branch and its gridded products. The older local and gridded n41
-AMOC configurations are preserved in `legacy_analysis/`. Their former result
-assignments appear in the inventory's `historical_results` field.
-
-The focused plotting execution record is
-[AMOC figure verification](../reproduced/amoc_consistency/AMOC_FIGURE_VERIFICATION.json).
-This records execution of the corrected Figure 8 and supporting subsetting
-notebooks; it is separate from numerical verification of the published tables.
-
-Several final figures read aggregated NetCDF products rather than original run
-outputs. Their upstream folder assignments follow product names and generic
-processing templates; some processing notebooks retain a different active
-parameter choice. Consequently, the 49-folder selection is a documented working
-retention set, not a certified minimum rerun plan or proof of every historical
-execution. Main/SI roles use the current `main.tex` and `supplement.tex`, rather
-than the older `main_submitted.tex`.
-
-To regenerate final figures from the published analysis checkpoints, follow
-[dataset/README.md](../dataset/README.md); the complete experiment workspace is
-unnecessary. To rerun the underlying FACTS projections, these configurations
-also need compatible FACTS modules, resource settings, and module input data.
-For example, `pipeline.gfdl.yml` requires
-`tlm_sterodynamics_preprocess_data.tgz` and
-`tlm_sterodynamics_cmip6_v2024_data.tgz`; the standard pipeline uses
-`tlm_sterodynamics_cmip6_data.tgz`. The copied configurations alone do not
-constitute the complete execution environment.
-
-For gridded reruns, preserve or explicitly set the original experiment IDs.
-The archived numbered directories were reorganized after execution, while
-`ParseExperimentConfig` derives the run name from the final directory name.
-Running a preserved `001` directory directly would produce a different output
-prefix unless the integration restores the original run naming or sets
-`experiment_name` explicitly. Do this in a runnable integration layer; retain
-these archived files unchanged as the reference.
-
-## Refreshing and verifying the inventory
-
-Use Python 3.9 or later with PyYAML, from the study repository:
+Refresh the inventory from the files in this repository:
 
 ```sh
-python3 experiments/build_inventory.py --copy-configs
+python3 experiments/build_inventory.py
 ```
 
-The script accepts `--source` and `--output` for another archived copy or a new
-inventory destination. It retains source hashes, applies the documented paper
-corrections, and refuses to replace an independently modified retained file.
-Inventory tables can be regenerated without copying files by omitting
-`--copy-configs`; already-corrected retained files must match the expected policy.
-
-Validation checks source and retained hashes separately, confirms that only the
-documented configuration and workflow files differ, parses the configurations,
-checks module pipelines, and reconciles manifest rows with the filesystem.
-The AMOC policy tests verify that the correction preserves all other options
-and comments, retains the n28 parent exclusions, adds the five Table S5 models,
-and rejects inconsistent or ambiguous inputs:
+The builder checks that every retained experiment has a main-paper or
+supporting-information result and rejects extra experiment folders. It reads
+only this paper configuration set; it does not import other archived experiments.
+Run the focused checks with:
 
 ```sh
-cd experiments
-python3 -m unittest -v test_amoc_selection.py
+python3 -m unittest discover -s experiments -p 'test_*.py'
 ```
 
-The policy's 26 excluded names combine the 21 exclusions defining the n28 parent
-from the 49-model processed-input catalogue with the five additional AMOC
-exclusions. Actual model availability must also be checked against the inputs
-and output coordinates. No FACTS model projections are launched by the inventory
-or correction helpers.
+For final figures and tables, use the
+[result-to-input map](../dataset/RESULT_COVERAGE.csv) and
+[dataset reproduction instructions](../dataset/README.md).
+Rerunning FACTS projections additionally requires the compatible module code,
+module input archives, and resource settings. Preserve the original experiment
+IDs when running numbered grid partitions: their folder organization was
+changed after execution, and FACTS otherwise derives output names from the
+last directory component.

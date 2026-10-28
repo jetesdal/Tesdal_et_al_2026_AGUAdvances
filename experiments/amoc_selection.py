@@ -1,8 +1,8 @@
 """Derive the paper's AMOC model selection without rewriting experiment YAML.
 
-The 28-model parent is defined by the archived ``onemodule.tlm.SSP.n28``
-configuration. Table S5 supplies the five additional AMOC exclusions. No model
-names are duplicated here, and these helpers never write files or run FACTS.
+The recorded 28-model parent and Table S5 define the five additional AMOC
+exclusions. These helpers validate or correct the model-selection scalar
+without changing the remaining FACTS configuration options.
 """
 
 import csv

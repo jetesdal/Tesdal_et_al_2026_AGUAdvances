@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "paper configurations",
+  "experiment_roles_verified": 49,
+  "configuration_files_parsed": 101,
+  "companion_files_verified": 303,
+  "retained_checksums_verified": 303,
+  "amoc_configurations_verified": 13,
+  "every_experiment_has_result_assignment": true,
+  "every_result_assignment_exists_in_paper_contract": true,
+  "evidence_levels": {
+    "aggregate_lineage_mapping": 7,
+    "upstream_product_mapping": 21,
+    "explicit_result_input": 21
+  },
+  "model_runs_launched": false
+}
