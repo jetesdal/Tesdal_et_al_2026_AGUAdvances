@@ -16,7 +16,7 @@ write to repository-local reproduction directories. The canonical source archive
 ## Overall analysis flow
 
 1. The existing `cmip6/` pipeline processes CMIP6 climate and sea-level fields.
-   Those notebooks were deliberately not duplicated here. Their construction
+   Those notebooks are not duplicated here. Their construction
    of the scenario summary tables merges the two Hermans et al. (2021)
    EffCS/TCR files available from DOI `10.4121/12958079.v1`.
 2. FACTS projection experiments use those processed inputs. The selected original
