@@ -1,10 +1,8 @@
 {
   "status": "PASS",
-  "inventory_rows_verified": 217,
-  "retained_files_verified": 339,
+  "inventory_rows_verified": 49,
   "paper_files_verified": 303,
   "paper_configuration_count": 101,
-  "historical_configuration_count": 12,
   "intentionally_corrected_files": [
     "configurations/coupling.ssp245.n28.exclude.amoc/config.yml",
     "configurations/coupling.ssp245.n28.exclude.amoc/workflows.yml"
@@ -170,5 +168,12 @@
   "figure_execution_status": "PASS",
   "table_reproduction_status": "PASS",
   "model_runs_launched": false,
-  "original_source_modified": false
+  "original_source_modified": false,
+  "inventory_validation_status": "PASS",
+  "scope": "Paper experiments only",
+  "publication_executions_passed": 20,
+  "result_contracts_complete": 28,
+  "source_dataset_files": 1717,
+  "derived_dataset_files": 2108,
+  "reproduction_report": "reproduced/paper_only/REPRODUCTION_REPORT.json"
 }

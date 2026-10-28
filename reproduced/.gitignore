@@ -7,3 +7,5 @@ tables/*/
 !tables/published_main_table_1.csv
 !tables/published_main_table_2.csv
 !tables/published_supplement_table_s6.csv
+paper_only/tables/*/
+!paper_only/tables/verified/

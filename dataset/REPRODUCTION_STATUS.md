@@ -1,19 +1,20 @@
 # Reproduction verification status
 
-## AMOC selection correction on 28 October 2026
+## Paper-only reproduction on 28 October 2026
 
-The earlier full-run results below describe the archived analysis before the
-AMOC selection correction. Figure 8 and Figures S11–S12 now use the final
-Table S5 selection: 28 models with AMOC diagnostics minus five exclusions,
-leaving 23, compared with the 41-model baseline. The source and derived
-datasets include only experiments used by these analyses; earlier AMOC
-experiment variants are excluded.
+All 20 configured publication executions passed using the reduced paper-only
+dataset. The source and derived datasets contain only the retained experiment
+families, and every experiment configuration has a main-paper or supporting
+result in `experiments/experiment_inventory.csv`.
 
-Targeted checks are recorded in
-`reproduced/amoc_consistency/AMOC_FIGURE_VERIFICATION.json` and
-`reproduced/amoc_consistency/tables/TABLE_REPRODUCTION_REPORT.json`.
-The corrected figures are checked for successful execution and ensemble
-membership; numerical equality to the archived figure images is not asserted.
+The AMOC selection uses the 28-model parent minus the five Table S5 exclusions,
+leaving 23 models compared with the 41-model baseline. Figure execution and
+model membership are checked; pixel equality to the archived figure images is
+not asserted.
+
+The complete run is recorded in `reproduced/paper_only/REPRODUCTION_REPORT.json`.
+Numerical table checks are in
+`reproduced/paper_only/tables/verified/TABLE_REPRODUCTION_REPORT.json`.
 
 Validation date: 2026-10-28
 
@@ -49,7 +50,7 @@ Validation date: 2026-10-28
 - Named figure assets freshly produced: **20/20**
 - Figure verification: **PASS**
 - Tables covered: Main Tables 1–2 and Supplement Tables S1–S6
-- Machine-readable report: `reproduced/REPRODUCTION_REPORT.json`
+- Machine-readable report: `reproduced/paper_only/REPRODUCTION_REPORT.json`
 
 The formal runner omits cells tagged `skip-reproduction`; these are retained
 archival exploratory cells after a notebook's mapped publication result, not
@@ -64,4 +65,4 @@ inputs to any result in `RESULT_COVERAGE.csv`.
   covered by `RESULT_COVERAGE.csv`
 
 The compact comparison reports and recreated reference tables are retained
-under `reproduced/tables/`.
+under `reproduced/paper_only/tables/verified/`.

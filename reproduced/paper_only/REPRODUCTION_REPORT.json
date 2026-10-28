@@ -1,0 +1,213 @@
+{
+  "created_utc": "2026-10-28T20:45:51.576076+00:00",
+  "status": "PASS",
+  "data_root": "input_data/derived",
+  "scope": "Paper experiments only",
+  "notebooks_planned": 20,
+  "notebooks_executed": 20,
+  "notebooks_passed": 20,
+  "table_verification": "PASS",
+  "figure_verification": "PASS",
+  "figure_assets_expected": 20,
+  "figure_assets_found": 20,
+  "missing_figure_assets": [],
+  "table_verification_log": "{\n  \"status\": \"PASS\",\n  \"tables\": {\n    \"published_main_table_1.csv\": {\n      \"rows\": 20,\n      \"matches_published\": true,\n      \"output\": \"reproduced/paper_only/tables/verified/published_main_table_1.csv\"\n    },\n    \"published_main_table_2.csv\": {\n      \"rows\": 28,\n      \"matches_published\": true,\n      \"output\": \"reproduced/paper_only/tables/verified/published_main_table_2.csv\"\n    },\n    \"published_supplement_table_s6.csv\": {\n      \"rows\": 21,\n      \"matches_published\": true,\n      \"output\": \"reproduced/paper_only/tables/verified/published_supplement_table_s6.csv\"\n    }\n  }\n}",
+  "notebooks": [
+    {
+      "notebook": "figures/coupling_tide_gauges_proj.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/coupling_tide_gauges_proj.executed.ipynb",
+      "log": "",
+      "elapsed_seconds": 49.696
+    },
+    {
+      "notebook": "figures/variance_ratio_maps_raster.ipynb",
+      "variant": "year2050",
+      "status": "PASS",
+      "returncode": 0,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/variance_ratio_maps_raster_year2050.executed.ipynb",
+      "log": "",
+      "elapsed_seconds": 154.86
+    },
+    {
+      "notebook": "figures/variance_ratio_maps_raster.ipynb",
+      "variant": "year2100",
+      "status": "PASS",
+      "returncode": 0,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/variance_ratio_maps_raster_year2100.executed.ipynb",
+      "log": "",
+      "elapsed_seconds": 155.46
+    },
+    {
+      "notebook": "figures/variance_ratio_timing_maps.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/variance_ratio_timing_maps.executed.ipynb",
+      "log": "",
+      "elapsed_seconds": 60.972
+    },
+    {
+      "notebook": "figures/var_ratio_ts.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 39.99,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/var_ratio_ts.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/var_ratio_ts",
+      "log": ""
+    },
+    {
+      "notebook": "figures/GMTSLvsGSAT.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 40.408,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/GMTSLvsGSAT.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/GMTSLvsGSAT",
+      "log": ""
+    },
+    {
+      "notebook": "figures/tlm_comparison.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 22.406,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/tlm_comparison.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/tlm_comparison",
+      "log": ""
+    },
+    {
+      "notebook": "figures/GMTSLvsGSATvsAMOC.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 32.915,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/GMTSLvsGSATvsAMOC.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/GMTSLvsGSATvsAMOC",
+      "log": ""
+    },
+    {
+      "notebook": "tables/SLR_comparion_TG_table.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 278.035,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/tables/SLR_comparion_TG_table.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/tables/SLR_comparion_TG_table",
+      "log": ""
+    },
+    {
+      "notebook": "tables/SLR_comparion_TG_table_USEC.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 43.578,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/tables/SLR_comparion_TG_table_USEC.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/tables/SLR_comparion_TG_table_USEC",
+      "log": ""
+    },
+    {
+      "notebook": "tables/SLR_comparion_TG_table_EU.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 57.193,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/tables/SLR_comparion_TG_table_EU.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/tables/SLR_comparion_TG_table_EU",
+      "log": ""
+    },
+    {
+      "notebook": "figures/OceanDynTECorr.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 42.651,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/OceanDynTECorr.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/OceanDynTECorr",
+      "log": ""
+    },
+    {
+      "notebook": "figures/dsl_median_and_std_maps-Copy1.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 31.154,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/dsl_median_and_std_maps-Copy1.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/dsl_median_and_std_maps-Copy1",
+      "log": ""
+    },
+    {
+      "notebook": "figures/barystatic_sl_median_and_std_maps.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 168.895,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/barystatic_sl_median_and_std_maps.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/barystatic_sl_median_and_std_maps",
+      "log": ""
+    },
+    {
+      "notebook": "figures/var_decomp_sterodynamics.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 16.933,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/var_decomp_sterodynamics.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/var_decomp_sterodynamics",
+      "log": ""
+    },
+    {
+      "notebook": "figures/dsl_frac.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 18.664,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/dsl_frac.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/dsl_frac",
+      "log": ""
+    },
+    {
+      "notebook": "figures/AMOC_strength_scatter_plots_psi26N_vs_psi_vs_dpsi_perdegC.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 34.404,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/AMOC_strength_scatter_plots_psi26N_vs_psi_vs_dpsi_perdegC.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/AMOC_strength_scatter_plots_psi26N_vs_psi_vs_dpsi_perdegC",
+      "log": ""
+    },
+    {
+      "notebook": "figures/FACTS_model_subsetting.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 20.564,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/figures/FACTS_model_subsetting.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/figures/FACTS_model_subsetting",
+      "log": ""
+    },
+    {
+      "notebook": "tables/facts_tlm_cmip6_models_table.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 5.838,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/tables/facts_tlm_cmip6_models_table.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/tables/facts_tlm_cmip6_models_table",
+      "log": ""
+    },
+    {
+      "notebook": "processing/AMOC_strength_constraint_Laplace.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 3.082,
+      "executed_notebook": "reproduced/paper_only/executed_notebooks/processing/AMOC_strength_constraint_Laplace.executed.ipynb",
+      "working_output_directory": "reproduced/paper_only/processing/AMOC_strength_constraint_Laplace",
+      "log": ""
+    }
+  ]
+}
