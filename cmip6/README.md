@@ -511,7 +511,7 @@ The complete category inventory, exact byte totals, published archive feasibilit
 assessment, and file-level manifest are in
 [EXTERNAL_DATA_INVENTORY.md](EXTERNAL_DATA_INVENTORY.md).
 
-## Files intentionally not included
+## Files not included
 
 Plot-only intercomparison notebooks and downstream scientific-analysis
 notebooks were not copied. Notebooks such as slevel_ens_decomp.ipynb and
