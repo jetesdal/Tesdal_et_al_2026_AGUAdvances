@@ -14,7 +14,6 @@ table notebooks.
 | `var_ratio-gridded_ds.ipynb` | Calculate gridded variance-ratio datasets |
 | `variance_ratio_timing_ds.ipynb` | Calculate the first threshold-crossing year |
 | `tlm.gridded.ipynb` | Assemble gridded total-local-mean products |
-| `exclude_cmip_models.ipynb` | Apply model-exclusion selections |
 
 ## AMOC acquisition and metrics
 
@@ -33,9 +32,8 @@ The AMOC branch is retained here because it is separate from the CMIP6
 preparation pipeline. Compact sidecar CSV files are included in the canonical
 supporting-data archive and mirrored under [data/amoc/](../data/amoc/).
 
-The input requirements and product footprint are documented in
-[DATA_REQUIREMENTS.md](../DATA_REQUIREMENTS.md). Product-class totals are in
-[data/processing_output_inventory.csv](../data/processing_output_inventory.csv).
+The paper input requirements and dataset sizes are documented in
+[DATA_REQUIREMENTS.md](../DATA_REQUIREMENTS.md).
 
 The checkpoint boundary is defined in
 [dataset/config/dataset_spec.json](../dataset/config/dataset_spec.json).

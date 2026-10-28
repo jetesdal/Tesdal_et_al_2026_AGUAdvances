@@ -83,16 +83,15 @@ five models rejected by the AMOC constraint.
 `figures/GMTSLvsGSATvsAMOC.ipynb` and `figures/FACTS_model_subsetting.ipynb`
 now read `onemodule.tlm.{scenario}.n28.exclude.amoc` outputs and corresponding
 gridded products for the AMOC branch. They read the five constraint exclusions
-from Table S5 instead of using the nine-name historical selection cached in
-the plotting metadata. The historical `n41.exclude.amoc` branch retained
-32 models and is preserved as provenance, outside the current paper
-configuration set.
+from Table S5. The experiment configurations and dataset specification include
+only the selections used by the paper's main or supporting results.
 
 Main Table 2 already reads `coupling_n28_exclude_amoc_tide_gauges.nc`, while
 Tables 1 and S6 use the 41-model baseline. The curated SSP245 coupling
 configuration now matches the 23-model sterodynamic outputs in that aggregate.
 Its generated workflow names also use the correct `n28` experiment prefix.
-Original cluster configurations and checkpoint payloads are preserved.
+The paper experiment inventory links each retained configuration family to its
+main-paper or supporting-information result.
 
 The corrected experiment inventory, configuration hashes, and transformation
 audit are in [experiments/](experiments/README.md). Targeted figure execution
