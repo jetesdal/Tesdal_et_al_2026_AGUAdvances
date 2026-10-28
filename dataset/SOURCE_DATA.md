@@ -56,7 +56,7 @@ recipe with a pinned checksum, and coverage must be revalidated.
 
 The Hermans et al. (2021) `ecs_cmip6.txt` and `tcr_cmip6.txt` files are handled
 differently: they are original-publication inputs with an authoritative 4TU
-record, so they are deliberately not redistributed. The verified retrieval
+record, so they are not redistributed. The verified retrieval
 recipe, DOI, archive checksum, member checksums, and derived-table relationship
 are documented in [`EXTERNAL_SOURCES.md`](EXTERNAL_SOURCES.md).
 
