@@ -3,13 +3,13 @@
 The reproduction begins with one canonical dataset release organized as two
 archives:
 
-1. `tesdal26_facts_output.tgz` — the FACTS experiment and output checkpoints
-   (1,119 files; 34,643,147,080 bytes before archive compression);
+1. `tesdal26_facts_output.tgz` — the FACTS experiment configurations and output
+   checkpoints (1,206 files; 34,644,030,168 bytes before archive compression);
 2. `tesdal26_supporting_data.tgz` — CMIP6-derived products, AMOC checkpoints,
    observations and reanalyses, metadata, and table references (872 files;
    67,459,036 bytes).
 
-Together they contain 1,991 files totaling 34,710,606,116 bytes. The hosting
+Together they contain 2,078 files totaling 34,711,489,204 bytes. The hosting
 service is not part of the directory structure, filenames, scripts, or
 notebook configuration. `manifests/SOURCE_MANIFEST.csv` records every
 member, byte count, scientific role, and SHA-256 checksum.
@@ -96,8 +96,8 @@ python dataset/scripts/validate_analysis_data.py --skip-hashes --skip-netcdf
 4. creates the small compatibility aliases required by historical notebooks;
 5. writes a local manifest, checksum list, and build summary.
 
-The resulting analysis tree contains 2,382 data and metadata files totaling
-12,897,656,430 bytes, reproducible from the two canonical archives.
+The resulting analysis tree contains 2,469 data and metadata files totaling
+12,898,539,518 bytes, reproducible from the two canonical archives.
 
 ## Result coverage
 

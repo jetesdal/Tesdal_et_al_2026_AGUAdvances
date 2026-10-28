@@ -69,6 +69,11 @@ def experiment_names(spec: dict) -> list[str]:
     return names + spec["k14_experiments"]
 
 
+def all_experiment_names(spec: dict) -> list[str]:
+    """Return every experiment represented in the FACTS source collection."""
+    return experiment_names(spec) + [f"coupling.{scenario}" for scenario in spec["fair_scenarios"]]
+
+
 def collect_items(spec: dict, source_root: Path, output: Path) -> tuple[list[Item], dict[Path, dict]]:
     facts_source = source_root / "facts"
     support_source = source_root / "supporting"
@@ -101,6 +106,18 @@ def collect_items(spec: dict, source_root: Path, output: Path) -> tuple[list[Ite
             relative = source.relative_to(facts_source)
             items.append(Item(source, Path("facts") / relative, output / "facts" / relative,
                               "copy", "FACTS TLM/K14 experiment checkpoint"))
+
+    metadata_roles = {
+        "config.yml": "FACTS experiment configuration",
+        "location.lst": "FACTS experiment location list",
+        "workflows.yml": "FACTS resolved workflow"
+    }
+    for experiment in all_experiment_names(spec):
+        for name in spec["experiment_metadata_files"]:
+            relative = Path("experiments") / experiment / name
+            items.append(Item(facts_source / relative, Path("facts") / relative,
+                              output / "facts" / relative, "copy",
+                              metadata_roles.get(name, "FACTS experiment metadata")))
 
     for scenario in spec["fair_scenarios"]:
         experiment = f"coupling.{scenario}"

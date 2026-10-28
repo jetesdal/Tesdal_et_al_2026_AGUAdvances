@@ -14,9 +14,9 @@ data remain with their original publications and are not republished here.
 
 | Archive | Files | Uncompressed bytes | Contents |
 | --- | ---: | ---: | --- |
-| `tesdal26_facts_output.tgz` | 1,119 | 34,643,147,080 | Complete tide-gauge aggregates, selected TLM/K14 outputs, gridded and tide-gauge diagnostics, and FaIR samples |
+| `tesdal26_facts_output.tgz` | 1,206 | 34,644,030,168 | Experiment configurations, complete tide-gauge aggregates, selected TLM/K14 outputs, gridded and tide-gauge diagnostics, and FaIR samples |
 | `tesdal26_supporting_data.tgz` | 872 | 67,459,036 | Compact CMIP6 series, AMOC products, observations, metadata, model-selection and table sidecars, and reference tables |
-| **Total** | **1,991** | **34,710,606,116** | **One canonical dataset release** |
+| **Total** | **2,078** | **34,711,489,204** | **One canonical dataset release** |
 
 Exact membership, sizes, roles, and SHA-256 checksums are in
 [dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv)
@@ -49,7 +49,8 @@ with the two `tesdal26_*.tgz` archives.
 - selected baseline, n41, no-correlation, CMIP-only, GMTSL-subset,
   AMOC-subset, and K14 outputs;
 - plot-ready gridded and tide-gauge summary products;
-- FaIR GSAT samples for five SSP scenarios.
+- FaIR GSAT samples for five SSP scenarios; and
+- experiment `config.yml`, `location.lst`, and resolved `workflows.yml` files.
 
 The complete aggregates are published. `build_analysis_data.py` selects only
 the named scenario and workflow coordinates needed locally, without averaging,
@@ -71,7 +72,7 @@ resampling, quantization, or reshuffling.
 ## Local products
 
 `python dataset/scripts/build_analysis_data.py` creates
-`input_data/derived/`: 2,382 files totaling 12,897,656,430 bytes, a
+`input_data/derived/`: 2,469 files totaling 12,898,539,518 bytes, a
 deterministic local build product.
 
 `python dataset/scripts/run_reproduction.py` writes figures, tables,

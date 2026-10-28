@@ -56,6 +56,11 @@ def experiment_names(spec: dict) -> list[str]:
     return names + spec["k14_experiments"]
 
 
+def all_experiment_names(spec: dict) -> list[str]:
+    """Return every experiment represented in the FACTS source collection."""
+    return experiment_names(spec) + [f"coupling.{scenario}" for scenario in spec["fair_scenarios"]]
+
+
 def collect_source_items(spec: dict, facts_root: Path, work_root: Path) -> list[SourceItem]:
     items: list[SourceItem] = []
 
@@ -77,6 +82,19 @@ def collect_source_items(spec: dict, facts_root: Path, work_root: Path) -> list[
             relative = source.relative_to(facts_root)
             items.append(SourceItem("facts", source, Path("facts") / relative,
                                     "FACTS TLM/K14 experiment output checkpoint"))
+
+    metadata_roles = {
+        "config.yml": "FACTS experiment configuration",
+        "location.lst": "FACTS experiment location list",
+        "workflows.yml": "FACTS resolved workflow"
+    }
+    for experiment in all_experiment_names(spec):
+        experiment_dir = facts_root / "experiments" / experiment
+        for name in spec["experiment_metadata_files"]:
+            source = experiment_dir / name
+            relative = source.relative_to(facts_root)
+            items.append(SourceItem("facts", source, Path("facts") / relative,
+                                    metadata_roles.get(name, "FACTS experiment metadata")))
 
     for scenario in spec["fair_scenarios"]:
         experiment = f"coupling.{scenario}"
@@ -125,12 +143,16 @@ def load_reused_hashes(path: Path | None) -> dict[str, tuple[int, str]]:
     reused = {}
     with path.open(newline="") as stream:
         for row in csv.DictReader(stream):
-            if row.get("operation") != "copy" or not row.get("source_path"):
+            if row.get("operation") not in (None, "", "copy"):
                 continue
             try:
-                reused[row["source_path"]] = (int(row["source_bytes"]), row["sha256"])
+                size = int(row.get("source_bytes") or row["bytes"])
+                checksum = row["sha256"]
             except (KeyError, TypeError, ValueError):
                 continue
+            for key in (row.get("source_path"), row.get("relative_path")):
+                if key:
+                    reused[key] = (size, checksum)
     return reused
 
 
@@ -150,7 +172,8 @@ def stage(spec_path: Path, facts_root: Path, work_root: Path, staging: Path,
             destination.parent.mkdir(parents=True, exist_ok=True)
             if not destination.exists() or destination.stat().st_size != item.source.stat().st_size:
                 shutil.copy2(item.source, destination)
-        known = reused.get(str(item.source))
+        known = (reused.get(str(item.source))
+                 or reused.get(item.relative_path.as_posix()))
         checksum = known[1] if known and known[0] == item.source.stat().st_size else sha256(item.source)
         rows.append({
             "collection": item.collection,
@@ -165,7 +188,8 @@ def stage(spec_path: Path, facts_root: Path, work_root: Path, staging: Path,
     manifest_dir.mkdir(parents=True, exist_ok=True)
     manifest = manifest_dir / "SOURCE_MANIFEST.csv"
     with manifest.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]),
+                                lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     with (manifest_dir / "SOURCE_SHA256SUMS").open("w") as stream:

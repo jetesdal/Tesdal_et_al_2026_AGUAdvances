@@ -17,8 +17,25 @@ HERE = Path(__file__).resolve().parent
 DATASET_DIR = HERE.parent
 REPO = DATASET_DIR.parent
 DEFAULT_DATA = REPO / "input_data" / "derived"
+DEFAULT_SPEC = DATASET_DIR / "config" / "dataset_spec.json"
 GENERATED_METADATA = {"MANIFEST.csv", "SHA256SUMS", "BUILD_SUMMARY.json",
                       "VALIDATION_REPORT.json", "RESULT_COVERAGE_REPORT.csv"}
+
+
+def expected_experiment_metadata() -> set[str]:
+    spec = json.loads(DEFAULT_SPEC.read_text())
+    experiments = [
+        template.format(scenario=scenario)
+        for scenario in spec["tlm_scenarios"]
+        for template in spec["tlm_experiment_templates"]
+    ]
+    experiments.extend(spec["k14_experiments"])
+    experiments.extend(f"coupling.{scenario}" for scenario in spec["fair_scenarios"])
+    return {
+        f"facts/experiments/{experiment}/{name}"
+        for experiment in experiments
+        for name in spec["experiment_metadata_files"]
+    }
 
 
 def sha256(path: Path, block_size: int = 16 * 1024 * 1024) -> str:
@@ -53,6 +70,10 @@ def validate(data_root: Path, check_hashes: bool, check_netcdf: bool) -> dict:
             errors.append(f"listed but missing: {item}")
         for item in sorted(set(actual) - listed):
             errors.append(f"unlisted file: {item}")
+
+    expected_metadata = expected_experiment_metadata()
+    for relative in sorted(expected_metadata - set(actual)):
+        errors.append(f"missing experiment metadata: {relative}")
 
     checksum_failures = 0
     size_failures = 0
@@ -176,6 +197,7 @@ def validate(data_root: Path, check_hashes: bool, check_netcdf: bool) -> dict:
         "size_failures": size_failures,
         "netcdf_header_validation": check_netcdf,
         "netcdf_failures": netcdf_failures,
+        "experiment_metadata_files": len(expected_metadata),
         "aggregate_schemas": aggregate_schemas,
         "supplement_matrix_checks": matrix_checks,
         "notebook_path_audit": notebook_audit,

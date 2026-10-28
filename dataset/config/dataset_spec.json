@@ -78,6 +78,11 @@
     "*_OceanDyn.nc",
     "*_CMIP.nc"
   ],
+  "experiment_metadata_files": [
+    "config.yml",
+    "location.lst",
+    "workflows.yml"
+  ],
   "fair_scenarios": [
     "ssp119",
     "ssp126",

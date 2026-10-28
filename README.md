@@ -23,8 +23,8 @@ independently published source inputs
 external_data/                      local and ignored
 ```
 
-Start with [dataset/README.md](dataset/README.md). The exact 1,991-file,
-34,710,606,116-byte source boundary is recorded in
+Start with [dataset/README.md](dataset/README.md). The exact 2,078-file,
+34,711,489,204-byte source boundary is recorded in
 [dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv).
 [dataset/RESULT_COVERAGE.csv](dataset/RESULT_COVERAGE.csv) maps all 28 main and
 supplementary results to their notebooks and required data.

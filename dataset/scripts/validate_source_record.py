@@ -16,8 +16,24 @@ DATASET_DIR = HERE.parent
 REPO = DATASET_DIR.parent
 DEFAULT_SOURCE = REPO / "input_data" / "source"
 DEFAULT_MANIFEST = DATASET_DIR / "manifests" / "SOURCE_MANIFEST.csv"
+DEFAULT_SPEC = DATASET_DIR / "config" / "dataset_spec.json"
 IGNORED = {".gitkeep", "README.md", "SOURCE_VALIDATION_REPORT.json", "SOURCE_MANIFEST.csv",
            "SOURCE_SHA256SUMS", "SOURCE_BUILD_SUMMARY.json"}
+
+def expected_experiment_metadata(spec: dict) -> set[str]:
+    experiments = [
+        template.format(scenario=scenario)
+        for scenario in spec["tlm_scenarios"]
+        for template in spec["tlm_experiment_templates"]
+    ]
+    experiments.extend(spec["k14_experiments"])
+    experiments.extend(f"coupling.{scenario}" for scenario in spec["fair_scenarios"])
+    return {
+        f"facts/experiments/{experiment}/{name}"
+        for experiment in experiments
+        for name in spec["experiment_metadata_files"]
+    }
+
 
 def sha256(path: Path, block_size: int = 16 * 1024 * 1024) -> str:
     digest = hashlib.sha256()
@@ -27,7 +43,7 @@ def sha256(path: Path, block_size: int = 16 * 1024 * 1024) -> str:
     return digest.hexdigest()
 
 
-def validate(source_root: Path, manifest_path: Path, check_hashes: bool) -> dict:
+def validate(source_root: Path, manifest_path: Path, spec_path: Path, check_hashes: bool) -> dict:
     with manifest_path.open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     listed = {row["relative_path"]: row for row in rows}
@@ -37,6 +53,10 @@ def validate(source_root: Path, manifest_path: Path, check_hashes: bool) -> dict
         if path.is_file() and path.name != ".gitkeep" and path.relative_to(source_root).as_posix() not in IGNORED
     }
     errors = []
+    spec = json.loads(spec_path.read_text())
+    expected_metadata = expected_experiment_metadata(spec)
+    for relative in sorted(expected_metadata - set(listed)):
+        errors.append(f"required experiment metadata absent from manifest: {relative}")
     for relative in sorted(set(listed) - set(actual)):
         errors.append(f"listed but missing: {relative}")
     for relative in sorted(set(actual) - set(listed)):
@@ -65,6 +85,7 @@ def validate(source_root: Path, manifest_path: Path, check_hashes: bool) -> dict
         "checksum_validation": check_hashes,
         "checksum_failures": checksum_failures,
         "size_failures": size_failures,
+        "experiment_metadata_files": len(expected_metadata),
         "errors": errors
     }
     source_root.mkdir(parents=True, exist_ok=True)
@@ -76,10 +97,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument("--spec", type=Path, default=DEFAULT_SPEC)
     parser.add_argument("--skip-hashes", action="store_true",
                         help="Check membership and byte sizes only (full hashes are recommended after download).")
     args = parser.parse_args()
-    report = validate(args.source_root.resolve(), args.manifest.resolve(), not args.skip_hashes)
+    report = validate(args.source_root.resolve(), args.manifest.resolve(), args.spec.resolve(),
+                      not args.skip_hashes)
     print(json.dumps(report, indent=2))
     raise SystemExit(0 if report["status"] == "PASS" else 1)
 

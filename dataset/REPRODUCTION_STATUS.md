@@ -6,9 +6,9 @@ Validation date: 2026-10-09
 
 - Status: **PASS**
 - One published dataset release, organized as two payload archives
-- Source files: 1,991
-- Source bytes: 34,710,606,116 (34.711 GB)
-- FACTS checkpoints: 1,119 files; 34,643,147,080 bytes
+- Source files: 2,078
+- Source bytes: 34,711,489,204 (34.711 GB)
+- FACTS checkpoints: 1,206 files; 34,644,030,168 bytes
 - Supporting checkpoints: 872 files; 67,459,036 bytes
 - SHA-256 failures: 0
 - Size failures: 0
@@ -16,8 +16,8 @@ Validation date: 2026-10-09
 ## Locally derived analysis tree
 
 - Status: **PASS**
-- Files: 2,382
-- Bytes: 12,897,656,430 (12.898 GB)
+- Files: 2,469
+- Bytes: 12,898,539,518 (12.899 GB)
 - NetCDF files opened successfully: 2,319
 - Results with complete dependency coverage: 28 of 28
 - Missing result patterns: 0

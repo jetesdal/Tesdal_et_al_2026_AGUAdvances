@@ -2,14 +2,14 @@
 
 ## Publication boundary
 
-The published dataset release contains **1,991 unique checkpoint files totaling
-34,710,606,116 bytes (34.711 GB)** before archive compression.
+The published dataset release contains **2,078 unique checkpoint files totaling
+34,711,489,204 bytes (34.711 GB)** before archive compression.
 
 | Release archive | Files | Bytes | Purpose |
 | --- | ---: | ---: | --- |
-| FACTS checkpoints | 1,119 | 34,643,147,080 | Full aggregates, plot-ready products, selected experiment outputs, and FaIR samples |
+| FACTS checkpoints | 1,206 | 34,644,030,168 | Experiment configurations, full aggregates, plot-ready products, selected experiment outputs, and FaIR samples |
 | Supporting checkpoints | 872 | 67,459,036 | CMIP6-derived series, AMOC products, observations, metadata, and table references |
-| **Total** | **1,991** | **34,710,606,116** | Canonical analysis-checkpoint dataset |
+| **Total** | **2,078** | **34,711,489,204** | Canonical analysis-checkpoint dataset |
 
 These values are generated in `manifests/SOURCE_BUILD_SUMMARY.json`; membership
 and SHA-256 values are in `manifests/SOURCE_MANIFEST.csv` and
@@ -26,8 +26,11 @@ It contains:
 - all selected `onemodule_*.nc`, `coupling_ssp*.nc`,
   `coupling_gridded_*.nc`, and tide-gauge variance-ratio product families;
 - `_globalsl.nc`, `_localsl.nc`, `_OceanDyn.nc`, and `_CMIP.nc` output
-  checkpoints for the documented TLM and K14 experiments; and
-- FaIR GSAT samples for SSP1-1.9, SSP1-2.6, SSP2-4.5, SSP3-7.0, and SSP5-8.5.
+  checkpoints for the documented TLM and K14 experiments;
+- FaIR GSAT samples for SSP1-1.9, SSP1-2.6, SSP2-4.5, SSP3-7.0, and SSP5-8.5;
+  and
+- `config.yml`, `location.lst`, and resolved `workflows.yml` provenance for all
+  29 retained TLM, K14, and coupling experiments.
 
 The three original tide-gauge aggregates alone total 29,066,036,759 bytes.
 Publishing them rather than only their selected slices exposes the complete
@@ -77,7 +80,7 @@ components, and source values are retained. There is no averaging,
 quantization, resampling, or sample reshuffling. NetCDF deflate compression is
 lossless. Every other selected file is copied byte-for-byte.
 
-The derived local tree contains 2,382 files totaling 12,897,656,430 bytes (12.898 GB), recreated from the published dataset release to make repeated
+The derived local tree contains 2,469 files totaling 12,898,539,518 bytes (12.899 GB), recreated from the published dataset release to make repeated
 notebook execution practical.
 
 ## Deliberate upstream exclusions
