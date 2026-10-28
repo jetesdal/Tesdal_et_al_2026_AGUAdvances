@@ -4,7 +4,7 @@ This inventory documents generated CMIP6/FACTS data found in the relocated
 workflow snapshot but **not available in the source repository**. It was
 measured on 2026-10-08 from the retained CMIP6 workflow snapshot.
 
-Sizes below are apparent file bytes—the amount that would be uploaded—not
+Sizes below are apparent file bytes (the amount that would be uploaded), not
 filesystem block usage. GB is decimal (10^9 bytes); GiB and TiB are binary.
 
 ## Headline totals
