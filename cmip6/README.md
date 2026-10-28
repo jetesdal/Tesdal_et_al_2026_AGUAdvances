@@ -2,8 +2,8 @@
 
 This directory preserves the notebooks used to transform CMIP6 output into the
 CMIP6 input datasets consumed by the FACTS experiments for Tesdal et al. (2026).
-The workflow below was reverse-engineered from notebook code, saved outputs,
-file names, and stored notebook outputs.
+The workflow below was reverse-engineered from notebook code, stored outputs,
+and file names.
 
 The definitive CMIP6 input archive used by the Tesdal et al. FACTS TLM/XTLM
 experiments is **`tlm_sterodynamics_cmip6_v20221104_data.tgz`**. It will be
