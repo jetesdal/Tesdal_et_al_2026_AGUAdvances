@@ -72,7 +72,7 @@ stored output predates some final layout revisions.
 
 The revised AMOC analysis is represented by the retained notebooks below:
 
-1. `processing/AMOC_strength.ipynb` calculates the CMIP6 present-day AMOC
+1. `processing/amoc_strength_metrics.ipynb` calculates the CMIP6 present-day AMOC
    metrics.
 2. `processing/AMOC_strength_constraint.ipynb` explores the alternative
    reanalysis weighting schemes and writes `AMOC_strength_constraints.csv`.
@@ -118,7 +118,7 @@ strength branch that is not represented in that destination pipeline.
 - The older `figures/AMOC_strength_scatter_plots.ipynb` reads
   `AMOC_strength_metrics_CMIP6_n40_historical_1993to2010.csv` and
   `AMOC_strength_ocean_reanalysis_1993to2010_1993to2010.csv` from
-  `data/amoc/`. `processing/AMOC_strength.ipynb` writes the former; the exact
+  `data/amoc/`. `processing/amoc_strength_metrics.ipynb` writes the former; the exact
   producer of the latter was not found.
 - The clean AMOC workflow also consumes `amoc_26N_time_series.csv`,
   `CMIP6_AMOC_and_GSAT_change_1993to2010_2071to2100.csv`, and

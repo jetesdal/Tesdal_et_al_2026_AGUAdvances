@@ -25,7 +25,7 @@ table notebooks.
 | `pangeo_overturning_from_vo.ipynb` | Derive overturning from meridional velocity |
 | `amoc_strength.ipynb` | Calculate AMOC-strength metrics |
 | `AMOC_strength_26N.ipynb` | Calculate AMOC strength near 26°N |
-| `AMOC_strength.ipynb` | Assemble present-day CMIP6 AMOC metrics |
+| `amoc_strength_metrics.ipynb` | Assemble present-day CMIP6 AMOC metrics |
 | `AMOC_strength_constraint.ipynb` | Explore reanalysis weighting and write the constraint table |
 | `AMOC_strength_constraint_Laplace.ipynb` | Reproduce the final Laplace-weighted constraint and 5–95% range |
 
