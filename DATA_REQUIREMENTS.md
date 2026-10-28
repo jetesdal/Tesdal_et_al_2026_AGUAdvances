@@ -71,8 +71,8 @@ resampling, quantization, or reshuffling.
 ## Local products
 
 `python dataset/scripts/build_analysis_data.py` creates
-`input_data/derived/`: 2,382 files totaling 12,897,656,430 bytes. This is a
-deterministic local build product, not a second published dataset.
+`input_data/derived/`: 2,382 files totaling 12,897,656,430 bytes, a
+deterministic local build product.
 
 `python dataset/scripts/run_reproduction.py` writes figures, tables,
 processing outputs, and executed notebooks below `reproduced/`. The verified
