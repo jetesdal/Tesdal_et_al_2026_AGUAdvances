@@ -1,0 +1,24 @@
+global-options:
+    nsamps: 2000
+    scenario: ssp585
+    pyear_start: 2020
+    pyear_end: 2100
+    pyear_step: 10
+    baseyear: 2005
+    pipeline_file: "pipeline.gfdl.yml"
+
+climate_step:
+    temperature:
+        module_set: "fair"
+        module: "temperature"
+        pipeline_file: "pipeline.yml"
+        generates_climate_output: true
+
+sealevel_step:
+    ocean:
+        module_set: "tlm"
+        module: "sterodynamics"
+        options:
+            exclude_cmip_models: "CESM2-FV2,E3SM-1-1,GFDL-CM4,GFDL-CM4Xp125,GFDL-CM4Xp25,GFDL-SPEAR,HadGEM3-GC31-MM,UKESM1-1-LL"
+            no_correlation: 1
+            subset_overlap: 1

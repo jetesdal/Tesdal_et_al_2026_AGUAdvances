@@ -1,0 +1,22 @@
+global-options:
+    nsamps: 2000
+    scenario: ssp245
+    pyear_start: 2020
+    pyear_end: 2100
+    pyear_step: 10
+    baseyear: 2005
+    pipeline_file: "pipeline.gfdl.yml"
+
+climate_step:
+    temperature:
+        module_set: "fair"
+        module: "temperature"
+        pipeline_file: "pipeline.yml"
+        generates_climate_output: true
+
+sealevel_step:
+    ocean:
+        module_set: "tlm"
+        module: "sterodynamics"
+        options:
+            exclude_cmip_models: "AWI-CM-1-1-MR,BCC-CSM2-MR,CAMS-CSM1-0,CESM2-FV2,CanESM5-CanOE,E3SM-1-1,EC-Earth3,EC-Earth3-Veg,FIO-ESM-2-0,FGOALS-g3,GFDL-CM4,GFDL-CM4Xp125,GFDL-CM4Xp25,GFDL-SPEAR,GISS-E2-1-G,GISS-E2-1-H,HadGEM3-GC31-MM,KACE-1-0-G,KIOST-ESM,MIROC-ES2H,MRI-ESM2-0,NESM3,NorESM2-LM,NorESM2-MM,TaiESM1,UKESM1-1-LL"

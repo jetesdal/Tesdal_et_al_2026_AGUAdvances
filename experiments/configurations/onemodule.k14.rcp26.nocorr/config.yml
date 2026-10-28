@@ -1,0 +1,15 @@
+global-options:
+    nsamps: 2000
+    scenario: rcp26
+    pyear_start: 2020
+    pyear_end: 2100
+    pyear_step: 10
+    baseyear: 2005
+
+sealevel_step:
+    k14sterodynamics:
+        module_set: "kopp14"
+        module: "sterodynamics"
+        options:
+            no_correlation: 1
+            merge_zos_zostoga: 0

@@ -1,0 +1,23 @@
+global-options:
+    nsamps: 2000
+    scenario: ssp585
+    pyear_start: 2020
+    pyear_end: 2100
+    pyear_step: 10
+    baseyear: 2005
+    pipeline_file: "pipeline.gfdl.yml"
+
+climate_step:
+    temperature:
+        module_set: "fair"
+        module: "temperature"
+        pipeline_file: "pipeline.yml"
+        generates_climate_output: true
+
+sealevel_step:
+    ocean:
+        module_set: "tlm"
+        module: "sterodynamics"
+        options:
+            no_correlation: 1
+            subset_overlap: 1
