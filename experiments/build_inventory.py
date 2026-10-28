@@ -8,6 +8,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -17,8 +18,18 @@ import yaml
 from amoc_selection import load_paper_exclusions
 
 COMPANIONS = ('config.yml', 'location.lst', 'workflows.yml')
-MANIFEST_COLUMNS = ('source_path', 'copied_path', 'experiment', 'bytes',
+MANIFEST_COLUMNS = ('source_path', 'copied_path', 'experiment', 'evaluation',
+                    'evaluation_domain', 'bytes',
                     'source_sha256', 'sha256', 'selection', 'correction')
+EXPERIMENT_COLUMNS = (
+    'experiment', 'scenario', 'tide_gauge_directory', 'tide_gauge_config',
+    'gridded_directory', 'gridded_config_count', 'nsamps', 'baseyear',
+    'projection_start', 'projection_end', 'projection_step', 'ocean_pipeline',
+    'no_correlation', 'subset_overlap', 'excluded_models', 'workflows', 'modules',
+    'main_results', 'supporting_results', 'tide_gauge_main_results',
+    'tide_gauge_supporting_results', 'gridded_main_results',
+    'gridded_supporting_results', 'paper_role', 'evidence', 'provenance_notes',
+)
 
 
 def read_csv(path):
@@ -41,7 +52,7 @@ def paper_roles(path, result_ids):
     """Reject entries without a documented role in the main paper or supplement."""
     rows = read_csv(path)
     if not rows:
-        raise ValueError('The paper experiment inventory is empty')
+        raise ValueError('The paper evaluation inventory is empty')
     names = set()
     for row in rows:
         name = row.get('experiment', '')
@@ -63,6 +74,73 @@ def paper_roles(path, result_ids):
     return rows
 
 
+def evaluation_identity(row):
+    """Return the shared experiment and the spatial domain for an evaluation."""
+    name = row['experiment']
+    if row.get('folder_kind') == 'definition' and not name.endswith('.gridded'):
+        experiment, domain = name, 'tide_gauges'
+    elif row.get('folder_kind') == 'grid_container' and name.endswith('.gridded'):
+        experiment, domain = name[:-len('.gridded')], 'global_1deg_grid'
+    else:
+        raise ValueError(f'Evaluation name and folder kind disagree: {name}')
+    if row.get('logical_experiment', experiment) != experiment:
+        raise ValueError(f'Evaluation has the wrong logical experiment: {name}')
+    if row.get('evaluation_domain', domain) != domain:
+        raise ValueError(f'Evaluation has the wrong spatial domain: {name}')
+    return experiment, domain
+
+
+def merge_fields(rows, field, results=False):
+    """Merge result references without losing grid-only or point-only roles."""
+    values = []
+    for row in rows:
+        for value in row.get(field, '').split(';'):
+            value = value.strip()
+            if value and value not in values:
+                values.append(value)
+    if results:
+        def order(value):
+            normalized = value.replace('Table S', 'ST')
+            match = re.fullmatch(r'([A-Z]+)(\d+)', normalized)
+            return (match.group(1), int(match.group(2))) if match else (normalized, 0)
+        values.sort(key=order)
+    return ';'.join(values)
+
+
+def grouped_experiments(roles):
+    """One scientific experiment may have point and grid evaluation folders."""
+    by_experiment = {}
+    for row in roles:
+        name, domain = evaluation_identity(row)
+        by_experiment.setdefault(name, {})[domain] = row
+    grouped = []
+    for name, domains in sorted(by_experiment.items()):
+        if 'tide_gauges' not in domains:
+            raise ValueError(f'Gridded evaluation has no matching tide-gauge experiment: {name}')
+        base, grid = domains['tide_gauges'], domains.get('global_1deg_grid', {})
+        if grid and grid['scenario'] != base['scenario']:
+            raise ValueError(f'Grid and tide-gauge evaluation scenarios differ: {name}')
+        evaluations = [base] + ([grid] if grid else [])
+        item = {column: base.get(column, '') for column in EXPERIMENT_COLUMNS}
+        item.update(experiment=name, tide_gauge_directory='configurations/' + name,
+                    tide_gauge_config=f'configurations/{name}/config.yml',
+                    gridded_directory='configurations/' + grid['experiment'] if grid else '',
+                    gridded_config_count=grid.get('recursive_config_count', 0),
+                    main_results=merge_fields(evaluations, 'main_results', results=True),
+                    supporting_results=merge_fields(evaluations, 'supporting_results', results=True),
+                    tide_gauge_main_results=base.get('main_results', ''),
+                    tide_gauge_supporting_results=base.get('supporting_results', ''),
+                    gridded_main_results=grid.get('main_results', ''),
+                    gridded_supporting_results=grid.get('supporting_results', ''),
+                    paper_role=' | '.join(row['paper_role'] for row in evaluations),
+                    evidence=merge_fields(evaluations, 'evidence'),
+                    provenance_notes=' | '.join(dict.fromkeys(
+                        row.get('provenance_notes', '') for row in evaluations
+                        if row.get('provenance_notes', ''))))
+        grouped.append(item)
+    return grouped
+
+
 def amoc_exclusions(corrections_path, reference_table):
     """Derive the 23-model selection from its documented parent and Table S5."""
     records = json.loads(Path(corrections_path).read_text())
@@ -77,7 +155,8 @@ def amoc_exclusions(corrections_path, reference_table):
     return set(parent) | set(rejected)
 
 
-def build_inventory(directory, reference_table=None, expected_counts=None, result_contract=None):
+def build_inventory(directory, reference_table=None, expected_counts=None, result_contract=None,
+                    expected_experiments=None):
     """Validate the retained inputs before writing paper-only manifests.
 
     Existing retained checksums are enforced when a manifest is present. Source
@@ -90,7 +169,10 @@ def build_inventory(directory, reference_table=None, expected_counts=None, resul
     result_contract = (Path(result_contract) if result_contract else
                        directory.parent / 'dataset/RESULT_COVERAGE.csv')
     result_ids = {row['result_id'] for row in read_csv(result_contract)}
-    roles = paper_roles(directory / 'experiment_inventory.csv', result_ids)
+    roles = paper_roles(directory / 'evaluation_inventory.csv', result_ids)
+    experiments = grouped_experiments(roles)
+    if expected_experiments is not None and len(experiments) != expected_experiments:
+        raise ValueError('Scientific experiment count differs from the declared release')
     configuration_root = directory / 'configurations'
     expected_names = {row['experiment'] for row in roles}
     actual_names = {path.name for path in configuration_root.iterdir() if path.is_dir()}
@@ -105,8 +187,17 @@ def build_inventory(directory, reference_table=None, expected_counts=None, resul
     allowed_files = set()
     counts = Counter()
     amoc_configs = 0
+    grid_configs_matched = 0
+    base_configs = {}
+    for role in roles:
+        experiment, domain = evaluation_identity(role)
+        if domain == 'tide_gauges':
+            path = configuration_root / role['experiment'] / 'config.yml'
+            if path.is_file():
+                base_configs[experiment] = yaml.safe_load(path.read_text())
     for role in roles:
         name = role['experiment']
+        experiment, domain = evaluation_identity(role)
         folder = configuration_root / name
         configs = sorted(folder.rglob('config.yml'))
         kind = role.get('folder_kind')
@@ -129,6 +220,15 @@ def build_inventory(directory, reference_table=None, expected_counts=None, resul
                 raise ValueError(f'Configuration is not a YAML mapping: {config}')
             if parsed.get('global-options', {}).get('scenario') != role['scenario']:
                 raise ValueError(f'Configuration scenario differs from the role table: {name}')
+            if domain == 'global_1deg_grid':
+                expected = dict(base_configs.get(experiment, {}))
+                # Coupled grid files omit the tide-gauge extreme-level stage.
+                # Every scientific option shared by the two evaluations must agree.
+                if 'esl_step' not in parsed:
+                    expected.pop('esl_step', None)
+                if parsed != expected:
+                    raise ValueError(f'Grid evaluation changes the scientific experiment: {config}')
+                grid_configs_matched += 1
             if '.n28.exclude.amoc' in name:
                 exclusions = parsed['sealevel_step']['ocean']['options']['exclude_cmip_models'].split(',')
                 if len(exclusions) != 26 or set(exclusions) != expected_amoc:
@@ -146,10 +246,12 @@ def build_inventory(directory, reference_table=None, expected_counts=None, resul
                 if original and (original['sha256'] != checksum or int(original['bytes']) != len(data)):
                     raise ValueError(f'Retained file differs from its recorded checksum: {relative}')
                 file_rows.append(dict(source_path=original.get('source_path', ''), copied_path=relative,
-                                      experiment=name, bytes=len(data),
+                                      experiment=experiment, evaluation=name, evaluation_domain=domain,
+                                      bytes=len(data),
                                       source_sha256=original.get('source_sha256', ''), sha256=checksum,
                                       selection='study', correction=original.get('correction', '')))
-            config_rows.append(dict(path=config.relative_to(directory).as_posix(), experiment=name,
+            config_rows.append(dict(path=config.relative_to(directory).as_posix(), experiment=experiment,
+                                    evaluation=name, evaluation_domain=domain,
                                     bytes=config.stat().st_size, sha256=sha(config.read_bytes()),
                                     selection='study', location_file_present=1, workflow_file_present=1))
     actual_files = {path for path in configuration_root.rglob('*') if path.is_file()}
@@ -163,13 +265,17 @@ def build_inventory(directory, reference_table=None, expected_counts=None, resul
     file_rows.sort(key=lambda row: row['copied_path'])
     config_rows.sort(key=lambda row: row['path'])
     summary = dict(audit_date=datetime.now(ZoneInfo('Europe/London')).date().isoformat(),
-                   scope='Tesdal paper experiments', study_directories=len(roles),
+                   scope='Tesdal paper experiments', scientific_experiments=len(experiments),
+                   evaluation_directories=len(roles), study_directories=len(roles),
                    study_direct_definitions=counts['definition'], study_grid_containers=counts['grid_container'],
                    study_config_files=len(config_rows), copied_files=len(file_rows),
                    copied_bytes=sum(row['bytes'] for row in file_rows))
-    report = dict(status='PASS', scope='paper configurations', experiment_roles_verified=len(roles),
+    report = dict(status='PASS', scope='paper configurations', experiment_roles_verified=len(experiments),
+                  evaluation_roles_verified=len(roles),
                   configuration_files_parsed=len(config_rows), companion_files_verified=len(file_rows),
                   retained_checksums_verified=len(previous), amoc_configurations_verified=amoc_configs,
+                  gridded_configurations_matched_to_point_experiment=grid_configs_matched,
+                  gridded_evaluations_share_scientific_settings=True,
                   every_experiment_has_result_assignment=True,
                   every_result_assignment_exists_in_paper_contract=True,
                   evidence_levels=dict(Counter(row.get('evidence_level', '') for row in roles)),
@@ -177,6 +283,7 @@ def build_inventory(directory, reference_table=None, expected_counts=None, resul
     write_csv(directory / 'paper_configuration_manifest.csv', file_rows, MANIFEST_COLUMNS)
     write_csv(directory / 'copied_file_manifest.csv', file_rows, MANIFEST_COLUMNS)
     write_csv(directory / 'configuration_manifest.csv', config_rows, list(config_rows[0]))
+    write_csv(directory / 'experiment_inventory.csv', experiments, EXPERIMENT_COLUMNS)
     (directory / 'inventory_summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     (directory / 'inventory_validation_report.json').write_text(json.dumps(report, indent=2) + '\n')
     return summary
@@ -187,7 +294,8 @@ def main():
     parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parent,
                         help='Paper experiments directory containing the role table and configurations')
     args = parser.parse_args()
-    print(json.dumps(build_inventory(args.output, expected_counts=(49, 101, 303)), indent=2))
+    print(json.dumps(build_inventory(args.output, expected_counts=(49, 101, 303),
+                                     expected_experiments=28), indent=2))
 
 
 if __name__ == '__main__':

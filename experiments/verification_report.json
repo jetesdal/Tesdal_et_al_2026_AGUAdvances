@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "inventory_rows_verified": 49,
+  "inventory_rows_verified": 28,
   "paper_files_verified": 303,
   "paper_configuration_count": 101,
   "intentionally_corrected_files": [
@@ -175,5 +175,9 @@
   "result_contracts_complete": 28,
   "source_dataset_files": 1717,
   "derived_dataset_files": 2108,
-  "reproduction_report": "reproduced/paper_only/REPRODUCTION_REPORT.json"
+  "reproduction_report": "reproduced/paper_only/REPRODUCTION_REPORT.json",
+  "scientific_experiments": 28,
+  "evaluation_rows_verified": 49,
+  "gridded_partition_settings_verified": 73,
+  "spatial_evaluations_share_experimental_setup": true
 }

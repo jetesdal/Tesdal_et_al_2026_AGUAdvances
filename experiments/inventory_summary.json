@@ -1,6 +1,8 @@
 {
   "audit_date": "2026-10-28",
   "scope": "Tesdal paper experiments",
+  "scientific_experiments": 28,
+  "evaluation_directories": 49,
   "study_directories": 49,
   "study_direct_definitions": 28,
   "study_grid_containers": 21,

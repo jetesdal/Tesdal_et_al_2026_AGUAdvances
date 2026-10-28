@@ -1,11 +1,14 @@
 {
   "status": "PASS",
   "scope": "paper configurations",
-  "experiment_roles_verified": 49,
+  "experiment_roles_verified": 28,
+  "evaluation_roles_verified": 49,
   "configuration_files_parsed": 101,
   "companion_files_verified": 303,
   "retained_checksums_verified": 303,
   "amoc_configurations_verified": 13,
+  "gridded_configurations_matched_to_point_experiment": 73,
+  "gridded_evaluations_share_scientific_settings": true,
   "every_experiment_has_result_assignment": true,
   "every_result_assignment_exists_in_paper_contract": true,
   "evidence_levels": {
