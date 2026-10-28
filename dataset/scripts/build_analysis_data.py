@@ -312,7 +312,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--source-manifest", type=Path, default=DATASET_DIR / "manifests" / "SOURCE_MANIFEST.csv")
     parser.add_argument("--verify-source-hashes", action="store_true",
-                        help="Rehash all 34.7 GB before building (recommended once after download).")
+                        help="Rehash all source files before building (recommended once after download).")
     parser.add_argument("--dry-run", action="store_true", help="Check membership and paths without writing outputs.")
     args = parser.parse_args()
     try:

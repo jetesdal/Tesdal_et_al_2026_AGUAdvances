@@ -228,7 +228,7 @@ def main() -> None:
     parser.add_argument("--staging", type=Path, default=DEFAULT_STAGING)
     parser.add_argument("--manifest-dir", type=Path, default=DEFAULT_MANIFEST_DIR)
     parser.add_argument("--manifest-only", action="store_true",
-                        help="Write inventories without copying the 34.7 GB payload.")
+                        help="Write inventories without copying the checkpoint payload.")
     parser.add_argument("--reuse-hashes-from", type=Path,
                         help="Reuse hashes for byte-identical copy operations from an older build manifest.")
     args = parser.parse_args()

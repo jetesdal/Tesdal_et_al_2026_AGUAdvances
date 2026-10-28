@@ -44,11 +44,26 @@
         "wf2e",
         "wf3e"
       ],
-      "purpose": "Main Table 2 and Supplement Table S6"
+      "purpose": "Main Table 2 constrained ranges"
     }
   ],
   "facts_top_level_globs": [
-    "onemodule_*.nc",
+    "onemodule_tlm_ssp126_n41_gridded_*.nc",
+    "onemodule_tlm_ssp126_n41_nocorr_gridded_*.nc",
+    "onemodule_tlm_ssp126_n41_exclude_gmtsl_gridded_*.nc",
+    "onemodule_tlm_ssp126_n28_exclude_amoc_gridded_*.nc",
+    "onemodule_tlm_ssp126_nocorr_gridded_*.nc",
+    "onemodule_tlm_ssp245_n41_gridded_*.nc",
+    "onemodule_tlm_ssp245_n41_nocorr_gridded_*.nc",
+    "onemodule_tlm_ssp245_n41_exclude_gmtsl_gridded_*.nc",
+    "onemodule_tlm_ssp245_n28_exclude_amoc_gridded_*.nc",
+    "onemodule_tlm_ssp245_nocorr_gridded_*.nc",
+    "onemodule_tlm_ssp585_n41_gridded_*.nc",
+    "onemodule_tlm_ssp585_n41_nocorr_gridded_*.nc",
+    "onemodule_tlm_ssp585_n41_exclude_gmtsl_gridded_*.nc",
+    "onemodule_tlm_ssp585_n28_exclude_amoc_gridded_*.nc",
+    "onemodule_tlm_ssp585_nocorr_gridded_*.nc",
+    "onemodule_tlm_ssp245_n41_cmip_nocorr_gridded_*.nc",
     "coupling_ssp*.nc",
     "coupling_gridded_*.nc",
     "coupling_*tide_gauges_sl_var_ratio*.nc"
@@ -58,7 +73,6 @@
     "onemodule.tlm.{scenario}.n41.nocorr",
     "onemodule.tlm.{scenario}.n41.cmip.nocorr",
     "onemodule.tlm.{scenario}.n41.exclude.gmtsl",
-    "onemodule.tlm.{scenario}.n41.exclude.amoc",
     "onemodule.tlm.{scenario}.nocorr",
     "onemodule.tlm.{scenario}.n28.exclude.amoc"
   ],

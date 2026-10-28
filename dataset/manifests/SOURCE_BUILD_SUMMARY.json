@@ -1,12 +1,12 @@
 {
-  "created_utc": "2026-10-09T11:48:06.600984+00:00",
+  "created_utc": "2026-10-28T20:13:44.366200+00:00",
   "dataset_version": "1.0.0",
-  "files": 2078,
-  "bytes": 34711489204,
+  "files": 1717,
+  "bytes": 34045526260,
   "collections": {
     "facts": {
-      "files": 1206,
-      "bytes": 34644030168
+      "files": 845,
+      "bytes": 33978067224
     },
     "supporting": {
       "files": 872,

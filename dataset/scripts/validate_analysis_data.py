@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import fnmatch
 import hashlib
 import json
 import re
@@ -72,6 +73,15 @@ def validate(data_root: Path, check_hashes: bool, check_netcdf: bool) -> dict:
             errors.append(f"unlisted file: {item}")
 
     expected_metadata = expected_experiment_metadata()
+    spec = json.loads(DEFAULT_SPEC.read_text())
+    allowed_experiments = {Path(path).parts[2] for path in expected_metadata}
+    for relative in sorted(actual):
+        parts = Path(relative).parts
+        if len(parts) > 2 and parts[:2] == ('facts', 'experiments') and parts[2] not in allowed_experiments:
+            errors.append(f'experiment outside the paper selection: {relative}')
+        if len(parts) == 2 and parts[0] == 'facts' and parts[1].startswith('onemodule_') and relative.endswith('.nc'):
+            if not any(fnmatch.fnmatchcase(parts[1], pattern) for pattern in spec['facts_top_level_globs']):
+                errors.append(f'gridded product outside the paper selection: {relative}')
     for relative in sorted(expected_metadata - set(actual)):
         errors.append(f"missing experiment metadata: {relative}")
 

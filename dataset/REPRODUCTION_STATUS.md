@@ -5,8 +5,9 @@
 The earlier full-run results below describe the archived analysis before the
 AMOC selection correction. Figure 8 and Figures S11–S12 now use the final
 Table S5 selection: 28 models with AMOC diagnostics minus five exclusions,
-leaving 23, compared with the 41-model baseline. The earlier 32-model AMOC
-branch is retained as historical data.
+leaving 23, compared with the 41-model baseline. The source and derived
+datasets include only experiments used by these analyses; earlier AMOC
+experiment variants are excluded.
 
 Targeted checks are recorded in
 `reproduced/amoc_consistency/AMOC_FIGURE_VERIFICATION.json` and
@@ -14,15 +15,15 @@ Targeted checks are recorded in
 The corrected figures are checked for successful execution and ensemble
 membership; numerical equality to the archived figure images is not asserted.
 
-Validation date: 2026-10-09
+Validation date: 2026-10-28
 
 ## Canonical dataset release
 
 - Status: **PASS**
 - One published dataset release, organized as two payload archives
-- Source files: 2,078
-- Source bytes: 34,711,489,204 (34.711 GB)
-- FACTS checkpoints: 1,206 files; 34,644,030,168 bytes
+- Source files: 1,717
+- Source bytes: 34,045,526,260 (34.046 GB)
+- FACTS checkpoints: 845 files; 33,978,067,224 bytes
 - Supporting checkpoints: 872 files; 67,459,036 bytes
 - SHA-256 failures: 0
 - Size failures: 0
@@ -30,9 +31,9 @@ Validation date: 2026-10-09
 ## Locally derived analysis tree
 
 - Status: **PASS**
-- Files: 2,469
-- Bytes: 12,898,539,518 (12.899 GB)
-- NetCDF files opened successfully: 2,319
+- Files: 2,108
+- Bytes: 12,232,576,574 (12.233 GB)
+- NetCDF files opened successfully: 1,967
 - Results with complete dependency coverage: 28 of 28
 - Missing result patterns: 0
 - SHA-256 failures: 0
