@@ -49,7 +49,7 @@ python dataset/scripts/fetch_hermans2021.py --archive /path/to/Data_final.zip
 
 ## Publication boundary
 
-The two original text files are deliberately excluded from:
+The two original text files are excluded from:
 
 - the Tesdal et al. canonical dataset release;
 - `dataset/manifests/SOURCE_MANIFEST.csv` and `SOURCE_SHA256SUMS`;
