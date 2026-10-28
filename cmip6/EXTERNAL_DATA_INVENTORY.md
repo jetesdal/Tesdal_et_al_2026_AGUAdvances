@@ -143,7 +143,7 @@ archive directories add another 32.000 GB of likely duplicate material.
 
 ## Upstream data not counted
 
-The inventory deliberately excludes raw/retrievable CMIP6 inputs and unrelated
+The inventory excludes raw/retrievable CMIP6 inputs and unrelated
 project data. In the snapshot these include `data/cmip/netcdf/` (~5.7 TB),
 `data/cmip/esgf/` (~228 GB), `data/cmip/pangeo/` (~188 GB), and
 `data/cmip/uda/` (~43 GB). These are source downloads/caches, not generated
