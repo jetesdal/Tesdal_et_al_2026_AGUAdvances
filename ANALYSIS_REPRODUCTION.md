@@ -93,7 +93,7 @@ version, `AMOC_strength_scatter_plot_psi_vs_dpsi_perdegC.ipynb` and
 non-temperature-normalized two-panel version. Their required final calculations
 are represented by the clean Laplace and revised Figure S7 notebooks above.
 
-## Existing CMIP6 work deliberately skipped
+## Existing CMIP6 work skipped
 
 The destination's `cmip6/` directory already represents the CMIP6 processing
 pipeline for fields such as `tas`, `zos`, `zostoga`, `psl`, inverse-barometer
