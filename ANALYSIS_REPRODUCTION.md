@@ -43,10 +43,12 @@ write to repository-local reproduction directories. The canonical source archive
 | Table 1, 2050 sea-level ranges | `tables/SLR_comparion_TG_table.ipynb` |
 | Table 2, 2100 constrained sea-level ranges | `tables/SLR_comparion_TG_table_USEC.ipynb`, `tables/SLR_comparion_TG_table_EU.ipynb` |
 
-The notebook names and embedded figures were checked against the final rendered
-figure files. The strongest image matches exceed 0.98 correlation for Figures
-1–5, 7, and 8. Figure 6 is represented by the identified notebook, but its
-stored output predates some final layout revisions.
+The historical notebook names and embedded figures were checked against the
+rendered manuscript figures. Those original image matches exceeded 0.98
+correlation for Figures 1–5, 7, and 8. Figure 6's stored output predates some
+final layout revisions. Figure 8 and Figures S11–S12 now use the paper's revised
+AMOC selection described below; their corrected renders are verified by
+execution and ensemble membership, rather than by matching the earlier images.
 
 ## Supplement
 
@@ -69,6 +71,34 @@ stored output predates some final layout revisions.
 | Table S6, baseline 2100 sea-level ranges | `tables/SLR_comparion_TG_table_USEC.ipynb` and `tables/SLR_comparion_TG_table_EU.ipynb` |
 
 ## AMOC constraint lineage
+
+### Paper selection consistency correction
+
+The final AMOC selection starts from the 28 models with AMOC diagnostics and
+excludes the five models in `dataset/reference_tables/supplement_table_s5_amoc_subset.csv`,
+leaving 23 models. The 41-model baseline remains the comparison ensemble;
+13 baseline models without the diagnostics are tracked separately from the
+five models rejected by the AMOC constraint.
+
+`figures/GMTSLvsGSATvsAMOC.ipynb` and `figures/FACTS_model_subsetting.ipynb`
+now read `onemodule.tlm.{scenario}.n28.exclude.amoc` outputs and corresponding
+gridded products for the AMOC branch. They read the five constraint exclusions
+from Table S5 instead of using the nine-name historical selection cached in
+the plotting metadata. The historical `n41.exclude.amoc` branch retained
+32 models and is preserved as provenance, outside the current paper
+configuration set.
+
+Main Table 2 already reads `coupling_n28_exclude_amoc_tide_gauges.nc`, while
+Tables 1 and S6 use the 41-model baseline. The curated SSP245 coupling
+configuration now matches the 23-model sterodynamic outputs in that aggregate.
+Its generated workflow names also use the correct `n28` experiment prefix.
+Original cluster configurations and checkpoint payloads are preserved.
+
+The corrected experiment inventory, configuration hashes, and transformation
+audit are in [experiments/](experiments/README.md). Targeted figure execution
+and numerical table comparison reports are under
+`reproduced/amoc_consistency/`. This correction does not establish that the
+revised figures are pixel-identical to the archived manuscript images.
 
 The revised AMOC analysis is represented by the retained notebooks below:
 

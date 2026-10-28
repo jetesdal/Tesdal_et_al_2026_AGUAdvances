@@ -1,5 +1,19 @@
 # Reproduction verification status
 
+## AMOC selection correction on 28 October 2026
+
+The earlier full-run results below describe the archived analysis before the
+AMOC selection correction. Figure 8 and Figures S11–S12 now use the final
+Table S5 selection: 28 models with AMOC diagnostics minus five exclusions,
+leaving 23, compared with the 41-model baseline. The earlier 32-model AMOC
+branch is retained as historical data.
+
+Targeted checks are recorded in
+`reproduced/amoc_consistency/AMOC_FIGURE_VERIFICATION.json` and
+`reproduced/amoc_consistency/tables/TABLE_REPRODUCTION_REPORT.json`.
+The corrected figures are checked for successful execution and ensemble
+membership; numerical equality to the archived figure images is not asserted.
+
 Validation date: 2026-10-09
 
 ## Canonical dataset release
