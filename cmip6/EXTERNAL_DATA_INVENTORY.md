@@ -138,9 +138,8 @@ so their physical storage is not silently lost.
 The unpacked final Step 4 FACTS-ready outputs are also absent: 315 `tas`
 files (0.005 GB), 287 `zostoga` files (0.006 GB), and 280 `zos` files
 (22.716 GB). The definitive `v20221104` archive is the compressed package of
-those outputs used by FACTS, so it is not additional unique scientific
-content. Two archive directories add another 32.000 GB of likely duplicate
-material.
+those outputs used by FACTS, not additional unique scientific content. Two
+archive directories add another 32.000 GB of likely duplicate material.
 
 ## Upstream data not counted
 
