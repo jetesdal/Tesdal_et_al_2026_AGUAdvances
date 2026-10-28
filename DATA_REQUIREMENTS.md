@@ -24,7 +24,7 @@ and [dataset/manifests/SOURCE_SHA256SUMS](dataset/manifests/SOURCE_SHA256SUMS).
 
 ## External original-publication source
 
-The two Hermans et al. (2021) EffCS/TCR text files are deliberately excluded.
+The two Hermans et al. (2021) EffCS/TCR text files are excluded.
 Their authoritative dataset is identified by DOI
 [10.4121/12958079.v1](https://doi.org/10.4121/12958079.v1), specifically
 `Data/ecs_tcr/ecs_cmip6.txt` and `Data/ecs_tcr/tcr_cmip6.txt` inside
