@@ -7,8 +7,8 @@ The CMIP6 dataset used for the FACTS TLM/XTLM experiments in Tesdal et al.
 tlm_sterodynamics_cmip6_v20221104_data.tgz
 ```
 
-This versioned archive—not an unversioned `tlm_sterodynamics_cmip6_data.tgz`
-bundle and not the later `v2024` bundle—is the authoritative study input.
+This versioned archive, not an unversioned `tlm_sterodynamics_cmip6_data.tgz`
+bundle and not the later `v2024` bundle, is the definitive study input.
 
 ## Artifact identity
 
