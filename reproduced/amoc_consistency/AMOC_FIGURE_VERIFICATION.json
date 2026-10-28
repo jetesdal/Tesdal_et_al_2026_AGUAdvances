@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "policy": "41 baseline; 28 with AMOC diagnostics; five Table S5 exclusions; 23 retained",
+  "notebooks": [
+    {
+      "notebook": "figures/GMTSLvsGSATvsAMOC.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 58.061,
+      "executed_notebook": "reproduced/amoc_consistency/executed_notebooks/figures/GMTSLvsGSATvsAMOC.executed.ipynb",
+      "working_output_directory": "reproduced/amoc_consistency/figures/GMTSLvsGSATvsAMOC",
+      "log": ""
+    },
+    {
+      "notebook": "figures/FACTS_model_subsetting.ipynb",
+      "variant": "default",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 18.235,
+      "executed_notebook": "reproduced/amoc_consistency/executed_notebooks/figures/FACTS_model_subsetting.executed.ipynb",
+      "working_output_directory": "reproduced/amoc_consistency/figures/FACTS_model_subsetting",
+      "log": ""
+    }
+  ],
+  "missing_figure_assets": []
+}
