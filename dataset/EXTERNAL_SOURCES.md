@@ -65,7 +65,6 @@ exactly. Retaining the derived tables does not make the two original text files
 members of the project dataset; the authoritative raw source remains the 4TU
 record above.
 
-The external download is needed when rebuilding those scenario tables from the
-upstream CMIP6 processing notebooks. It is not an additional project-data download
-for users reproducing the paper from the documented analysis-checkpoint
-boundary.
+The external download is needed only when rebuilding those scenario tables
+from the upstream CMIP6 processing notebooks, not for reproducing the paper
+from the documented analysis-checkpoint boundary.
