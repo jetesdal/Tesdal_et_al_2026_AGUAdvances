@@ -499,9 +499,9 @@ outputs, and physical archive copies brings the complete
 generated-but-uncommitted footprint to **3.258 TB
 (2.963 TiB)**. Archive copies are not unique scientific content.
 
-The definitive compressed TLM input archive is a publication artifact rather
-than an additional 16 GB of unique scientific content: it packages the final
-Step 4 files. At 16.025 GB and one file it can be deposited in published archive, unlike
+The definitive compressed TLM input archive packages the final Step 4 files;
+it is a publication artifact, not 16 GB of separate scientific content. At
+16.025 GB and one file it can be deposited in a published archive, unlike
 the multi-terabyte intermediate collection.
 
 Keep those products outside the version-controlled tree and point `CMIP6_SPATIAL_DATA_DIR` (and, when
