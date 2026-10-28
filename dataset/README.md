@@ -10,8 +10,8 @@ archives:
    67,459,036 bytes).
 
 Together they contain 1,991 files totaling 34,710,606,116 bytes. The hosting
-service is deliberately not part of the directory structure, filenames, scripts,
-or notebook configuration. `manifests/SOURCE_MANIFEST.csv` records every
+service is not part of the directory structure, filenames, scripts, or
+notebook configuration. `manifests/SOURCE_MANIFEST.csv` records every
 member, byte count, scientific role, and SHA-256 checksum.
 
 ## Directory contract
