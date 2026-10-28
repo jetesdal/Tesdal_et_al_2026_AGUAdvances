@@ -41,8 +41,8 @@ supplementary results to their notebooks and required data.
 - [figures/](figures/README.md): notebooks producing manuscript and supplement
   figures;
 - [tables/](tables/README.md): notebooks and deterministic table checks;
-- [cmip6/](cmip6/README.md): upstream CMIP6 processing pipeline, deliberately
-  not duplicated under `processing/`;
+- [cmip6/](cmip6/README.md): upstream CMIP6 processing pipeline, kept
+  separate from `processing/`;
 - [data/](data/README.md): compact, version-controlled checkpoints and
   inventories;
 - [external_data/](external_data/README.md): ignored inputs obtained from their
