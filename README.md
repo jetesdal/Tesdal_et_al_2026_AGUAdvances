@@ -2,17 +2,12 @@
 
 Processing, analysis, and plotting code for Tesdal et al. (2026).
 
-## Reproduction design
-
-A fresh checkout contains the code, notebooks, manifests, compact checkpoints,
-and required directory structure. The complete analysis starts from two
-published archives:
+The analysis requires two archives that can be obtained from Zenodo:
 
 - `tesdal26_facts_output.tgz`
 - `tesdal26_supporting_data.tgz`
 
-Both archives are parts of the same dataset release. Their hosting location is
-not encoded in the workflow.
+Both archives are parts of the same dataset release.
 
 ```text
 tesdal26_facts_output.tgz + tesdal26_supporting_data.tgz
