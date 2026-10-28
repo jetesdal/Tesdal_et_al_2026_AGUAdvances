@@ -97,8 +97,7 @@ python dataset/scripts/validate_analysis_data.py --skip-hashes --skip-netcdf
 5. writes a local manifest, checksum list, and build summary.
 
 The resulting analysis tree contains 2,382 data and metadata files totaling
-12,897,656,430 bytes. It is reproducible from the two canonical archives and is
-therefore not published as a second dataset.
+12,897,656,430 bytes, reproducible from the two canonical archives.
 
 ## Result coverage
 
