@@ -90,8 +90,9 @@ Main Table 2 already reads `coupling_n28_exclude_amoc_tide_gauges.nc`, while
 Tables 1 and S6 use the 41-model baseline. The curated SSP245 coupling
 configuration now matches the 23-model sterodynamic outputs in that aggregate.
 Its generated workflow names also use the correct `n28` experiment prefix.
-The paper experiment inventory links each retained configuration family to its
-main-paper or supporting-information result.
+The paper experiment inventory groups the 28 experimental setups with their
+tide-gauge and 1° grid evaluations, linking each setup to its main-paper or
+supporting-information results.
 
 The corrected experiment inventory, configuration hashes, and transformation
 audit are in [experiments/](experiments/README.md). Targeted figure execution

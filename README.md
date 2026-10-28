@@ -31,8 +31,9 @@ supplementary results to their notebooks and required data.
 
 ## Repository contents
 
-- [experiments/](experiments/README.md): paper experiment configurations, with
-  a main-paper or supporting-information role for every retained experiment;
+- [experiments/](experiments/README.md): the 28 experimental setups, their
+  configuration files and paper roles, with tide-gauge and 1° grid evaluations
+  documented together;
 - [processing/](processing/README.md): retained intermediate-processing and
   AMOC provenance notebooks;
 - [figures/](figures/README.md): notebooks producing manuscript and supplement
