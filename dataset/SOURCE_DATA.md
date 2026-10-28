@@ -77,8 +77,8 @@ components, and source values are retained. There is no averaging,
 quantization, resampling, or sample reshuffling. NetCDF deflate compression is
 lossless. Every other selected file is copied byte-for-byte.
 
-The derived local tree contains 2,382 files totaling 12,897,656,430 bytes (12.898 GB). It exists only to make repeated
-notebook execution practical and is fully recreated from the published dataset release.
+The derived local tree contains 2,382 files totaling 12,897,656,430 bytes (12.898 GB), recreated from the published dataset release to make repeated
+notebook execution practical.
 
 ## Deliberate upstream exclusions
 
