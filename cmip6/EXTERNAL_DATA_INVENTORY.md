@@ -165,7 +165,7 @@ identified independently of its hosting location.
 - [`external_file_manifest.csv`](external_file_manifest.csv) lists all
   4,795 physical files, logical relative path, class, and exact size.
 
-The manifest intentionally omits checksums for the full 3.258 TB collection
+The manifest omits checksums for the full 3.258 TB collection
 because hashing it would require reading the entire dataset. The definitive
 Tesdal input archive has been hashed separately: its SHA-256 is
 `f75e80eb26b5e6188e16639728905de6b7f1dab2f71a304da1447692bb471f43`.
