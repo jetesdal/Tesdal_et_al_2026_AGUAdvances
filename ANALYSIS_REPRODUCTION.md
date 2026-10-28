@@ -138,7 +138,7 @@ strength branch that is not represented in that destination pipeline.
 - All executable cells in the publication notebooks use the local derived-data
   root or repository-local output directories.
 
-The canonical analysis-checkpoint archives makes every final plotting and table
-stage portable. It is intentionally an analysis-checkpoint boundary rather than
-a claim that the multi-terabyte raw CMIP6 and complete FACTS module workflow can
-be rerun from this repository alone.
+The canonical analysis-checkpoint archives make every final plotting and table
+stage portable, covering the analysis-checkpoint boundary only. The
+multi-terabyte raw CMIP6 and complete FACTS module workflow cannot be rerun
+from this repository alone.
