@@ -17,11 +17,10 @@ table notebooks.
 
 ## CMIP6 dynamic sea-level comparison
 
-[`cmip6_dsl_comparison.ipynb`](cmip6_dsl_comparison.ipynb) restores the comparison
-grid calculation from the original `zos_analysis.ipynb`. It calculates
+[`cmip6_dsl_comparison.ipynb`](cmip6_dsl_comparison.ipynb) calculates the comparison
+grid used in Supplement Figure S2d. It calculates
 SSP2-4.5 dynamic sea-level change as the 2081–2100 mean minus the 1986–2005
-mean, using the original 22-model/member selection rather than ensemble
-averages.
+mean, using the 22-model/member selection listed in the notebook.
 
 This upstream producer requires the FACTS CMIP6 module inputs, with historical
 and SSP2-4.5 fields, and supplemental annual spatial fields. Set
@@ -32,8 +31,10 @@ the compact analysis checkpoints included in the dataset release.
 
 The notebook writes
 `reproduced/processing/cmip6_dsl_comparison/CMIP6_FACTS_ssp245_global_dsl_change_2081to2100_ref_1986to2005.nc`.
-It does not overwrite the retained source checkpoint. A full numerical rebuild
-from the upstream inputs has not yet been verified in this workspace.
+It does not overwrite the retained source checkpoint. This upstream calculation
+requires spatial inputs beyond the Zenodo checkpoints.
+For Figure S2 reproduction, use the comparison grid included in the Zenodo dataset.
+The upstream recipe has not been validated numerically against that grid.
 
 ## AMOC acquisition and metrics
 

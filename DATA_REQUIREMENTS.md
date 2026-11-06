@@ -1,7 +1,7 @@
 # Data requirements
 
 The final manuscript and supplement workflow uses one project dataset published
-as two files:
+as two files at [Zenodo](https://doi.org/10.5281/zenodo.23748983):
 
 - `tesdal26_facts_output.tgz`
 - `tesdal26_supporting_data.tgz`

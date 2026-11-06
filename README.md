@@ -23,7 +23,18 @@ independently published source inputs
 external_data/                      local and ignored
 ```
 
-Start with [dataset/README.md](dataset/README.md). The exact 1,717-file,
+To get started:
+
+```bash
+git clone https://github.com/jetesdal/Tesdal_et_al_2026_AGUAdvances.git
+cd Tesdal_et_al_2026_AGUAdvances
+conda env create -f dataset/environment.yml
+conda activate tesdal-2026-reproduction
+```
+
+Download the two archives from the Zenodo link above, then follow
+[dataset/README.md](dataset/README.md) to extract the data and run the notebooks.
+The exact 1,717-file,
 34,045,526,260-byte source boundary is recorded in
 [dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv).
 [dataset/RESULT_COVERAGE.csv](dataset/RESULT_COVERAGE.csv) maps all 28 main and
@@ -45,8 +56,8 @@ supplementary results to their notebooks and required data.
   inventories;
 - [external_data/](external_data/README.md): ignored inputs obtained from their
   authoritative original publications;
-- [dataset/](dataset/README.md): dataset specification, manifests, validation,
-  packaging, and reproduction tools;
+- [dataset/](dataset/README.md): download instructions, input manifests, validation,
+  and reproduction tools;
 - [input_data/](input_data/README.md): tracked empty skeleton for extracted
   source data and locally derived analysis data;
 - [reproduced/](reproduced/README.md): generated outputs and verification

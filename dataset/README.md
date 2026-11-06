@@ -9,9 +9,7 @@ The dataset contains:
    observations and reanalyses, metadata, and table references (872 files;
    67,459,036 bytes).
 
-Together they contain 1,717 files totaling 34,045,526,260 bytes. The hosting
-service is not part of the directory structure, filenames, scripts, or
-notebook configuration. `manifests/SOURCE_MANIFEST.csv` records every
+Together they contain 1,717 files totaling 34,045,526,260 bytes. `manifests/SOURCE_MANIFEST.csv` records every
 member, byte count, scientific role, and SHA-256 checksum.
 
 The experiment selection follows the paper-role inventory in

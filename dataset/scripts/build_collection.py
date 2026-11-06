@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Backward-compatible entry point for the local analysis-data build.
-
-Use build_analysis_data.py in new documentation. This filename is retained so
-existing links do not break; it no longer builds a second published dataset.
-"""
+"""Build the local notebook-ready data tree from downloaded checkpoints."""
 
 from build_analysis_data import main
 

@@ -4,7 +4,7 @@
 The published archives contain original, full-resolution checkpoint files. This
 script performs the documented scenario/workflow selections and creates the
 smaller local tree consumed by the manuscript notebooks. The output is a build
-artifact and is never uploaded as a second dataset.
+artifact used locally by the notebooks.
 """
 
 from __future__ import annotations
