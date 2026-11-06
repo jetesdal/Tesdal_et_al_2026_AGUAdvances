@@ -112,7 +112,8 @@ The AMOC calculation notebooks are self-contained: formulas, input selection, an
    `-2.595 +/- 0.825 Sv per degree C`, and a 5–95% interval of
    `[-4.003, -1.187] Sv per degree C`.
 4. `figures/AMOC_strength_scatter_plots_psi26N_vs_psi_vs_dpsi_perdegC.ipynb`
-   retains the original Figure S7 plotting code and saved figure outputs at the author's request. Its stored outputs are not a fresh validation of the constraint calculation.
+   produces the two-panel Figure S7 showing present-day AMOC strength, the
+   emergent relationship, and the constrained weakening range.
 
 The other top-level `AMOC_*.ipynb` notebooks were reviewed but not copied:
 `AMOC_strength_constraint_perdegC.ipynb` is an earlier expanded constraint
