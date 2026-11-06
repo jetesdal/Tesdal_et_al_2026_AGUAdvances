@@ -15,6 +15,26 @@ table notebooks.
 | `variance_ratio_timing_ds.ipynb` | Calculate the first threshold-crossing year |
 | `tlm.gridded.ipynb` | Assemble gridded total-local-mean products |
 
+## CMIP6 dynamic sea-level comparison
+
+[`cmip6_dsl_comparison.ipynb`](cmip6_dsl_comparison.ipynb) restores the comparison
+grid calculation from the original `zos_analysis.ipynb`. It calculates
+SSP2-4.5 dynamic sea-level change as the 2081–2100 mean minus the 1986–2005
+mean, using the original 22-model/member selection rather than ensemble
+averages.
+
+This upstream producer requires the FACTS CMIP6 module inputs, with historical
+and SSP2-4.5 fields, and supplemental annual spatial fields. Set
+`FACTS_MODULE_DATA_DIR` to the module input root (default `cmip6/data/facts/`)
+and `CMIP6_SPATIAL_DATA_DIR` to the supplemental spatial root (default
+`cmip6/data/external/spatial/`). These full spatial inputs are separate from
+the compact analysis checkpoints included in the dataset release.
+
+The notebook writes
+`reproduced/processing/cmip6_dsl_comparison/CMIP6_FACTS_ssp245_global_dsl_change_2081to2100_ref_1986to2005.nc`.
+It does not overwrite the retained source checkpoint. A full numerical rebuild
+from the upstream inputs has not yet been verified in this workspace.
+
 ## AMOC acquisition and metrics
 
 | Notebook | Role |
@@ -38,5 +58,7 @@ The paper input requirements and dataset sizes are documented in
 The checkpoint boundary is defined in
 [dataset/config/dataset_spec.json](../dataset/config/dataset_spec.json).
 `dataset/scripts/build_analysis_data.py` creates `input_data/derived/`.
-Retained processing notebooks read from that portable root and write generated
-products below `reproduced/processing/`.
+Processing notebooks that consume the released checkpoints read from that
+portable root and write generated products below `reproduced/processing/`.
+The comparison producer above instead reads its separate upstream spatial
+inputs.

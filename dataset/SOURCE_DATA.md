@@ -53,10 +53,24 @@ as part of the same dataset release:
 - the CMIP6 dynamic sea-level comparison grid; and
 - structured references for manuscript-only supplement tables.
 
-Redistribution permission for the five retained external observation/comparison
-files must be confirmed before publication. If any license forbids
-redistribution, its record member must be replaced by an authoritative download
-recipe with a pinned checksum, and coverage must be revalidated.
+The four ECCO and RAPID files are externally maintained observation or
+reanalysis inputs. Their original dataset citations must be retained and their
+redistribution terms checked before including copies in the release. They may
+instead be supplied through authoritative download recipes with pinned
+versions and checksums; changing release membership requires revalidating
+coverage.
+
+The CMIP6 dynamic sea-level comparison grid is a derived output of this
+study's processing. The restored
+[`processing/cmip6_dsl_comparison.ipynb`](../processing/cmip6_dsl_comparison.ipynb)
+records its producer, adapted from the original `zos_analysis.ipynb`. It uses
+SSP2-4.5, the 1986–2005 baseline and 2081–2100 future period, and the original
+22-model/member selection. Rebuilding it requires the upstream FACTS CMIP6
+module inputs and supplemental annual spatial fields described in
+[`processing/README.md`](../processing/README.md). The regenerated output is
+written under `reproduced/processing/cmip6_dsl_comparison/`; the retained
+source checkpoint is not overwritten. A full numerical rebuild from those
+upstream inputs has not yet been verified in this workspace.
 
 The Hermans et al. (2021) `ecs_cmip6.txt` and `tcr_cmip6.txt` files are handled
 differently: they are original-publication inputs with an authoritative 4TU
