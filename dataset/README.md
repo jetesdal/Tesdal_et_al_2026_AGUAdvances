@@ -1,7 +1,7 @@
 # Canonical dataset reproduction workflow
 
-The reproduction begins with one canonical dataset release organized as two
-archives:
+Download both archives from the [Zenodo dataset](https://doi.org/10.5281/zenodo.23748983) cited in the paper.
+The dataset contains:
 
 1. `tesdal26_facts_output.tgz` — the FACTS experiment configurations and output
    checkpoints (845 files; 33,978,067,224 bytes before archive compression);
@@ -119,74 +119,3 @@ The source archives define an analysis-checkpoint boundary. They support every
 paper analysis but do not include the multi-terabyte raw CMIP6 inputs or the
 complete FACTS workspace. The [CMIP6 documentation](../cmip6/README.md) records
 that upstream lineage.
-
-## Maintainer-only packaging
-
-These commands are not required for reproduction. They stage the retained
-sources, build the manifest, validate the payload, and create the two
-`tesdal26_*.tgz` archives:
-
-```bash
-python dataset/scripts/stage_source_record.py \
-  --facts-root /path/to/retained/facts \
-  --work-root /path/to/retained/supporting
-bash dataset/scripts/package_source_record.sh
-```
-
-The output files are written to `dataset/dist/`. Source locations are command
-arguments and are never embedded in notebooks, manifests, or user-facing
-instructions.
-
-## Upload an unpublished Zenodo draft
-
-The dataset record contains only `README.md`, `tesdal26_facts_output.tgz`, and
-`tesdal26_supporting_data.tgz`. The short dataset README comes from
-`RELEASE_README.md`; this document remains the detailed repository guide.
-The uploader checks those three files against the internal
-`dist/FILE_SHA256SUMS` list. It does not upload that list or the other repository
-sidecars. Check the local bundle without contacting Zenodo:
-
-```bash
-python3 dataset/scripts/upload_zenodo_draft.py
-```
-
-Create a personal access token in
-[Zenodo's token settings](https://zenodo.org/account/settings/applications/tokens/new/)
-with only the `deposit:write` scope. Then run from an interactive terminal:
-
-```bash
-python3 dataset/scripts/upload_zenodo_draft.py --upload
-```
-
-Enter the token at the hidden terminal prompt. The uploader does not save it.
-It verifies transferred files and prints the draft URL. Re-running resumes the
-same draft and skips completed files after checking their sizes and checksums;
-an interrupted file must restart. The draft ID is saved in the ignored
-`dataset/zenodo_upload_state.json`, outside the upload bundle.
-
-To check authenticated account access without reading the large archives or
-creating a draft:
-
-```bash
-python3 dataset/scripts/upload_zenodo_draft.py --check-access
-```
-
-The upload command also makes this account-access check before checking the
-bundle. Successful authenticated access does not guarantee permission to create
-a draft: Zenodo also requires email confirmation before the first upload.
-If Zenodo reports a network traffic block, follow its support instructions;
-adding publishing permission will not resolve that block.
-
-Review the title, creators, description, original-source references, and license
-in Zenodo before publishing. The uploader does not publish or set those fields.
-
-To simplify an existing draft that already contains both archives:
-
-```bash
-python3 dataset/scripts/upload_zenodo_draft.py --sync-draft
-```
-
-This verifies both remote archives against the local files, replaces the README
-when needed, and removes the known repository sidecars from that draft. It
-requires an existing draft ID in the local state or `--deposition-id`. This mode
-does not create a new draft or upload, replace, or delete either archive.
