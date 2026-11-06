@@ -2,7 +2,7 @@
 
 Processing, analysis, and plotting code for Tesdal et al. (2026).
 
-The analysis requires two archives from the [Zenodo dataset](https://doi.org/10.5281/zenodo.23748983) cited in the paper:
+The analysis requires two archives from the [Zenodo dataset](https://doi.org/10.5281/zenodo.23748983):
 
 - `tesdal26_facts_output.tgz`
 - `tesdal26_supporting_data.tgz`
