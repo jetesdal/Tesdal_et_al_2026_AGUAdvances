@@ -45,8 +45,8 @@ from the upstream inputs has not yet been verified in this workspace.
 | `amoc_strength.ipynb` | Calculate AMOC-strength metrics |
 | `AMOC_strength_26N.ipynb` | Calculate AMOC strength near 26°N |
 | `amoc_strength_metrics.ipynb` | Assemble present-day CMIP6 AMOC metrics |
-| `AMOC_strength_constraint.ipynb` | Explore reanalysis weighting and write the constraint table |
-| `AMOC_strength_constraint_Laplace.ipynb` | Reproduce the final Laplace-weighted constraint and 5–95% range |
+| `AMOC_strength_constraint.ipynb` | Self-contained comparison of Laplace, Gaussian, and equal weights |
+| `AMOC_strength_constraint_Laplace.ipynb` | Show each step of the final Laplace-weighted constraint and 5–95% range |
 
 The AMOC branch is retained here because it is separate from the CMIP6
 preparation pipeline. Compact sidecar CSV files are included in the canonical

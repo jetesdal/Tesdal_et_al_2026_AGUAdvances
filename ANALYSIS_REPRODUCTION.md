@@ -100,20 +100,19 @@ and numerical table comparison reports are under
 `reproduced/amoc_consistency/`. This correction does not establish that the
 revised figures are pixel-identical to the archived manuscript images.
 
-The revised AMOC analysis is represented by the retained notebooks below:
-
+The AMOC calculation notebooks are self-contained: formulas, input selection, and numerical steps are shown directly in their cells. The retained notebooks are:
 1. `processing/amoc_strength_metrics.ipynb` calculates the CMIP6 present-day AMOC
    metrics.
-2. `processing/AMOC_strength_constraint.ipynb` explores the alternative
-   reanalysis weighting schemes and writes `AMOC_strength_constraints.csv`.
+2. `processing/AMOC_strength_constraint.ipynb` compares Laplace, Gaussian, and equal
+   weights with the calculation included directly in the notebook. It writes `weighting_sensitivity.csv` under
+   `reproduced/processing/`, leaving the archived constraints CSV unchanged.
 3. `processing/AMOC_strength_constraint_Laplace.ipynb` is the clean final
    calculation for the selected Laplace case. Its stored output gives
    present-day AMOC strength `20.477 +/- 0.817 Sv`, constrained weakening
    `-2.595 +/- 0.825 Sv per degree C`, and a 5–95% interval of
    `[-4.003, -1.187] Sv per degree C`.
 4. `figures/AMOC_strength_scatter_plots_psi26N_vs_psi_vs_dpsi_perdegC.ipynb`
-   contains the revised two-panel Figure S7, including both probability
-   densities and the models outside the constrained range.
+   retains the original Figure S7 plotting code and saved figure outputs at the author's request. Its stored outputs are not a fresh validation of the constraint calculation.
 
 The other top-level `AMOC_*.ipynb` notebooks were reviewed but not copied:
 `AMOC_strength_constraint_perdegC.ipynb` is an earlier expanded constraint
@@ -135,16 +134,23 @@ strength branch that is not represented in that destination pipeline.
 
 ## Reproducibility notes and external prerequisites
 
-- The AMOC result is reproducible from the newly located top-level notebooks,
-  but there is a method-text discrepancy to resolve. The clean final notebook
-  uses Laplace weights, `exp(-abs(delta)/s)`, while Equation 1 in
-  `supplement.tex` shows Gaussian weights, `exp(-delta^2/(2s^2))`. The reported
-  `20.5 +/- 0.8 Sv` and `[-4.00, -1.19] Sv per degree C` values match the
-  Laplace implementation.
-- The supplement gives two uncertainty equations with the same `psise` label.
-  The clean final notebook uses the first, Kish-effective-sample-size form.
-- The clean notebook calculates a 2005–2015 RAPID mean of `17.020 Sv`, whereas
-  the Figure S7 caption and plotting annotation report `17.2 Sv`.
+- The paper constraint uses Laplace weights, `exp(-abs(delta)/s)`, and the Kish
+  standard error of the weighted mean. The supplement has been corrected to
+  describe those formulas; the duplicate `psise` equations have been removed.
+- The original Figure S7 notebook is preserved. Its regression cells pool scenarios
+  and average members, and its saved final interval does not follow from a fresh
+  top-to-bottom execution. Its density uses a normal distribution, whereas the
+  final constraint notebook uses Student-t quantiles. These plotting issues remain
+  separate from the reproducible numerical constraint.
+- The final calculation uses the day-weighted annual-mean 2005–2015 RAPID
+  estimate, `17.019721 Sv`. The restored original Figure S7 code uses a separate
+  2005–2014 reference and labels `17.2 Sv`. The supplement caption currently
+  states `17.02 Sv`; it must be reconciled with the retained image before publication.
+- The archived predictor CSVs are not regenerated from raw CMIP6 fields here.
+  Some upstream metric code uses `south = 20` (20N), whereas the manuscript
+  describes a 20S boundary. The exact producer of the predictor CSV and the
+  reanalysis-product version mapping still require a separate provenance audit.
+  No latitude-domain change is inferred from the successful constraint rebuild.
 - The older `figures/AMOC_strength_scatter_plots.ipynb` reads
   `AMOC_strength_metrics_CMIP6_n40_historical_1993to2010.csv` and
   `AMOC_strength_ocean_reanalysis_1993to2010_1993to2010.csv` from
