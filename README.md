@@ -34,11 +34,10 @@ conda activate tesdal-2026-reproduction
 
 Download the two archives from the Zenodo link above, then follow
 [dataset/README.md](dataset/README.md) to extract the data and run the notebooks.
-The exact 1,717-file,
-34,045,526,260-byte source boundary is recorded in
+To find the notebook and input data for a particular figure or table, see
+[dataset/RESULT_COVERAGE.csv](dataset/RESULT_COVERAGE.csv).
+A complete list of the files in the Zenodo dataset is available in
 [dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv).
-[dataset/RESULT_COVERAGE.csv](dataset/RESULT_COVERAGE.csv) maps all 28 main and
-supplementary results to their notebooks and required data.
 
 ## Repository contents
 
