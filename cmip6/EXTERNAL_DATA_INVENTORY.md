@@ -4,9 +4,10 @@ This inventory documents generated CMIP6/FACTS data found in the relocated
 workflow snapshot but **not available in the source repository**. It was
 measured on 2026-10-08 from the retained CMIP6 workflow snapshot.
 
-The `v20221106` study archive was verified on 2026-11-26 and is documented
-separately in [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md). It is not included in
-the source-snapshot storage totals below.
+The `v20221106` study archive was verified on 2026-11-26. It is documented
+separately below and in [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md). Packaged
+inputs and duplicate archive copies are excluded from the generated-product
+totals and manifests.
 
 Sizes below are apparent file bytes (the amount that would be uploaded), not
 filesystem block usage. GB is decimal (10^9 bytes); GiB and TiB are binary.
@@ -16,17 +17,15 @@ filesystem block usage. GB is decimal (10^9 bytes); GiB and TiB are binary.
 | Scope | Files | Bytes | GB | TiB |
 | --- | ---: | ---: | ---: | ---: |
 | Reproduction-critical intermediates | 3,295 | 2,915,714,383,786 | 2,915.714 | 2.652 |
-| Pipeline-adjacent/legacy products and versioned packages | 235 | 287,187,569,876 | 287.188 | 0.261 |
+| Pipeline-adjacent products | 229 | 229,179,565,728 | 229.180 | 0.208 |
 | Final FACTS-ready outputs (not intermediates) | 882 | 22,728,016,098 | 22.728 | 0.021 |
-| Archive directories/likely duplicate copies | 383 | 32,000,035,546 | 32.000 | 0.029 |
-| **All generated material physically absent from repository** | **4,795** | **3,257,630,005,306** | **3,257.630** | **2.963** |
+| **All inventoried generated products outside repository** | **4,406** | **3,167,621,965,612** | **3,167.622** | **2.881** |
 
 
 The total needed for the documented processing chain is **2,915,714,383,786 bytes
-(2,915.714 GB; 2.652 TiB)**. The larger **3,257.630 GB
-(2.963 TiB)** total also counts pipeline-adjacent products, retained package
-versions, final FACTS outputs, and physical archive copies. Archive copies are reported
-but should not be treated as unique scientific content.
+(2,915.714 GB; 2.652 TiB)**. The larger **3,167.622 GB
+(2.881 TiB)** total also counts pipeline-adjacent products and final FACTS
+outputs.
 
 The committed GSAT/GMTSL annual NetCDFs, summary CSVs, observational CSV, and
 grid auxiliaries are not included here because they are already in repository.
@@ -106,13 +105,12 @@ correction.
 | `annual_psl_1x1deg` | 189 | 30.680 | 28.573 |
 | `annual_zos_ibe_1x1deg` | 189 | 62.541 | 58.246 |
 
-## Other generated data and retained package versions
+## Other generated data
 
 Most rows below are generated products in the same sea-level workspace that
 are not on the observed dependency chain ending at `Export_to_FACTS.ipynb`.
-The `packaged_tlm_sterodynamics_tgz` row counts the six retained
-source-snapshot input packages. The verified study archive is documented
-separately above and is outside these snapshot totals.
+The verified input archive is distributed separately and is outside these
+generated-product totals.
 
 | Dataset class | Files | GB | GiB |
 | --- | ---: | ---: | ---: |
@@ -132,15 +130,13 @@ separately above and is outside these snapshot totals.
 | `adjacent_thermosteric_sea_level_0mean_annual` | 17 | 12.859 | 11.976 |
 | `adjacent_thermosteric_sea_level_0mean_annual_1x1deg_bilinear` | 17 | 3.533 | 3.290 |
 | `adjacent_thermosteric_sea_level_annual` | 17 | 12.859 | 11.976 |
-| `packaged_tlm_sterodynamics_tgz` | 6 | 58.008 | 54.024 |
 
 The unpacked final Step 4 FACTS-ready outputs are also absent: 315 `tas`
 files (0.005 GB), 287 `zostoga` files (0.006 GB), and 280 `zos` files
 (22.716 GB). These are the snapshot's exported files, not an inventory of the
 verified shared archive. The `v20221106` archive contains the same numbers of
 files by variable, totaling 22,983,322,418 uncompressed bytes; its identity is
-recorded separately above. Two archive directories add another 32.000 GB of likely
-duplicate material to the source snapshot.
+recorded separately above.
 
 ## Upstream data not counted
 
@@ -164,9 +160,9 @@ identified independently of its hosting location.
 - [`external_data_inventory.csv`](external_data_inventory.csv) summarizes every
   dataset class and evaluates the 50 GB, 200 GB, and 100-file thresholds.
 - [`external_file_manifest.csv`](external_file_manifest.csv) lists all
-  4,795 physical files, logical relative path, class, and exact size.
+  4,406 generated-product files, logical relative path, class, and exact size.
 
-The manifest omits checksums for the full 3.258 TB collection
+The manifest omits checksums for the full 3.168 TB collection
 because hashing it would require reading the entire dataset. The definitive
 Tesdal input archive has been hashed separately: its SHA-256 is
 `f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390`.

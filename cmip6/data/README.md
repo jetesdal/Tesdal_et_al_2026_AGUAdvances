@@ -64,5 +64,5 @@ not included. The reproduction-critical uncommitted intermediates total
 override the Step 4 location for corrected `zos` specifically.
 
 See [`../EXTERNAL_DATA_INVENTORY.md`](../EXTERNAL_DATA_INVENTORY.md) for the
-complete inventory, totals, publication-size assessment, category CSV, and 4,795-file
+complete inventory, totals, publication-size assessment, category CSV, and 4,406-file
 manifest.

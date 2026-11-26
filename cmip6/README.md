@@ -493,10 +493,10 @@ This includes 2.689 TB of monthly Zarr archives and these annual spatial fields:
 - annual 1-degree `zos`: approximately 32.9 GB; and
 - inverse-barometer-corrected `zos`: approximately 62.5 GB.
 
-Counting pipeline-adjacent products, retained package versions, final FACTS
-outputs, and physical archive copies brings the complete
-generated-but-uncommitted footprint to **3.258 TB
-(2.963 TiB)**. Archive copies are not unique scientific content.
+Counting pipeline-adjacent products and final FACTS outputs brings the
+inventoried generated-but-uncommitted footprint to **3.168 TB
+(2.881 TiB)**. Packaged inputs and duplicate archive copies are excluded
+from this generated-product inventory.
 
 The verified compressed TLM input archive packages FACTS-ready CMIP6 files.
 Its 16.643 GB size is reported separately from this historical snapshot's
