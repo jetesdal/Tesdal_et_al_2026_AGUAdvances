@@ -49,9 +49,11 @@ time and build paths beneath `DATA_DIR`. In particular:
   beneath `facts/`.
 
 The completed `facts/` tree is then packaged for FACTS TLM/XTLM. The exact
-Tesdal-study input is `tlm_sterodynamics_cmip6_v20221104_data.tgz`, which will
-be published separately rather than stored in the source repository. See
-[`../TLM_INPUT_DATA.md`](../TLM_INPUT_DATA.md) for its checksum and provenance.
+Tesdal-study input is
+[`tlm_sterodynamics_cmip6_v20221106_data.tgz`](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view),
+downloaded separately rather than stored in the source repository. See
+[`../TLM_INPUT_DATA.md`](../TLM_INPUT_DATA.md) for its verified checksum,
+archive layout, and pipeline settings.
 
 ## Data not committed
 

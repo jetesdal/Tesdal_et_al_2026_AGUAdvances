@@ -4,6 +4,10 @@ This inventory documents generated CMIP6/FACTS data found in the relocated
 workflow snapshot but **not available in the source repository**. It was
 measured on 2026-10-08 from the retained CMIP6 workflow snapshot.
 
+The `v20221106` study archive was verified on 2026-11-26 and is documented
+separately in [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md). It is not included in
+the source-snapshot storage totals below.
+
 Sizes below are apparent file bytes (the amount that would be uploaded), not
 filesystem block usage. GB is decimal (10^9 bytes); GiB and TiB are binary.
 
@@ -40,22 +44,18 @@ and the derived-table validation are in `../dataset/EXTERNAL_SOURCES.md`.
 ## Definitive Tesdal-study FACTS input archive
 
 The direct CMIP6 input used for the Tesdal et al. FACTS TLM/XTLM runs is
-**`tlm_sterodynamics_cmip6_v20221104_data.tgz`**. It packages the final Step 4
-`cmip6/tas/`, `cmip6/zostoga/`, and `cmip6/zos/` trees; it is not an
-additional independent scientific dataset.
+**`tlm_sterodynamics_cmip6_v20221106_data.tgz`**. It supplies the FACTS-ready
+`cmip6/tas/`, `cmip6/zostoga/`, and `cmip6/zos/` trees.
 
 | Property | Value |
 | --- | --- |
-| Size | 16,024,651,093 bytes (16.025 GB; 14.924 GiB) |
-| SHA-256 | `f75e80eb26b5e6188e16639728905de6b7f1dab2f71a304da1447692bb471f43` |
-| Source | `data/cmip/slevel/tlm_sterodynamics_cmip6_v20221104_data.tgz` |
-| Distribution | published archive deposit planned; DOI and URL to be added |
+| Filename | `tlm_sterodynamics_cmip6_v20221106_data.tgz` |
+| Size | 16,642,680,561 bytes (16.643 GB; 15.500 GiB) |
+| SHA-256 | `f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390` |
+| Download | [Google Drive: verified input archive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view) |
 
-This exact version is the study artifact. Five older packages in the same
-directory are superseded, and the later `v2024` archive named by current
-GFDL/XTLM pipeline code is not the Tesdal-study input. See
-[TLM_INPUT_DATA.md](TLM_INPUT_DATA.md) for the complete version table and
-pipeline compatibility notes.
+See [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md) for the archive layout,
+verification command, and pipeline settings.
 
 ## Reproduction-critical intermediates
 
@@ -110,10 +110,9 @@ correction.
 
 Most rows below are generated products in the same sea-level workspace that
 are not on the observed dependency chain ending at `Export_to_FACTS.ipynb`.
-The `packaged_tlm_sterodynamics_tgz` row is the exception: it counts all six
-retained versions of the post-export TLM input bundle, including the definitive
-`v20221104` study artifact. All rows remain in the machine-readable inventory
-so their physical storage is not silently lost.
+The `packaged_tlm_sterodynamics_tgz` row counts the six retained
+source-snapshot input packages. The verified study archive is documented
+separately above and is outside these snapshot totals.
 
 | Dataset class | Files | GB | GiB |
 | --- | ---: | ---: | ---: |
@@ -137,9 +136,11 @@ so their physical storage is not silently lost.
 
 The unpacked final Step 4 FACTS-ready outputs are also absent: 315 `tas`
 files (0.005 GB), 287 `zostoga` files (0.006 GB), and 280 `zos` files
-(22.716 GB). The definitive `v20221104` archive is the compressed package of
-those outputs used by FACTS, not additional unique scientific content. Two
-archive directories add another 32.000 GB of likely duplicate material.
+(22.716 GB). These are the snapshot's exported files, not an inventory of the
+verified shared archive. The `v20221106` archive contains the same numbers of
+files by variable, totaling 22,983,322,418 uncompressed bytes; its identity is
+recorded separately above. Two archive directories add another 32.000 GB of likely
+duplicate material to the source snapshot.
 
 ## Upstream data not counted
 
@@ -152,8 +153,8 @@ interim datasets, and some belong to unrelated analyses. The broader
 
 ## Publication scope
 
-The 16.025 GB definitive TLM input archive is suitable for the project data
-release. The multi-terabyte intermediate collection is not part of that release;
+The verified 16.643 GB TLM input archive is available from the Drive link
+above. The multi-terabyte intermediate collection is not part of that release;
 it should remain in storage intended for large scientific workflows. The exact
 archive checksum and logical contents are documented so the study input can be
 identified independently of its hosting location.
@@ -168,6 +169,6 @@ identified independently of its hosting location.
 The manifest omits checksums for the full 3.258 TB collection
 because hashing it would require reading the entire dataset. The definitive
 Tesdal input archive has been hashed separately: its SHA-256 is
-`f75e80eb26b5e6188e16639728905de6b7f1dab2f71a304da1447692bb471f43`.
+`f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390`.
 Checksums should likewise be generated for any additional publication
 packages at packaging time.

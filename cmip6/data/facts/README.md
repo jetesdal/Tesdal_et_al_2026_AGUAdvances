@@ -9,11 +9,11 @@ the completed output tree is packaged with a top-level `cmip6/` directory. The
 definitive archive used by the Tesdal et al. FACTS TLM/XTLM experiments is:
 
 ```text
-tlm_sterodynamics_cmip6_v20221104_data.tgz
+tlm_sterodynamics_cmip6_v20221106_data.tgz
 ```
 
-It is not stored in the source repository. It is distributed separately as a
-dataset member. Its exact
-size, SHA-256, archive layout, version history, and the distinction from the
-newer `v2024` pipeline bundle are documented in
+Download it from
+[Google Drive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view).
+It is not stored in the source repository. Its verified size, SHA-256,
+archive layout, and pipeline settings are documented in
 [`../../TLM_INPUT_DATA.md`](../../TLM_INPUT_DATA.md).

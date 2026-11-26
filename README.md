@@ -39,6 +39,11 @@ To find the notebook and input data for a particular figure or table, see
 A complete list of the files in the Zenodo dataset is available in
 [dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv).
 
+Rerunning the FACTS projections requires the separate CMIP6 input archive
+[`tlm_sterodynamics_cmip6_v20221106_data.tgz`](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view).
+Its verified size, SHA-256, and pipeline settings are documented in
+[cmip6/TLM_INPUT_DATA.md](cmip6/TLM_INPUT_DATA.md).
+
 ## Repository contents
 
 - [experiments/](experiments/README.md): the 28 experimental setups, their

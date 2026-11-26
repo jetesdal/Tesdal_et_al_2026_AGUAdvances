@@ -4,24 +4,30 @@ The CMIP6 dataset used for the FACTS TLM/XTLM experiments in Tesdal et al.
 (2026) is:
 
 ```text
-tlm_sterodynamics_cmip6_v20221104_data.tgz
+tlm_sterodynamics_cmip6_v20221106_data.tgz
 ```
 
-This versioned archive, not an unversioned `tlm_sterodynamics_cmip6_data.tgz`
-bundle and not the later `v2024` bundle, is the definitive study input.
+Use this versioned archive for the paper's FACTS experiments. It is separate
+from the two Zenodo analysis-checkpoint archives, `tesdal26_facts_output.tgz`
+and `tesdal26_supporting_data.tgz`.
 
 ## Artifact identity
 
 | Property | Value |
 | --- | --- |
-| Filename | `tlm_sterodynamics_cmip6_v20221104_data.tgz` |
+| Filename | `tlm_sterodynamics_cmip6_v20221106_data.tgz` |
 | Role | Direct CMIP6 input bundle for the Tesdal et al. FACTS TLM/XTLM runs |
-| Size | 16,024,651,093 bytes (16.025 GB; 14.924 GiB) |
-| SHA-256 | `f75e80eb26b5e6188e16639728905de6b7f1dab2f71a304da1447692bb471f43` |
-| Dataset member | Published separately with the project data release |
+| Download | [Google Drive: verified input archive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view) |
+| Size | 16,642,680,561 bytes (16.643 GB; 15.500 GiB) |
+| SHA-256 | `f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390` |
+| Contents | 882 NetCDF files: 315 `tas`, 287 `zostoga`, and 280 `zos` |
 
-The checksum identifies the exact archive used by the study and should be
-verified after downloading it from the published data release.
+The filename, byte count, and SHA-256 were verified against the shared Drive
+file on 2026-11-26. After downloading it, verify the compressed archive:
+
+```bash
+echo 'f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390  tlm_sterodynamics_cmip6_v20221106_data.tgz' | sha256sum --check
+```
 
 ## How the archive is produced
 
@@ -42,7 +48,7 @@ equivalent packaging command, run from the directory containing the completed
 `cmip6/` output tree, is:
 
 ```bash
-tar -czf tlm_sterodynamics_cmip6_v20221104_data.tgz cmip6/
+tar -czf tlm_sterodynamics_cmip6_v20221106_data.tgz cmip6/
 ```
 
 Tar metadata and file ordering can change the compressed-file checksum, so the
@@ -56,27 +62,11 @@ The GFDL/XTLM pipeline stages the archive with
 passes that directory to the sterodynamics preprocessing code as the CMIP6
 model-data directory.
 
-The current FACTS file
-`facts/modules/tlm/sterodynamics/pipeline.gfdl.x.yml` names
-`tlm_sterodynamics_cmip6_v2024_data.tgz`. That filename belongs to a newer
-pipeline/data release. It documents the same archive-staging mechanism, but it
-does not change the provenance of the Tesdal study. For exact study
-reproduction, configure the pipeline to stage
-`tlm_sterodynamics_cmip6_v20221104_data.tgz` and verify the SHA-256 above.
+The paper configurations select `pipeline.gfdl.yml` and
+`pipeline.gfdl.cmip.yml`. Configure the ocean-preprocessing task in the
+selected pipeline to stage the verified archive above:
 
-## Version history in the source workspace
-
-Six packaged versions were retained in the source workspace. Only the
-last one is the definitive Tesdal-study input.
-
-| Archive | Bytes | Status |
-| --- | ---: | --- |
-| `tlm_sterodynamics_cmip6_v20220809_data.tgz` | 2,868,680,679 | Superseded |
-| `tlm_sterodynamics_cmip6_v20220822_data.tgz` | 1,431,976,726 | Superseded |
-| `tlm_sterodynamics_cmip6_v20220825_data.tgz` | 13,645,104,605 | Superseded |
-| `tlm_sterodynamics_cmip6_v20220826_data.tgz` | 13,645,053,565 | Superseded |
-| `tlm_sterodynamics_cmip6_v20221021_data.tgz` | 10,392,537,480 | Superseded |
-| **`tlm_sterodynamics_cmip6_v20221104_data.tgz`** | **16,024,651,093** | **Used in Tesdal et al.** |
-
-The version stamp is part of the scientific provenance. A newer archive should
-not be substituted when reproducing the published experiments.
+```yaml
+upload_and_extract_input_data:
+  - "tlm_sterodynamics_cmip6_v20221106_data.tgz"
+```

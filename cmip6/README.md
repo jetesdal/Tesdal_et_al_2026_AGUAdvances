@@ -6,10 +6,10 @@ The workflow below was reverse-engineered from notebook code, stored outputs,
 and file names.
 
 The definitive CMIP6 input archive used by the Tesdal et al. FACTS TLM/XTLM
-experiments is **`tlm_sterodynamics_cmip6_v20221104_data.tgz`**. It will be
-distributed with the published data release and is identified by an exact size and SHA-256 in
-[TLM_INPUT_DATA.md](TLM_INPUT_DATA.md). Later pipelines may request a `v2024`
-archive, but that later filename is not the study input.
+experiments is **`tlm_sterodynamics_cmip6_v20221106_data.tgz`**, available from
+[Google Drive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view).
+Its verified size, SHA-256, and pipeline settings are recorded in
+[TLM_INPUT_DATA.md](TLM_INPUT_DATA.md).
 
 The scientific calculations and saved notebook outputs are preserved. Seven
 core producer/consumer notebooks have portability-only edits: included files
@@ -75,7 +75,7 @@ Step 3: inverse-barometer-corrected 1-degree zos
 Step 4: FACTS historical and scenario NetCDF inputs
                   |
                   v
-Step 5: package tlm_sterodynamics_cmip6_v20221104_data.tgz
+Step 5: package tlm_sterodynamics_cmip6_v20221106_data.tgz
                   |
                   v
 FACTS TLM/XTLM experiments
@@ -436,26 +436,25 @@ combinations and Milestone 4 has been satisfied, package the completed
 top-level `cmip6/` directory as:
 
 ```text
-tlm_sterodynamics_cmip6_v20221104_data.tgz
+tlm_sterodynamics_cmip6_v20221106_data.tgz
 ```
 
 This archive is the final CMIP6 dataset used to run the FACTS TLM/XTLM
 experiments in the Tesdal study. It contains `cmip6/tas/`,
-`cmip6/zostoga/`, and `cmip6/zos/`. The study artifact is 16,024,651,093
+`cmip6/zostoga/`, and `cmip6/zos/`. The study artifact is 16,642,680,561
 bytes and has SHA-256
-`f75e80eb26b5e6188e16639728905de6b7f1dab2f71a304da1447692bb471f43`.
+`f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390`.
 
-The archive is not committed to repository. It will be provided through a published archive
-record; add the DOI and download URL to [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md)
-when the record is published.
+The archive is not committed to the repository. Download the verified file
+from [Google Drive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view).
+This input archive is separate from the two Zenodo analysis-checkpoint
+packages. See [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md) for verification
+instructions and the archive layout.
 
-Current GFDL/XTLM pipeline code names
-`tlm_sterodynamics_cmip6_v2024_data.tgz` in
-`facts/modules/tlm/sterodynamics/pipeline.gfdl.x.yml`. That is a later data
-release. Exact reproduction of the Tesdal experiments requires the
-`v20221104` archive, not substitution of the later `v2024` bundle. See
-[TLM_INPUT_DATA.md](TLM_INPUT_DATA.md) for the pipeline staging contract and
-the complete retained archive-version list.
+The paper configurations select `pipeline.gfdl.yml` and
+`pipeline.gfdl.cmip.yml`. Configure the ocean-preprocessing task in the
+selected pipeline to stage `tlm_sterodynamics_cmip6_v20221106_data.tgz`. See
+[TLM_INPUT_DATA.md](TLM_INPUT_DATA.md) for the pipeline staging contract.
 
 ### Milestone 5 — Publication/run artifact verified
 
@@ -463,7 +462,7 @@ Before launching FACTS, confirm that:
 
 1. the archive extracts to a top-level `cmip6/` directory containing `tas/`,
    `zostoga/`, and `zos/`;
-2. its filename is `tlm_sterodynamics_cmip6_v20221104_data.tgz`; and
+2. its filename is `tlm_sterodynamics_cmip6_v20221106_data.tgz`; and
 3. its SHA-256 matches the value above.
 
 ## Before running
@@ -479,8 +478,8 @@ Before launching FACTS, confirm that:
 - Set the documented external-data environment variables. GFDL and SPEAR routes
   additionally require their source archives.
 - Create and activate the single environment in `cmip6/environment.yml`.
-- Use the study's `v20221104` archive for FACTS experiments, not the later
-  `v2024` archive referenced by current GFDL/XTLM pipelines.
+- Use the verified `v20221106` archive for FACTS experiments and check its
+  SHA-256 before running.
 
 ## Data-size boundary
 
@@ -499,10 +498,10 @@ outputs, and physical archive copies brings the complete
 generated-but-uncommitted footprint to **3.258 TB
 (2.963 TiB)**. Archive copies are not unique scientific content.
 
-The definitive compressed TLM input archive packages the final Step 4 files;
-it is a publication artifact, not 16 GB of separate scientific content. At
-16.025 GB and one file it can be deposited in a published archive, unlike
-the multi-terabyte intermediate collection.
+The verified compressed TLM input archive packages FACTS-ready CMIP6 files.
+Its 16.643 GB size is reported separately from this historical snapshot's
+storage totals. It can be distributed as one file, unlike the multi-terabyte
+intermediate collection.
 
 Keep those products outside the version-controlled tree and point `CMIP6_SPATIAL_DATA_DIR` (and, when
 needed, `CMIP6_ZOS_IBE_DIR`) at their location.
