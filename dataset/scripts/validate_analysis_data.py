@@ -172,7 +172,11 @@ def validate(data_root: Path, check_hashes: bool, check_netcdf: bool) -> dict:
         code = "\n".join("".join(cell.get("source", [])) for cell in notebook["cells"]
                          if cell.get("cell_type") == "code")
         forbidden = sorted(set(machine_path_pattern.findall(code)))
-        has_root = "TESDAL26_DATA" in code and '"derived"' in code
+        # The default data path may use separate components or one relative string.
+        has_root = "TESDAL26_DATA" in code and any(
+            literal in code
+            for literal in ('"derived"', "'derived'", '"input_data/derived"', "'input_data/derived'")
+        )
         status = "portable" if has_root and not forbidden else "failed"
         notebook_audit.append({"notebook": relative, "status": status,
                                "forbidden_paths": forbidden})
