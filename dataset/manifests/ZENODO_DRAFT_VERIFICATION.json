@@ -1,0 +1,213 @@
+{
+  "verified_utc": "2026-11-27T09:31:51.698948+00:00",
+  "status": "PASS",
+  "deposition_id": 23748983,
+  "draft_url": "https://zenodo.org/uploads/23748983",
+  "submitted": false,
+  "state": "unsubmitted",
+  "files": [
+    {
+      "filename": "EXTERNAL_SOURCES.md",
+      "bytes": 3047,
+      "sha256": "55eece016d48b58a8182217a28a631f93df13cca3f8722891233f9b8249743f8",
+      "md5": "fb9a8662cda814179d96ea3844e169a1",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "FIGURE_OUTPUTS.csv",
+      "bytes": 1846,
+      "sha256": "e8e3801eeeb12f4ea1f233447f170af9034e96fcc272efc6ef06fceb20285f40",
+      "md5": "0cf27d296239aa3133f7de2c75caa8e0",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "FILE_SHA256SUMS",
+      "bytes": 1305,
+      "sha256": "a3a24709a319c58480239619a2d1c08f5c8d0efcc9c1832745d654670064c112",
+      "md5": "c2d3f0382495aa64dff1d70d77a21879",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "README.md",
+      "bytes": 1802,
+      "sha256": "49882d2dd50a27615912daa23f003f536f437f4345f1393460450662dac7707a",
+      "md5": "78dad6688334229184c9fbb4978f82fa",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "RESULT_COVERAGE.csv",
+      "bytes": 6715,
+      "sha256": "2ffe907ae9044ed745cb6682232e7402ce936efd5fd90c33219370a531259880",
+      "md5": "f2f0a4d0b980bc85464129416e2c7615",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "SOURCE_BUILD_SUMMARY.json",
+      "bytes": 352,
+      "sha256": "1ed040ab6643e042006eb79b7dd1be21cf0c19c44704d7dfc1881fe3ac6bbf23",
+      "md5": "f686ca36e6eda3fb8eb3173ec68d66b6",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "SOURCE_DATA.md",
+      "bytes": 6561,
+      "sha256": "617e2e9a088d723c20aa5898aae1aff85e0fec6b0b6d1f0ee9e15cac9615494e",
+      "md5": "3d122928148dfe1783af48f1d079ce2b",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "SOURCE_MANIFEST.csv",
+      "bytes": 348036,
+      "sha256": "ed3759c8b2431449e340c3a90d921466e3475e8a40ab976dae6994b04e4e294c",
+      "md5": "8f25238e75422b2af264327d6e5a3ab1",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "SOURCE_SHA256SUMS",
+      "bytes": 261610,
+      "sha256": "afa1e047ae55d5ade5ffaa9eaf744ce3fba371675a415028fc46988a8b0b81c7",
+      "md5": "1e751733010ea6d28c3a7a216b345613",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "TLM_INPUT_DATA.md",
+      "bytes": 2966,
+      "sha256": "70effe21d253a5320906ebb6906efcd89ac64994178765c3a178fba8df3c3174",
+      "md5": "653a45194758ce2b4f920cd39fcf4ee3",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "dataset_spec.json",
+      "bytes": 5360,
+      "sha256": "74f86a7662f1f5a17dd65db59e13f8e8398c69d3d9f9db434f5e091060c787db",
+      "md5": "52e2df52255b702b76da75a7c4650e82",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "environment.yml",
+      "bytes": 455,
+      "sha256": "e5a61fd9250f732b4d3e887a68a7bf34e9bed38fd659c970c6274c07ee4ca3f1",
+      "md5": "dce7bbc0f1e1fcd2ebca6c50c3a3e25b",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "requirements.txt",
+      "bytes": 272,
+      "sha256": "957798df2200dae580ce1a3504aad48fa0c6b2438259f00ccc59cbe7fc0c93b1",
+      "md5": "34ce20588fa02959fe387ec782ec2dfe",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "tesdal26_facts_output.tgz",
+      "bytes": 31111078875,
+      "sha256": "7407c4e8fec9150c7ee96ec5abb8fbbf6e0062ede05795235f7fc79cabccccda",
+      "md5": "f3b8f5f18cf61d6d1581f9122c68f0e8",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "tesdal26_supporting_data.tgz",
+      "bytes": 29337741,
+      "sha256": "3b7652e302978a004ee3e4f9db23d9aa2abda08dbd0083c479c4f4f41082852b",
+      "md5": "98d855667e2b5c8e55cde6b50faf98ec",
+      "remote_md5_verified": true
+    },
+    {
+      "filename": "tlm_sterodynamics_cmip6_v20221106_data.tgz",
+      "bytes": 16642680561,
+      "sha256": "f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390",
+      "md5": "a3e07f6648b92eae01da0492d09d6171",
+      "remote_md5_verified": true
+    }
+  ],
+  "extra_files_preserved": [],
+  "complete_bundle_verified": true,
+  "published": false,
+  "metadata_download_checks": [
+    {
+      "filename": "EXTERNAL_SOURCES.md",
+      "bytes": 3047,
+      "sha256_verified": true
+    },
+    {
+      "filename": "FIGURE_OUTPUTS.csv",
+      "bytes": 1846,
+      "sha256_verified": true
+    },
+    {
+      "filename": "FILE_SHA256SUMS",
+      "bytes": 1305,
+      "sha256_verified": true
+    },
+    {
+      "filename": "README.md",
+      "bytes": 1802,
+      "sha256_verified": true
+    },
+    {
+      "filename": "RESULT_COVERAGE.csv",
+      "bytes": 6715,
+      "sha256_verified": true
+    },
+    {
+      "filename": "SOURCE_BUILD_SUMMARY.json",
+      "bytes": 352,
+      "sha256_verified": true
+    },
+    {
+      "filename": "SOURCE_DATA.md",
+      "bytes": 6561,
+      "sha256_verified": true
+    },
+    {
+      "filename": "SOURCE_MANIFEST.csv",
+      "bytes": 348036,
+      "sha256_verified": true
+    },
+    {
+      "filename": "SOURCE_SHA256SUMS",
+      "bytes": 261610,
+      "sha256_verified": true
+    },
+    {
+      "filename": "TLM_INPUT_DATA.md",
+      "bytes": 2966,
+      "sha256_verified": true
+    },
+    {
+      "filename": "dataset_spec.json",
+      "bytes": 5360,
+      "sha256_verified": true
+    },
+    {
+      "filename": "environment.yml",
+      "bytes": 455,
+      "sha256_verified": true
+    },
+    {
+      "filename": "requirements.txt",
+      "bytes": 272,
+      "sha256_verified": true
+    }
+  ],
+  "facts_output_archive_file_id_unchanged": true,
+  "cmip6_input_archive_file_id_unchanged": true,
+  "checksum_list_entries_verified": 15,
+  "remote_file_count": 16,
+  "remote_bytes": 47783737504,
+  "metadata": {
+    "license": "cc-by-4.0",
+    "publication_date": "2026-11-27",
+    "publication_date_note": "Draft preparation date; confirm the actual first-publication date when publishing.",
+    "description_verified": true,
+    "repository_relation_verified": true,
+    "creators_preserved": true,
+    "creators": 7,
+    "doi_preserved": true,
+    "server_validation_errors": []
+  },
+  "verification_methods": {
+    "all_files": "Local SHA-256 validation followed by remote byte-size and server-computed MD5 comparison.",
+    "metadata_files": "All 13 metadata/checksum files downloaded through the authenticated file API and checked against local SHA-256 values.",
+    "large_archives": "Remote sizes and server-computed MD5 values match the SHA-256-verified local archives; large archives were not downloaded again."
+  }
+}

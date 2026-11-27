@@ -7,9 +7,14 @@ Use this map to find the notebooks and inputs for each paper result.
 - `tables/`: table calculations.
 - `cmip6/`: upstream CMIP6 acquisition and preprocessing.
 
-Download the two archives from [Zenodo](https://doi.org/10.5281/zenodo.23748983),
-then follow [dataset/README.md](dataset/README.md). The plotting and table
-notebooks read `input_data/derived/` and write their results under `reproduced/`.
+For figures and tables, download `tesdal26_facts_output.tgz` and
+`tesdal26_supporting_data.tgz` from
+[Zenodo](https://doi.org/10.5281/zenodo.23748983), then follow
+[dataset/README.md](dataset/README.md). The release also includes a separate
+[CMIP6 input archive](cmip6/TLM_INPUT_DATA.md) for rerunning FACTS experiments.
+The current Zenodo draft remains unpublished; public downloads become available
+after publication. The plotting and table notebooks read `input_data/derived/`
+and write their results under `reproduced/`.
 
 ## Main manuscript
 

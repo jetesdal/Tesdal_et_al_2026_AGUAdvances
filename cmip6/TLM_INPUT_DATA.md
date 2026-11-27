@@ -7,9 +7,9 @@ The CMIP6 dataset used for the FACTS TLM/XTLM experiments in Tesdal et al.
 tlm_sterodynamics_cmip6_v20221106_data.tgz
 ```
 
-Use this versioned archive for the paper's FACTS experiments. It is separate
-from the two Zenodo analysis-checkpoint archives, `tesdal26_facts_output.tgz`
-and `tesdal26_supporting_data.tgz`.
+Use this versioned archive for the paper's FACTS experiments. It is distributed
+as a separate file alongside the two Zenodo analysis-checkpoint archives,
+`tesdal26_facts_output.tgz` and `tesdal26_supporting_data.tgz`.
 
 ## Artifact identity
 
@@ -17,13 +17,16 @@ and `tesdal26_supporting_data.tgz`.
 | --- | --- |
 | Filename | `tlm_sterodynamics_cmip6_v20221106_data.tgz` |
 | Role | Direct CMIP6 input bundle for the Tesdal et al. FACTS TLM/XTLM runs |
-| Download | [Google Drive: verified input archive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view) |
+| Zenodo | [Dataset release — available after publication](https://doi.org/10.5281/zenodo.23748983) |
+| Drive mirror | [Verified input archive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view) |
 | Size | 16,642,680,561 bytes (16.643 GB; 15.500 GiB) |
 | SHA-256 | `f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390` |
 | Contents | 882 NetCDF files: 315 `tas`, 287 `zostoga`, and 280 `zos` |
 
 The filename, byte count, and SHA-256 were verified against the shared Drive
-file on 2026-11-26. After downloading it, verify the compressed archive:
+file on 2026-11-26, and the same archive was uploaded to Zenodo. The Zenodo
+draft remains unpublished; use the Drive mirror until public downloads are
+available. After downloading from either location, verify the compressed archive:
 
 ```bash
 echo 'f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390  tlm_sterodynamics_cmip6_v20221106_data.tgz' | sha256sum --check
@@ -31,7 +34,7 @@ echo 'f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390  tlm_ster
 
 ## How the archive is produced
 
-[`Export_to_FACTS.ipynb`](notebooks/04_export_to_facts/Export_to_FACTS.ipynb)
+[`Export_to_FACTS.ipynb`](https://github.com/jetesdal/Tesdal_et_al_2026_AGUAdvances/blob/main/cmip6/notebooks/04_export_to_facts/Export_to_FACTS.ipynb)
 writes the final per-model NetCDF files to a `cmip6/` directory. After all
 scenarios and variables have been exported and validated, that directory is
 packaged as the versioned archive. Its internal layout is:

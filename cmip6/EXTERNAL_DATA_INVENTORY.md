@@ -51,7 +51,8 @@ The direct CMIP6 input used for the Tesdal et al. FACTS TLM/XTLM runs is
 | Filename | `tlm_sterodynamics_cmip6_v20221106_data.tgz` |
 | Size | 16,642,680,561 bytes (16.643 GB; 15.500 GiB) |
 | SHA-256 | `f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390` |
-| Download | [Google Drive: verified input archive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view) |
+| Zenodo | [Dataset release — available after publication](https://doi.org/10.5281/zenodo.23748983) |
+| Drive mirror | [Verified input archive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view) |
 
 See [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md) for the archive layout,
 verification command, and pipeline settings.

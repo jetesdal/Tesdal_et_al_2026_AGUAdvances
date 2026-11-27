@@ -1,26 +1,34 @@
 # Data requirements
 
-The final manuscript and supplement workflow uses one project dataset published
-as two files at [Zenodo](https://doi.org/10.5281/zenodo.23748983):
+The project dataset at [Zenodo](https://doi.org/10.5281/zenodo.23748983) contains
+three archives. The final manuscript and supplement analyses use
+`tesdal26_facts_output.tgz` and `tesdal26_supporting_data.tgz`. The separate
+`tlm_sterodynamics_cmip6_v20221106_data.tgz` supplies the CMIP6 inputs for
+rerunning the FACTS TLM/XTLM experiments.
 
-- `tesdal26_facts_output.tgz`
-- `tesdal26_supporting_data.tgz`
+The uploaded dataset remains an unpublished draft. Public DOI-based downloads
+will be available after publication.
 
 The reproduction procedure depends only on these filenames and their verified
-contents, not on a particular hosting service. Independently published upstream
-data remain with their original publications and are not republished here.
+contents, not on a particular hosting service. The original Hermans et al.
+climate-sensitivity inputs remain with their authoritative publication; see below.
 
 ## Canonical dataset release
 
 | Archive | Files | Uncompressed bytes | Contents |
 | --- | ---: | ---: | --- |
 | `tesdal26_facts_output.tgz` | 845 | 33,978,067,224 | Experiment configurations, complete tide-gauge aggregates, selected TLM/K14 outputs, gridded and tide-gauge diagnostics, and FaIR samples |
-| `tesdal26_supporting_data.tgz` | 872 | 67,459,036 | Compact CMIP6 series, AMOC products, observations, metadata, model-selection and table sidecars, and reference tables |
-| **Total** | **1,717** | **34,045,526,260** | **One canonical dataset release** |
+| `tesdal26_supporting_data.tgz` | 872 | 67,460,158 | Compact CMIP6 series, AMOC products, observations, metadata, model-selection and table sidecars, and reference tables |
+| **Analysis subtotal** | **1,717** | **34,045,527,382** | **Inputs to the paper-analysis reproduction workflow** |
+| `tlm_sterodynamics_cmip6_v20221106_data.tgz` | 882 | 22,983,322,418 | FACTS-ready CMIP6 `tas`, `zostoga`, and `zos` inputs for rerunning experiments |
+| **All three archives** | **2,599** | **57,028,849,800** | **Complete archive payload; excludes top-level release documents** |
 
-Exact membership, sizes, roles, and SHA-256 checksums are in
-[dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv)
+Membership, sizes, roles, and SHA-256 checksums for the two analysis archives
+are in [dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv)
 and [dataset/manifests/SOURCE_SHA256SUMS](dataset/manifests/SOURCE_SHA256SUMS).
+The separate CMIP6 input's identity and staging instructions are in
+[cmip6/TLM_INPUT_DATA.md](cmip6/TLM_INPUT_DATA.md). `FILE_SHA256SUMS` in the
+Zenodo download covers all three compressed archives and the release documents.
 
 ## External original-publication source
 
@@ -52,8 +60,8 @@ with the two `tesdal26_*.tgz` archives.
 - FaIR GSAT samples for five SSP scenarios; and
 - experiment `config.yml`, `location.lst`, and resolved `workflows.yml` files.
 
-The complete aggregates are published. `build_analysis_data.py` selects only
-the named scenario and workflow coordinates needed locally, without averaging,
+The FACTS archive includes the complete aggregates. `build_analysis_data.py`
+selects only the named scenario and workflow coordinates needed locally, without averaging,
 resampling, quantization, or reshuffling.
 
 ## Supporting data
@@ -72,7 +80,7 @@ resampling, quantization, or reshuffling.
 ## Local products
 
 `python dataset/scripts/build_analysis_data.py` creates
-`input_data/derived/`: 2,108 files totaling 12,232,576,574 bytes, a
+`input_data/derived/`: 2,108 files totaling 12,232,577,648 bytes, a
 deterministic local build product.
 
 `python dataset/scripts/run_reproduction.py` writes figures, tables,

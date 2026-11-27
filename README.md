@@ -2,12 +2,21 @@
 
 Processing, analysis, and plotting code for Tesdal et al. (2026).
 
-The analysis requires two archives from [Zenodo](https://doi.org/10.5281/zenodo.23748983):
+The [Zenodo dataset](https://doi.org/10.5281/zenodo.23748983) contains three archives:
 
-- `tesdal26_facts_output.tgz`
-- `tesdal26_supporting_data.tgz`
+| Archive | Purpose |
+| --- | --- |
+| `tesdal26_facts_output.tgz` | FACTS experiment configurations and output checkpoints for the paper analyses |
+| `tesdal26_supporting_data.tgz` | Supporting CMIP6, AMOC, observational, and tabular checkpoints for those analyses |
+| `tlm_sterodynamics_cmip6_v20221106_data.tgz` | CMIP6 model inputs for rerunning the FACTS TLM/XTLM experiments |
 
-Both archives are parts of the same dataset release.
+Download the first two archives to reproduce the figures and tables. The third
+archive is needed when rerunning the FACTS experiments.
+
+The files are uploaded and verified in an **unpublished Zenodo draft**. The DOI
+and public downloads become available after publication; the verified CMIP6
+[Drive mirror](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view)
+is available in the meantime.
 
 ```text
 tesdal26_facts_output.tgz + tesdal26_supporting_data.tgz
@@ -32,17 +41,17 @@ conda env create -f dataset/environment.yml
 conda activate tesdal-2026-reproduction
 ```
 
-Download the two archives from the Zenodo link above, then follow
+Download the two analysis archives from the Zenodo link above, then follow
 [dataset/README.md](dataset/README.md) to extract the data and run the notebooks.
 To find the notebook and input data for a particular figure or table, see
 [dataset/RESULT_COVERAGE.csv](dataset/RESULT_COVERAGE.csv).
-A complete list of the files in the Zenodo dataset is available in
+The member-level list for the two analysis archives is in
 [dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv).
+The release's `FILE_SHA256SUMS` lists the three compressed archives and the
+accompanying download documents, excluding the checksum file itself.
 
-Rerunning the FACTS projections requires the separate CMIP6 input archive
-[`tlm_sterodynamics_cmip6_v20221106_data.tgz`](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view).
-Its verified size, SHA-256, and pipeline settings are documented in
-[cmip6/TLM_INPUT_DATA.md](cmip6/TLM_INPUT_DATA.md).
+The separate CMIP6 archive's verified size, SHA-256, download links, and pipeline
+settings are documented in [cmip6/TLM_INPUT_DATA.md](cmip6/TLM_INPUT_DATA.md).
 
 ## Repository contents
 

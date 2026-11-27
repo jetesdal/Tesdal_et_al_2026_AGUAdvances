@@ -6,8 +6,10 @@ The workflow below was reverse-engineered from notebook code, stored outputs,
 and file names.
 
 The definitive CMIP6 input archive used by the Tesdal et al. FACTS TLM/XTLM
-experiments is **`tlm_sterodynamics_cmip6_v20221106_data.tgz`**, available from
-[Google Drive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view).
+experiments is **`tlm_sterodynamics_cmip6_v20221106_data.tgz`**, included in the
+[Zenodo dataset](https://doi.org/10.5281/zenodo.23748983) alongside the two analysis archives.
+The draft remains unpublished; use the verified [Drive mirror](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view)
+until the Zenodo downloads become public.
 Its verified size, SHA-256, and pipeline settings are recorded in
 [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md).
 
@@ -445,10 +447,10 @@ experiments in the Tesdal study. It contains `cmip6/tas/`,
 bytes and has SHA-256
 `f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390`.
 
-The archive is not committed to the repository. Download the verified file
-from [Google Drive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view).
-This input archive is separate from the two Zenodo analysis-checkpoint
-packages. See [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md) for verification
+The archive is not committed to the repository. It is included in the
+[Zenodo dataset](https://doi.org/10.5281/zenodo.23748983) as a separate file alongside the two
+analysis-checkpoint archives. While the Zenodo draft is unpublished, download
+the verified file from the [Drive mirror](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view). See [TLM_INPUT_DATA.md](TLM_INPUT_DATA.md) for verification
 instructions and the archive layout.
 
 The paper configurations select `pipeline.gfdl.yml` and

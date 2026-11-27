@@ -1,16 +1,32 @@
 # Canonical dataset reproduction workflow
 
-Download both archives from the [Zenodo dataset](https://doi.org/10.5281/zenodo.23748983) cited in the paper.
-The dataset contains:
+The [Zenodo dataset](https://doi.org/10.5281/zenodo.23748983) contains three
+archives. Its uploaded files are verified, and the draft remains unpublished;
+public downloads become available after publication.
+
+To reproduce the figures and tables, download these two analysis-checkpoint
+archives:
 
 1. `tesdal26_facts_output.tgz` — the FACTS experiment configurations and output
    checkpoints (845 files; 33,978,067,224 bytes before archive compression);
 2. `tesdal26_supporting_data.tgz` — CMIP6-derived products, AMOC checkpoints,
    observations and reanalyses, metadata, and table references (872 files;
-   67,459,036 bytes).
+   67,460,158 bytes).
 
-Together they contain 1,717 files totaling 34,045,526,260 bytes. `manifests/SOURCE_MANIFEST.csv` records every
+Together they contain 1,717 files totaling 34,045,527,382 bytes. `manifests/SOURCE_MANIFEST.csv` records every
 member, byte count, scientific role, and SHA-256 checksum.
+
+The separate `tlm_sterodynamics_cmip6_v20221106_data.tgz` archive supplies the
+CMIP6 model input for rerunning the FACTS TLM/XTLM experiments. It contains
+882 NetCDF files and is distributed alongside the two analysis archives.
+It is outside the analysis-checkpoint totals and source/derived manifests.
+See [the input-archive guide](../cmip6/TLM_INPUT_DATA.md) for its checksum,
+layout, and pipeline settings.
+
+Compressed-archive checksums and the local integrity audit are recorded in
+[manifests/RELEASE_VALIDATION_REPORT.json](manifests/RELEASE_VALIDATION_REPORT.json).
+The uploaded files and independent download checks are recorded in
+[manifests/ZENODO_DRAFT_VERIFICATION.json](manifests/ZENODO_DRAFT_VERIFICATION.json).
 
 The experiment selection follows the paper-role inventory in
 [experiments/experiment_inventory.csv](../experiments/experiment_inventory.csv).
@@ -41,8 +57,16 @@ The empty directories are tracked while their payloads are ignored. Set
 
 ## Reproduce the paper
 
-After obtaining both files from the published data release, extract them from
-the repository root:
+Download `FILE_SHA256SUMS` alongside the archives you need. From their download
+directory, verify the files present:
+
+```bash
+sha256sum --check --ignore-missing FILE_SHA256SUMS
+```
+
+The checksum list covers all three archives and the release documents;
+`--ignore-missing` allows downloading only the files needed for your workflow.
+Then extract the two analysis archives from the repository root:
 
 ```bash
 tar -xzf /path/to/tesdal26_facts_output.tgz -C input_data/source
@@ -53,7 +77,7 @@ The archives contain their `facts/` and `supporting/` directory names. Then
 run:
 
 ```bash
-# Verify membership, sizes, and checksums of all downloaded files.
+# Verify membership, sizes, and checksums inside both analysis archives.
 python dataset/scripts/validate_source_record.py
 
 # Create the notebook-ready analysis tree.
@@ -102,7 +126,7 @@ python dataset/scripts/validate_analysis_data.py --skip-hashes --skip-netcdf
 5. writes a local manifest, checksum list, and build summary.
 
 The resulting analysis tree contains 2,108 data and metadata files totaling
-12,232,576,574 bytes, reproducible from the two canonical archives.
+12,232,577,648 bytes, reproducible from the two canonical archives.
 
 ## Result coverage
 
@@ -117,3 +141,10 @@ The source archives define an analysis-checkpoint boundary. They support every
 paper analysis but do not include the multi-terabyte raw CMIP6 inputs or the
 complete FACTS workspace. The [CMIP6 documentation](../cmip6/README.md) records
 that upstream lineage.
+
+## License
+
+The Zenodo dataset uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Cite the paper dataset and the original observational, reanalysis, and CMIP6
+sources described in [SOURCE_DATA.md](SOURCE_DATA.md); source-specific rights
+and attribution requirements remain applicable.

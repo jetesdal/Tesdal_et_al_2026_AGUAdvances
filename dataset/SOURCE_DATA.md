@@ -2,18 +2,26 @@
 
 ## Publication boundary
 
-The published dataset release contains **1,717 unique checkpoint files totaling
-34,045,526,260 bytes (34.046 GB)** before archive compression.
+The two analysis-checkpoint archives contain **1,717 unique files totaling
+34,045,527,382 bytes (34.046 GB)** before archive compression.
 
 | Release archive | Files | Bytes | Purpose |
 | --- | ---: | ---: | --- |
 | FACTS checkpoints | 845 | 33,978,067,224 | Experiment configurations, full aggregates, plot-ready products, selected experiment outputs, and FaIR samples |
-| Supporting checkpoints | 872 | 67,459,036 | CMIP6-derived series, AMOC products, observations, metadata, and table references |
-| **Total** | **1,717** | **34,045,526,260** | Canonical analysis-checkpoint dataset |
+| Supporting checkpoints | 872 | 67,460,158 | CMIP6-derived series, AMOC products, observations, metadata, and table references |
+| **Total** | **1,717** | **34,045,527,382** | Canonical analysis-checkpoint dataset |
 
 These values are generated in `manifests/SOURCE_BUILD_SUMMARY.json`; membership
 and SHA-256 values are in `manifests/SOURCE_MANIFEST.csv` and
 `manifests/SOURCE_SHA256SUMS`.
+
+The separate `tlm_sterodynamics_cmip6_v20221106_data.tgz` archive is also
+distributed with this release for rerunning the FACTS TLM/XTLM experiments.
+Its 882 CMIP6 NetCDF inputs total 22,983,322,418 uncompressed bytes; the
+compressed archive is 16,642,680,561 bytes. These upstream model inputs are
+outside the analysis-checkpoint totals and manifests above. Their archive
+checksum and staging instructions are in `TLM_INPUT_DATA.md`, supplied with
+the download and maintained in the repository's `cmip6/` directory.
 
 ## FACTS checkpoint collection
 
@@ -39,8 +47,8 @@ selection in `build_analysis_data.py`.
 
 ## Supporting checkpoint collection
 
-Supporting files are physically separate from the FACTS archive but published
-as part of the same dataset release:
+Supporting files are physically separate from the FACTS archive and included
+in the same dataset release:
 
 - compact CMIP6 annual GSAT and thermosteric-sea-level series and pipeline
   metadata under `cmip6/data/`;
@@ -59,13 +67,13 @@ original records identify the applicable licenses.
 
 The CMIP6 dynamic sea-level comparison grid is a derived output of this
 study's processing.
-[`processing/cmip6_dsl_comparison.ipynb`](../processing/cmip6_dsl_comparison.ipynb)
+[`processing/cmip6_dsl_comparison.ipynb`](https://github.com/jetesdal/Tesdal_et_al_2026_AGUAdvances/blob/main/processing/cmip6_dsl_comparison.ipynb)
 documents the upstream calculation. It uses
 SSP2-4.5, the 1986–2005 baseline and 2081–2100 future period, and the
 22-model/member selection listed in the notebook. Rebuilding it requires the
 upstream FACTS CMIP6
 module inputs and supplemental annual spatial fields described in
-[`processing/README.md`](../processing/README.md). The regenerated output is
+[`processing/README.md`](https://github.com/jetesdal/Tesdal_et_al_2026_AGUAdvances/blob/main/processing/README.md). The regenerated output is
 written under `reproduced/processing/cmip6_dsl_comparison/`; the retained
 source checkpoint is not overwritten. Use the included comparison grid for
 the Figure S2 reproduction workflow;
@@ -95,16 +103,19 @@ components, and source values are retained. There is no averaging,
 quantization, resampling, or sample reshuffling. NetCDF deflate compression is
 lossless. Every other selected file is copied byte-for-byte.
 
-The derived local tree contains 2,108 files totaling 12,232,576,574 bytes (12.233 GB), recreated from the published dataset release to make repeated
+The derived local tree contains 2,108 files totaling 12,232,577,648 bytes (12.233 GB), recreated from the two analysis archives to make repeated
 notebook execution practical.
 
 ## Deliberate upstream exclusions
 
-The canonical dataset release does not contain raw CMIP6 `tas`, `zos`, `zostoga`, `psl`,
-`thetao`, `so`, `msftyz`, `msftmz`, `vo`, or `vmo` archives, nor the entire
-687.548 GB retained FACTS workspace. Those are upstream of this paper's
-checkpoint boundary. The separate `cmip6/` pipeline documents the CMIP6 route;
-this dataset release is sufficient for the final manuscript and supplement analyses.
+The release includes the processed FACTS-ready CMIP6 `tas`, `zos`, and `zostoga`
+inputs in the separate versioned archive described above. It excludes the full
+multi-terabyte collection of raw CMIP6 fields and intermediate products used to
+prepare those inputs, including additional `psl`, `thetao`, `so`, `msftyz`,
+`msftmz`, `vo`, and `vmo` fields. It also excludes the entire 687.548 GB retained
+FACTS workspace. The separate `cmip6/` pipeline documents that upstream route.
+The two analysis-checkpoint archives are sufficient for the final manuscript
+and supplement analyses.
 
 It also does not contain the two original Hermans et al. EffCS/TCR text files.
 Those can be retrieved from DOI `10.4121/12958079.v1` into the separate ignored

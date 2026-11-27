@@ -1,0 +1,164 @@
+{
+  "validated_utc": "2026-11-27T09:32:50.055544+00:00",
+  "status": "PASS",
+  "scope": "Local release archives, manifests and checksum lists, plus independent verification of the unpublished Zenodo draft",
+  "archives": [
+    {
+      "filename": "tesdal26_facts_output.tgz",
+      "bytes": 31111078875,
+      "sha256": "7407c4e8fec9150c7ee96ec5abb8fbbf6e0062ede05795235f7fc79cabccccda",
+      "verified_files": 845,
+      "uncompressed_bytes": 33978067224,
+      "compressed_sha256_verified": true,
+      "all_member_sizes_and_sha256_verified": true
+    },
+    {
+      "filename": "tesdal26_supporting_data.tgz",
+      "bytes": 29337741,
+      "sha256": "3b7652e302978a004ee3e4f9db23d9aa2abda08dbd0083c479c4f4f41082852b",
+      "verified_files": 872,
+      "uncompressed_bytes": 67460158,
+      "compressed_sha256_verified": true,
+      "all_member_sizes_and_sha256_verified": true,
+      "validated_utc": "2026-11-27T09:28:38.816621+00:00"
+    },
+    {
+      "filename": "tlm_sterodynamics_cmip6_v20221106_data.tgz",
+      "bytes": 16642680561,
+      "sha256": "f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390",
+      "verified_files": 882,
+      "uncompressed_bytes": 22983322418,
+      "compressed_sha256_verified": true,
+      "all_member_sizes_and_sha256_verified": true
+    }
+  ],
+  "manifest_checks": {
+    "compact_repository_data": {
+      "files": 66,
+      "bytes": 25671003
+    },
+    "committed_cmip6_scalars": {
+      "files": 404
+    },
+    "experiments": {
+      "files": 303,
+      "configuration_files": 101,
+      "bytes": 56385692,
+      "documented_corrections": 2
+    },
+    "source_manifest": {
+      "files": 1717,
+      "bytes": 34045527382
+    },
+    "derived_manifest": {
+      "files": 2108,
+      "bytes": 12232577648,
+      "source_files_used": 1717,
+      "operations": {
+        "generated": 1,
+        "copy": 2104,
+        "subset": 3
+      },
+      "generated_metadata_provenance_exists": true
+    },
+    "external_snapshot_inventory": {
+      "files": 4406,
+      "categories": 40,
+      "bytes": 3167621965612,
+      "scope": "internal totals and category membership; upstream multi-terabyte payloads not rehashed"
+    },
+    "staged_release_metadata": {
+      "checksummed_files": 15,
+      "mirrored_metadata_files": 11,
+      "environment_source": "dataset/environment.yml",
+      "requirements_source": "dataset/requirements.txt",
+      "full_upload_files": 16,
+      "compressed_bundle_bytes": 47783737504
+    },
+    "upstream_module_index": {
+      "entries": 25,
+      "bytes": 26428210070,
+      "scope": "unique positive-size inventory entries; separate upstream inputs are outside the two analysis archives"
+    },
+    "external_original_source_declarations": {
+      "status": "PASS",
+      "members": 2,
+      "documentation_matches_retrieval_script": true,
+      "scope": "declared sizes and digests compared; external original-publication artifacts not downloaded again"
+    },
+    "cmip6_input_documentation": {
+      "status": "PASS",
+      "documents_with_matching_filename_size_checksum_and_link": 4
+    }
+  },
+  "experiment_inventory_regeneration": {
+    "status": "PASS",
+    "byte_identical_metadata_files": 5,
+    "summary_matches_except_audit_date": true,
+    "scientific_experiments": 28,
+    "evaluation_directories": 49,
+    "configuration_files": 101,
+    "companion_files": 303
+  },
+  "previous_full_data_validation": {
+    "source": {
+      "validated_utc": "2026-11-27T09:31:12.381204+00:00",
+      "files": 1717,
+      "checksum_failures": 0,
+      "method": "Fresh extraction of both final analysis archives into a temporary directory; full size and SHA-256 validation; temporary payload removed after validation."
+    },
+    "derived": {
+      "validated_utc": "2026-11-27T09:28:01.779496+00:00",
+      "files": 2108,
+      "checksum_failures": 0,
+      "netcdf_failures": 0
+    }
+  },
+  "derived_provenance_reference": "dataset/config/dataset_spec.json",
+  "release_checksum_list_sha256": "a3a24709a319c58480239619a2d1c08f5c8d0efcc9c1832745d654670064c112",
+  "source_manifest_sha256": "ed3759c8b2431449e340c3a90d921466e3475e8a40ab976dae6994b04e4e294c",
+  "source_checksum_list_sha256": "afa1e047ae55d5ade5ffaa9eaf744ce3fba371675a415028fc46988a8b0b81c7",
+  "derived_manifest_sha256": "58a5c1a572c4525f925387e3c55b40fb9e770693bdc38d797fef51b8b1c59a28",
+  "derived_checksum_list_sha256": "a3d61564914af2b0fda75b568be3c6b1f1891ef7adb75a00fc1d85b9bf7c3d2e",
+  "scientific_payloads_changed": false,
+  "zenodo_remote_verified": true,
+  "notes": [
+    "All three archives and matching metadata/checksums are uploaded and verified in Zenodo draft 23748983; the draft is unpublished.",
+    "The multi-terabyte upstream inventory was checked for internal consistency; its payloads were not rehashed.",
+    "Original-publication source declarations were compared with the retrieval script; those external artifacts were not downloaded again."
+  ],
+  "zenodo_draft_updated": true,
+  "published": false,
+  "github_pushed": false,
+  "zenodo_draft_verification_report": "ZENODO_DRAFT_VERIFICATION.json",
+  "zenodo_verified_utc": "2026-11-27T09:31:51.698948+00:00",
+  "zenodo_metadata": {
+    "license": "cc-by-4.0",
+    "publication_date": "2026-11-27",
+    "publication_date_note": "Draft preparation date; confirm the actual first-publication date when publishing.",
+    "description_verified": true,
+    "repository_relation_verified": true,
+    "creators_preserved": true,
+    "creators": 7,
+    "doi_preserved": true,
+    "server_validation_errors": []
+  },
+  "supporting_documentation_refresh": {
+    "changed_members": [
+      "supporting/cmip6/data/README.md",
+      "supporting/cmip6/data/facts/README.md"
+    ],
+    "unchanged_members": 870,
+    "scientific_payloads_changed": false
+  },
+  "scientific_reproduction": {
+    "last_full_execution_date": "2026-10-28",
+    "rerun_for_documentation_refresh": false,
+    "reason": "Only the two supporting README payloads changed; all scientific payloads are unchanged."
+  },
+  "pending_release_actions": [
+    "Push the categorized local commits to GitHub.",
+    "Publish Zenodo only after explicit approval, confirming the actual first-publication date.",
+    "Verify DOI resolution and public downloads without authentication after publication."
+  ]
+}

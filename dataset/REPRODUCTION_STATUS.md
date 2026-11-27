@@ -18,14 +18,27 @@ Numerical table checks are in
 
 Validation date: 2026-10-28
 
+The supporting archive's documentation was refreshed on 27 November 2026.
+Only two README files changed; the other 870 archived files and the FACTS
+output archive are unchanged. Source and derived-data validation passed again,
+including all SHA-256 checks and 1,967 NetCDF header checks. The byte totals
+below reflect this refresh; figure and table execution results remain from
+28 October 2026.
+
+Zenodo draft 23748983 was updated and verified on 27 November 2026. It contains
+the two analysis-checkpoint archives, the separate versioned CMIP6 input,
+and matching metadata and checksums. The draft remains unpublished; the remote
+size/MD5 checks and metadata download SHA-256 checks are recorded in
+[manifests/ZENODO_DRAFT_VERIFICATION.json](manifests/ZENODO_DRAFT_VERIFICATION.json).
+
 ## Canonical dataset release
 
 - Status: **PASS**
-- One published dataset release, organized as two payload archives
+- Analysis-checkpoint collection organized as two payload archives
 - Source files: 1,717
-- Source bytes: 34,045,526,260 (34.046 GB)
+- Source bytes: 34,045,527,382 (34.046 GB)
 - FACTS checkpoints: 845 files; 33,978,067,224 bytes
-- Supporting checkpoints: 872 files; 67,459,036 bytes
+- Supporting checkpoints: 872 files; 67,460,158 bytes
 - SHA-256 failures: 0
 - Size failures: 0
 
@@ -33,7 +46,7 @@ Validation date: 2026-10-28
 
 - Status: **PASS**
 - Files: 2,108
-- Bytes: 12,232,576,574 (12.233 GB)
+- Bytes: 12,232,577,648 (12.233 GB)
 - NetCDF files opened successfully: 1,967
 - Results with complete dependency coverage: 28 of 28
 - Missing result patterns: 0
