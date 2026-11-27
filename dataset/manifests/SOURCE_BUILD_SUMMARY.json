@@ -2,7 +2,7 @@
   "created_utc": "2026-10-28T20:13:44.366200+00:00",
   "dataset_version": "1.0.0",
   "files": 1717,
-  "bytes": 34045526260,
+  "bytes": 34045527382,
   "collections": {
     "facts": {
       "files": 845,
@@ -10,7 +10,8 @@
     },
     "supporting": {
       "files": 872,
-      "bytes": 67459036
+      "bytes": 67460158
     }
-  }
+  },
+  "metadata_updated_utc": "2026-11-27T09:25:26.189526+00:00"
 }

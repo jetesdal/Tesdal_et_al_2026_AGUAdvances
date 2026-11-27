@@ -1,10 +1,10 @@
 {
-  "validated_utc": "2026-10-28T20:15:16.052056+00:00",
+  "validated_utc": "2026-11-27T09:31:12.381204+00:00",
   "status": "PASS",
   "manifest_files": 1717,
-  "manifest_bytes": 34045526260,
+  "manifest_bytes": 34045527382,
   "actual_files": 1717,
-  "checksum_validation": false,
+  "checksum_validation": true,
   "checksum_failures": 0,
   "size_failures": 0,
   "experiment_metadata_files": 78,

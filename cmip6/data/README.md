@@ -48,12 +48,22 @@ time and build paths beneath `DATA_DIR`. In particular:
 - `Export_to_FACTS.ipynb` reads GSAT and GMTSL here and writes FACTS-ready files
   beneath `facts/`.
 
-The completed `facts/` tree is then packaged for FACTS TLM/XTLM. The exact
-Tesdal-study input is
-[`tlm_sterodynamics_cmip6_v20221106_data.tgz`](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view),
-downloaded separately rather than stored in the source repository. See
-[`../TLM_INPUT_DATA.md`](../TLM_INPUT_DATA.md) for its verified checksum,
-archive layout, and pipeline settings.
+## Input archive for FACTS projections
+
+The full CMIP6 input for rerunning the FACTS projections is a separate
+download from the repository and this supporting-data package.
+
+| Property | Value |
+| --- | --- |
+| Filename | `tlm_sterodynamics_cmip6_v20221106_data.tgz` |
+| Zenodo | [Dataset release — available after publication](https://doi.org/10.5281/zenodo.23748983) |
+| Drive mirror | [Verified input archive](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view) |
+| Size | 16,642,680,561 bytes |
+| SHA-256 | `f3bd379428af2e2d337976da6d234e29cf4fa9ccfd335e6d8d4fca499b3e9390` |
+
+The archive extracts to `cmip6/tas/`, `cmip6/zostoga/`, and `cmip6/zos/`.
+See the [input-archive instructions](https://github.com/jetesdal/Tesdal_et_al_2026_AGUAdvances/blob/main/cmip6/TLM_INPUT_DATA.md)
+for checksum verification and pipeline settings.
 
 ## Data not committed
 
@@ -63,6 +73,6 @@ not included. The reproduction-critical uncommitted intermediates total
 `external/spatial/`, whose contents are ignored by version control. `CMIP6_ZOS_IBE_DIR` can
 override the Step 4 location for corrected `zos` specifically.
 
-See [`../EXTERNAL_DATA_INVENTORY.md`](../EXTERNAL_DATA_INVENTORY.md) for the
+See the [external data inventory](https://github.com/jetesdal/Tesdal_et_al_2026_AGUAdvances/blob/main/cmip6/EXTERNAL_DATA_INVENTORY.md) for the
 complete inventory, totals, publication-size assessment, category CSV, and 4,406-file
 manifest.
