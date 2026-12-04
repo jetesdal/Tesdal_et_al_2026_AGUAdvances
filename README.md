@@ -2,7 +2,7 @@
 
 Processing, analysis, and plotting code for Tesdal et al. (2026).
 
-The three data archives are published on [Zenodo](https://doi.org/10.5281/zenodo.23748983) and can be downloaded without signing in.
+The three data archives are published on [Zenodo](https://doi.org/10.5281/zenodo.23748983).
 
 | Archive | Purpose |
 | --- | --- |
@@ -13,9 +13,7 @@ The three data archives are published on [Zenodo](https://doi.org/10.5281/zenodo
 Download the first two archives to reproduce the figures and tables. The third
 archive is needed when rerunning the FACTS experiments.
 
-The sterodynamic module updates used in this study are proposed for FACTS v1.2
-in [pull request #386](https://github.com/radical-collaboration/facts/pull/386).
-For published versions, see the [FACTS releases](https://github.com/radical-collaboration/facts/releases).
+The sterodynamic module updates used in this study are available after FACTS v1.2 release.
 
 ```text
 tesdal26_facts_output.tgz + tesdal26_supporting_data.tgz
