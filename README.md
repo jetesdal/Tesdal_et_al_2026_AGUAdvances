@@ -2,7 +2,7 @@
 
 Processing, analysis, and plotting code for Tesdal et al. (2026).
 
-The [Zenodo dataset](https://doi.org/10.5281/zenodo.23748983) contains three archives:
+The three data archives are published on [Zenodo](https://doi.org/10.5281/zenodo.23748983) and can be downloaded without signing in.
 
 | Archive | Purpose |
 | --- | --- |
@@ -13,10 +13,9 @@ The [Zenodo dataset](https://doi.org/10.5281/zenodo.23748983) contains three arc
 Download the first two archives to reproduce the figures and tables. The third
 archive is needed when rerunning the FACTS experiments.
 
-The files are uploaded and verified in an **unpublished Zenodo draft**. The DOI
-and public downloads become available after publication; the verified CMIP6
-[Drive mirror](https://drive.google.com/file/d/1j_PrzKiAn9dlZUvr0yU6_3SeQiyhUNaM/view)
-is available in the meantime.
+The sterodynamic module updates used in this study are proposed for FACTS v1.2
+in [pull request #386](https://github.com/radical-collaboration/facts/pull/386).
+For published versions, see the [FACTS releases](https://github.com/radical-collaboration/facts/releases).
 
 ```text
 tesdal26_facts_output.tgz + tesdal26_supporting_data.tgz
@@ -47,8 +46,8 @@ To find the notebook and input data for a particular figure or table, see
 [dataset/RESULT_COVERAGE.csv](dataset/RESULT_COVERAGE.csv).
 The member-level list for the two analysis archives is in
 [dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv).
-The release's `FILE_SHA256SUMS` lists the three compressed archives and the
-accompanying download documents, excluding the checksum file itself.
+The Zenodo record lists a checksum for each archive and includes `README.md`
+and `SOURCE_DATA.md` for guidance on the files and their sources.
 
 The separate CMIP6 archive's verified size, SHA-256, download links, and pipeline
 settings are documented in [cmip6/TLM_INPUT_DATA.md](cmip6/TLM_INPUT_DATA.md).
