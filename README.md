@@ -44,8 +44,8 @@ To find the notebook and input data for a particular figure or table, see
 [dataset/RESULT_COVERAGE.csv](dataset/RESULT_COVERAGE.csv).
 The member-level list for the two analysis archives is in
 [dataset/manifests/SOURCE_MANIFEST.csv](dataset/manifests/SOURCE_MANIFEST.csv).
-The Zenodo record lists a checksum for each archive and includes `README.md`
-and `SOURCE_DATA.md` for guidance on the files and their sources.
+The Zenodo record includes `README.md` and `SOURCE_DATA.md` for guidance on
+the files and their sources.
 
 The separate CMIP6 archive's verified size, SHA-256, download links, and pipeline
 settings are documented in [cmip6/TLM_INPUT_DATA.md](cmip6/TLM_INPUT_DATA.md).
